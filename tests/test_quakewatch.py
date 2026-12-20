@@ -6,8 +6,8 @@ import numpy as np
 import pytest
 
 from quakewatch import cli, fdsn, physics, replay, seedlink, simulate
-from quakewatch.engine import Engine, Settings
-from quakewatch.picker import ChannelPicker
+from quakewatch.engine import Engine, Event, Settings, StationPick
+from quakewatch.picker import ChannelPick, ChannelPicker
 
 T0 = 1_700_000_000.0
 LAT, LON = 35.0, -118.0
@@ -122,6 +122,46 @@ def test_mainshock_seconds_after_foreshock_is_not_missed():
     engine, alerts, _ = run([(T0 + 40, LAT, LON, 4.0), (T0 + 52, LAT + .05, LON, 7.0)])
     assert any(abs(e.origin - T0 - 52) < 2 and e.magnitude > 6 for e in engine.events)
     assert len(alerts) == 1
+
+
+def test_travel_times_are_continuous_across_the_moho():
+    for depth in (29.9, 30.0, 30.1):
+        assert physics.p_travel_time(150, depth, 30) == pytest.approx(
+            physics.p_travel_time(150, 30, 30), abs=0.1)
+    # Below thin crust, waves cross the network as fast as the mantle allows.
+    times = physics.p_travel_time(np.array([60.0, 160.0]), 35, 15)
+    assert 100 / np.diff(times)[0] == pytest.approx(physics.VPN, rel=0.05)
+
+
+def test_locates_deep_quake_under_thin_crust(monkeypatch):
+    """Under islands like Hawaii a fixed shallow model puts quakes 100 km off."""
+    original = physics.p_travel_time
+    true_tt = lambda d: original(d, 35, 15)                             # noqa: E731
+    monkeypatch.setattr(simulate.ph, "p_travel_time", lambda d, *a: true_tt(d))
+    monkeypatch.setattr(simulate.ph, "s_travel_time", lambda d, *a: true_tt(d) * 1.73)
+    channels = simulate.network(LAT, LON)
+    traces = simulate.packets(channels, [(T0 + 40, LAT + .1, LON, 5.5)], T0, 120)
+    monkeypatch.undo()
+    engine = Engine(channels)
+    replay.run(engine, traces, replay.Clock())
+    e = engine.events[0]
+    assert physics.distance_km(e.lat, e.lon, LAT + .1, LON) < 10
+
+
+def test_noise_cluster_does_not_hide_the_real_quake():
+    """Seen in Greece, 2018: noise picks formed an event, then took the M6.8's
+    first waves for its own S waves, and no alert was raised."""
+    channels = simulate.network(LAT, LON)
+    engine = Engine(channels)
+    quake = (T0 + 58, LAT + 1.2, LON, 6.8)          # just outside the network
+    traces = simulate.packets(channels, [quake], T0, 140)
+    fake = Event(99, {}, LAT + 1.2, LON, T0 + 46, detected=T0 + 50)
+    for st in engine.stations.values():
+        noise = ChannelPick("acc", T0 + 50, noise_pd=1e-5, window=4.0)
+        fake.picks[st.name] = StationPick(st, T0 + 50, [noise])
+    engine.events.append(fake)
+    replay.run(engine, traces, replay.Clock())
+    assert any(e.alerted and abs(e.origin - quake[0]) < 3 for e in engine.events)
 
 
 def test_distant_quake_filter():

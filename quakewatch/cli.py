@@ -226,7 +226,8 @@ def cmd_scan(args, config):
 
 
 def cmd_benchmark(args, config):
-    results = benchmark.run(args.output, args.cache, args.workers, args.limit)
+    results = benchmark.run(args.output, args.cache, args.workers, args.limit,
+                            seed=args.seed, first=args.first, last=args.last)
     print("\n" + benchmark.summary(results))
 
 
@@ -293,6 +294,9 @@ def main(argv=None):
     bench.add_argument("--output", default="benchmark/results.jsonl")
     bench.add_argument("--workers", type=int, default=3)
     bench.add_argument("--limit", type=int, help="run only this many new cases")
+    bench.add_argument("--seed", type=int, default=2026, help="which random sample")
+    bench.add_argument("--first", default=benchmark.FIRST, help="earliest UTC time to sample")
+    bench.add_argument("--last", default=benchmark.LAST, help="latest UTC time to sample")
 
     demo = sub.add_parser("demo", help="simulated earthquake, no network needed")
     demo.add_argument("--magnitude", type=float, default=6.8)

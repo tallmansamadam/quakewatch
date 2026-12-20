@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 import numpy as np
 
 from . import physics as ph
-from .picker import CLIP_FRACTION, ChannelPicker
+from .picker import CLIP_FRACTION, PD_WINDOW_S, ChannelPicker
 
 log = logging.getLogger("quakewatch")
 
@@ -60,6 +60,10 @@ class StationPick:
     time: float
     channels: list
 
+    def measurable(self):
+        """Did this pick show ground motion clearly above the noise?"""
+        return any((c.pd(PD_WINDOW_S) or 0) > 3 * c.noise_pd for c in self.channels)
+
     def displacement(self, max_window):
         """(Pd, seconds used) from the best usable channel, or None."""
         best = None
@@ -80,6 +84,8 @@ class Event:
     lat: float = 0.0
     lon: float = 0.0
     origin: float = 0.0
+    depth: float = ph.DEPTH_KM
+    moho: float = ph.MOHO_KM
     residual: float = 0.0
     magnitude: float | None = None
     magnitude_std: float | None = None
@@ -175,13 +181,20 @@ class Engine:
         to be leftover shaking.
         """
         dist = float(ph.distance_km(e.lat, e.lon, sp.station.lat, sp.station.lon))
-        late = sp.time - e.origin - float(ph.p_travel_time(dist))
+        late = sp.time - e.origin - float(ph.p_travel_time(dist, e.depth, e.moho))
         if abs(late) <= JOIN_RESIDUAL_S + 0.01 * dist and sp.station.name not in e.picks:
             e.picks[sp.station.name] = sp
             self._relocate(e, now)
             return True
-        s_minus_p = float(ph.s_travel_time(dist) - ph.p_travel_time(dist))
-        return abs(late - s_minus_p) <= JOIN_RESIDUAL_S + 0.03 * dist
+        s_minus_p = float(ph.p_travel_time(dist, e.depth, e.moho) * (ph.VP_VS - 1))
+        if abs(late - s_minus_p) > JOIN_RESIDUAL_S + 0.03 * dist:
+            return False
+        # Only a real event has S waves. A cluster of noise picks must not
+        # swallow the first waves of a real earthquake that follows it.
+        own = e.picks.get(sp.station.name)
+        if own is not None:
+            return own.measurable()
+        return e.n_mag >= 3
 
     def _nucleate(self, newest, now):
         while self._loose and self._loose[0].time < newest.time - ASSOC_WINDOW_S:
@@ -195,7 +208,7 @@ class Engine:
                 group[sp.station.name] = sp
         need = self.settings.min_stations
         while len(group) >= need:
-            lat, lon, origin, res = self._locate(list(group.values()))
+            lat, lon, origin, res, crust = self._locate(list(group.values()))
             mean = float(np.mean(np.abs(res)))
             worst = int(np.argmax(np.abs(res)))
             if abs(res[worst]) <= MAX_RESIDUAL_S and mean <= MAX_MEAN_RESIDUAL_S:
@@ -208,7 +221,7 @@ class Engine:
         # Stray S waves and echoes of a running event can line up by chance.
         busy = any(e.status == "active" and abs(e.origin - origin) < 60
                    for e in self.events)
-        if (self._coverage(lat, lon, origin, group)
+        if (self._coverage(lat, lon, origin, group, crust)
                 < (BUSY_COVERAGE if busy else MIN_COVERAGE)):
             return
         used = set(map(id, group.values()))
@@ -217,14 +230,18 @@ class Engine:
             if (e.status == "active" and abs(e.origin - origin) < DUPLICATE_S
                     and ph.distance_km(e.lat, e.lon, lat, lon) < 100):
                 return                # a second view of an event we already have
-        e = Event(next(self._ids), group, lat, lon, origin, mean, detected=now)
+        e = Event(next(self._ids), group, lat, lon, origin, *crust, mean, detected=now)
         self.events.append(e)
         for sp in list(self._loose):
             if self._absorb(e, sp, now):
                 self._loose.remove(sp)
 
     def _locate(self, picks):
-        """Grid search for the epicentre. Returns lat, lon, origin, residuals.
+        """Grid search for the hypocentre.
+
+        Returns lat, lon, origin, residuals and (depth, crust thickness). Each
+        depth and crust thickness on the list gets its own search, and the
+        best fit wins.
 
         Stations that stayed quiet although they are closer than the ones that
         picked count against a location, which helps while picks are few.
@@ -238,29 +255,41 @@ class Engine:
         quiet = np.array([s.name not in names and s.data_time > times.max()
                           for s in self._all])
         qlat, qlon = self._lat[quiet], self._lon[quiet]
-        clat, clon = lats[first], lons[first]
+        best = None
+        for depth in ph.DEPTHS_KM:
+            for moho in ph.MOHOS_KM:
+                found = self._search(lats[first], lons[first], lats, lons, times, t_ref,
+                                     qlat, qlon, depth, moho, len(picks))
+                if best is None or found[0] < best[0]:
+                    best = found
+        _, lat, lon, origin, res, crust = best
+        return lat, lon, origin, res, crust
+
+    @staticmethod
+    def _search(clat, clon, lats, lons, times, t_ref, qlat, qlon, depth, moho, count):
         for half_width, n in ((150.0, 41), (12.0, 25), (1.5, 13)):
             km = np.linspace(-half_width, half_width, n)
             glat = clat + np.repeat(km, n) / 111.2
             glon = clon + np.tile(km, n) / (111.2 * math.cos(math.radians(clat)))
             dist = ph.distance_km(glat[:, None], glon[:, None], lats, lons)
-            t = times - t_ref - ph.p_travel_time(dist)
+            t = times - t_ref - ph.p_travel_time(dist, depth, moho)
             t0 = np.median(t, axis=1, keepdims=True)
             cost = np.minimum(np.abs(t - t0), 3.0).mean(axis=1)
             if len(qlat):
                 near = ph.distance_km(glat[:, None], glon[:, None], qlat, qlon)
                 cost += 0.7 * (near < np.median(dist, axis=1, keepdims=True)).sum(
-                    axis=1) / len(picks)
+                    axis=1) / count
             best = int(cost.argmin())
             clat, clon = glat[best], glon[best]
-        return float(clat), float(clon), float(t_ref + t0[best, 0]), (t - t0)[best]
+        return (float(cost[best]), float(clat), float(clon), float(t_ref + t0[best, 0]),
+                (t - t0)[best], (depth, moho))
 
-    def _coverage(self, lat, lon, origin, picks):
+    def _coverage(self, lat, lon, origin, picks, crust=(ph.DEPTH_KM, ph.MOHO_KM)):
         """Share of the stations the P wave has clearly reached that picked it."""
         dist = ph.distance_km(lat, lon, self._lat, self._lon)
         reach = np.median([ph.distance_km(lat, lon, p.station.lat, p.station.lon)
                            for p in picks.values()])
-        due = origin + ph.p_travel_time(dist) + 1.5
+        due = origin + ph.p_travel_time(dist, *crust) + 1.5
         hit = miss = 0
         for s, d, t in zip(self._all, dist, due):
             if s.name in picks:
@@ -270,7 +299,7 @@ class Engine:
         return hit / max(hit + miss, 1)
 
     def _relocate(self, e, now):
-        lat, lon, origin, res = self._locate(list(e.picks.values()))
+        lat, lon, origin, res, (e.depth, e.moho) = self._locate(list(e.picks.values()))
         e.lat, e.lon, e.origin = lat, lon, origin
         e.residual = float(np.mean(np.abs(res)))
 
@@ -287,7 +316,7 @@ class Engine:
                 continue
             e.updated = now
             if (now - e.detected > 5 and len(e.picks) < 2 * self.settings.min_stations
-                    and self._coverage(e.lat, e.lon, e.origin, e.picks) < 0.4):
+                    and self._coverage(e.lat, e.lon, e.origin, e.picks, (e.depth, e.moho)) < 0.4):
                 e.status = "cancelled"
                 log.info("event %d cancelled: nearby stations did not see it", e.id)
                 continue
@@ -310,7 +339,7 @@ class Engine:
             dist = float(ph.distance_km(e.lat, e.lon, sp.station.lat, sp.station.lon))
             if dist > 200:
                 continue
-            s_minus_p = float(ph.s_travel_time(dist) - ph.p_travel_time(dist))
+            s_minus_p = float(ph.p_travel_time(dist, e.depth, e.moho) * (ph.VP_VS - 1))
             got = sp.displacement(max(min(s_minus_p, 4.0), 0.5))
             slow = [c.period(4.0) for c in sp.channels
                     if c.window >= 1 and (c.pd(4.0) or 0) > 3 * c.noise_pd]
@@ -344,9 +373,10 @@ class Engine:
         dist = float(ph.distance_km(e.lat, e.lon, s.home_lat, s.home_lon))
         return {
             "distance_km": round(dist, 1),
-            "s_arrival": e.origin + float(ph.s_travel_time(dist)),
+            "depth_km": e.depth,
+            "s_arrival": e.origin + float(ph.s_travel_time(dist, e.depth, e.moho)),
             "intensity": (None if e.magnitude is None
-                          else round(ph.intensity(e.magnitude, dist), 1)),
+                          else round(ph.intensity(e.magnitude, dist, e.depth), 1)),
         }
 
     def _maybe_alert(self, e, now):

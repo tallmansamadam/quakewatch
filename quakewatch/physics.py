@@ -1,12 +1,18 @@
 """Distances, travel times, magnitude and shaking-intensity relations."""
+from functools import lru_cache
+
 import numpy as np
 
 VP = 6.0            # crustal P speed, km/s
-VPN = 7.9           # P speed just below the Moho, km/s
+VPN = 8.0           # P speed in the mantle below the Moho, km/s
 VP_VS = 1.73
-MOHO_KM = 30.0
-DEPTH_KM = 8.0      # early warning cannot resolve depth well, so it is fixed
-_SLOWNESS = np.sqrt(1 / VP**2 - 1 / VPN**2)
+MOHO_KM = 30.0      # crust thickness, used when nothing better is known
+DEPTH_KM = 8.0      # typical depth, used when nothing better is known
+# Depths and crust thicknesses the locator tries. Thin crust matters under
+# oceanic islands such as Hawaii, where waves reach the mantle quickly.
+DEPTHS_KM = (5.0, 12.0, 20.0, 30.0, 45.0)
+MOHOS_KM = (15.0, 32.0)
+_TABLE_KM = 1000
 
 
 def distance_km(lat1, lon1, lat2, lon2):
@@ -17,17 +23,39 @@ def distance_km(lat1, lon1, lat2, lon2):
     return 2 * 6371.0 * np.arcsin(np.sqrt(np.clip(a, 0, 1)))
 
 
-def p_travel_time(epi_km, depth_km=DEPTH_KM):
-    """First P arrival: the faster of the direct wave and the Moho head wave."""
-    epi_km = np.asarray(epi_km, dtype=float)
-    direct = np.hypot(epi_km, depth_km) / VP
-    head = epi_km / VPN + (2 * MOHO_KM - depth_km) * _SLOWNESS
-    # The head wave does not exist close in, but is never the faster one there.
-    return np.minimum(direct, head)
+@lru_cache(maxsize=None)
+def _p_table(depth, moho):
+    """First-P times at 1 km steps for a crust over a uniform mantle."""
+    x = np.arange(_TABLE_KM + 1, dtype=float)
+    if depth <= moho:
+        times = np.hypot(x, depth) / VP
+        # Wave that runs along the top of the mantle, where it exists.
+        crit = (2 * moho - depth) * VP / np.sqrt(VPN**2 - VP**2)
+        head = x / VPN + (2 * moho - depth) * np.sqrt(1 / VP**2 - 1 / VPN**2)
+        return np.where(x >= crit, np.minimum(times, head), times)
+    # Source in the mantle: one refracted ray; find its angle by bisection.
+    lo, hi = np.zeros_like(x), np.full_like(x, (1 - 1e-9) / VPN)
+    below, above = depth - moho, moho
+    for _ in range(60):
+        p = (lo + hi) / 2
+        reach = (below * p * VPN / np.sqrt(1 - (p * VPN) ** 2)
+                 + above * p * VP / np.sqrt(1 - (p * VP) ** 2))
+        lo, hi = np.where(reach < x, p, lo), np.where(reach < x, hi, p)
+    # Written in slowness form, the time stays right even where no ray from
+    # just under the Moho can reach and the wave runs along it instead.
+    p = (lo + hi) / 2
+    return (p * x + below * np.sqrt(1 / VPN**2 - p**2)
+            + above * np.sqrt(1 / VP**2 - p**2))
 
 
-def s_travel_time(epi_km, depth_km=DEPTH_KM):
-    return p_travel_time(epi_km, depth_km) * VP_VS
+def p_travel_time(epi_km, depth_km=DEPTH_KM, moho_km=MOHO_KM):
+    """First P arrival time in seconds at an epicentral distance."""
+    table = _p_table(float(depth_km), float(moho_km))
+    return np.interp(epi_km, np.arange(len(table)), table)
+
+
+def s_travel_time(epi_km, depth_km=DEPTH_KM, moho_km=MOHO_KM):
+    return p_travel_time(epi_km, depth_km, moho_km) * VP_VS
 
 
 def magnitude_from_pd(pd_m, epi_km):

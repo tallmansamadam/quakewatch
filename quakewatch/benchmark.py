@@ -42,11 +42,12 @@ MIN_STATIONS = 8            # with recordings; fewer is not a fair test
 LATENCY_S = 5.0
 
 
-def build_cases(per_region=20, quiet_per_region=4, distant=40, seed=2026):
+def build_cases(per_region=20, quiet_per_region=4, distant=40, seed=2026,
+                first=FIRST, last=LAST):
     rng = random.Random(seed)
     cases, seen = [], set()
     for name, (lat, lon, radius, _) in REGIONS.items():
-        quakes = fdsn.fetch_catalogue(lat, lon, radius, FIRST, LAST, 4.5, max_depth=60)
+        quakes = fdsn.fetch_catalogue(lat, lon, radius, first, last, 4.5, max_depth=60)
         big = [q for q in quakes if q[3] >= 6]
         rest = [q for q in quakes if q[3] < 6]
         rng.shuffle(rest)
@@ -58,9 +59,8 @@ def build_cases(per_region=20, quiet_per_region=4, distant=40, seed=2026):
                           "lon": qlon, "magnitude": mag, "depth": depth, "place": place})
         for _ in range(quiet_per_region):
             cases.append({"kind": "quiet", "region": name, "seconds": 900,
-                          "time": float(rng.randrange(int(parse("2018-01-01T00:00:00")),
-                                                      int(parse(LAST))))})
-    great = fdsn.fetch_catalogue(0, 0, 20000, FIRST, LAST, 7.2)
+                          "time": float(rng.randrange(int(parse(first)), int(parse(last))))})
+    great = fdsn.fetch_catalogue(0, 0, 20000, first, last, 7.2)
     rng.shuffle(great)
     for t, qlat, qlon, mag, place, depth in great[:distant]:
         far = [n for n, r in REGIONS.items()

@@ -291,7 +291,7 @@ def main(argv=None):
     scan.add_argument("--center", choices=sorted(fdsn.DATA_CENTERS), default="earthscope")
 
     bench = sub.add_parser("benchmark", help="score the detector on hundreds of cases")
-    bench.add_argument("--output", default="benchmark/results.jsonl")
+    bench.add_argument("--output", default="benchmark/2015-2026.jsonl")
     bench.add_argument("--workers", type=int, default=3)
     bench.add_argument("--limit", type=int, help="run only this many new cases")
     bench.add_argument("--seed", type=int, default=2026, help="which random sample")

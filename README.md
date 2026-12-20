@@ -61,35 +61,28 @@ dashboard shows how many are live; fewer than about 15 will work poorly.
 
 ## Measured results
 
-Replays of real recordings from the EarthScope archive, with a 5-second data
-delay added. Warning is for Los Angeles.
+Version 0.2 was replayed on 279 real earthquakes in 13 regions of the US, Chile,
+Costa Rica, Italy, Greece and New Zealand. It also ran through 15.5 hours of quiet
+data and 51 great earthquakes far away. The full scorecard, every miss and the
+raw results are in [benchmark/](benchmark/README.md).
 
-| Earthquake | Detected after | Magnitude found | Location error | Warning |
-|---|---|---|---|---|
-| M7.1 Ridgecrest, 2019-07-06 | 18 s | 6.1 | 3 km | 35 s |
-| M6.4 Ridgecrest, 2019-07-04 | 17 s | 6.1 | 3 km | 36 s |
-| M5.5 Little Lake, 2019-07-06 | 24 s | 5.8 | 1 km | 21 s |
-| M5.4 Searles Valley, 2019-07-05 | 15 s | 5.6 | 3 km | below alert limit |
-| M5.4 Rio Dell, 2023-01-01 | 28 s | 5.3 | 10 km | too far away to alert |
-
-False-alarm scans around Los Angeles: no alerts in 2 ordinary hours, in 30
-minutes containing waves from the M8.0 Peru earthquake, or in 30 minutes of the
-Ridgecrest aftershocks, where all three M2.5+ earthquakes were found.
-
-This is a small sample, and thresholds were adjusted on some of these same
-recordings. Treat it as a sanity check, not a validation.
+- **Found:** 265 of 279 earthquakes, and 42 of 44 at M6 or more.
+- **Alerted:** for 42 of 44 at M6 or more.
+- **False alerts:** 2, both from known weaknesses listed in the benchmark.
+- **Usually too late:** in 31 of the 42 M6+ alerts, strong shaking had already
+  reached every place that would feel it.
 
 ## Limits
 
-- **No warning close to the epicentre.** Detection took 15 to 28 seconds in these
-  tests, and S waves cover roughly 50 to 95 km in that time. Places inside that
-  radius shake first.
+- **No warning close to the epicentre.** Detection typically takes 13 to 21
+  seconds, and S waves cover roughly 45 to 75 km in that time. Places inside
+  that radius shake first, and that is usually where shaking is strongest.
 - **Great earthquakes are undersized.** Four seconds of P wave cannot show how
-  long a rupture will grow, and it is treated as a point. The M7.1 read as 6.1.
+  long a rupture will grow, and it is treated as a point. M6.5+ quakes average 0.7 too small.
 - **Public data is slow.** Live delay was 4 to 5 seconds when measured. Official
   systems use faster direct links and denser networks.
-- **Depth is fixed at 8 km.** Deep subduction earthquakes will be misplaced.
-- **The distant-earthquake filter** was set using one distant event.
+- **Depth is estimated only roughly**, from a few choices between 5 and 45 km.
+- **The distant-earthquake filter** let 1 of 51 great distant earthquakes through.
 - **Nothing watches the watcher.** If your computer sleeps or goes offline there
   is no alert.
 

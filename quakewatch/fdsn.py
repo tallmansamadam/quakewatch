@@ -19,6 +19,9 @@ log = logging.getLogger("quakewatch")
 DATA_CENTERS = {
     "earthscope": "https://service.earthscope.org",
     "scedc": "https://service.scedc.caltech.edu",
+    "ingv": "https://webservices.ingv.it",
+    "noa": "https://eida.gein.noa.gr",
+    "geonet": "https://service.geonet.org.nz",
 }
 USGS = "https://earthquake.usgs.gov/fdsnws/event/1/query"
 
@@ -115,16 +118,18 @@ def fetch_event(event_id):
             "depth": depth, "magnitude": p["mag"], "title": p["title"]}
 
 
-def fetch_catalogue(lat, lon, radius_km, start, end, min_magnitude):
-    """Catalogue events in a circle, as (time, lat, lon, magnitude, place)."""
+def fetch_catalogue(lat, lon, radius_km, start, end, min_magnitude, max_depth=800):
+    """Catalogue events in a circle: (time, lat, lon, magnitude, place, depth)."""
     url = USGS + "?" + urllib.parse.urlencode({
+        "eventtype": "earthquake", "maxdepth": max_depth,
         "format": "geojson", "latitude": lat, "longitude": lon,
         "maxradiuskm": radius_km, "starttime": start, "endtime": end,
         "minmagnitude": min_magnitude, "orderby": "time-asc"})
     return [(f["properties"]["time"] / 1000, f["geometry"]["coordinates"][1],
              f["geometry"]["coordinates"][0], f["properties"]["mag"],
-             f["properties"]["place"])
-            for f in json.loads(_get(url, timeout=60))["features"]]
+             f["properties"]["place"], f["geometry"]["coordinates"][2] or 0.0)
+            for f in json.loads(_get(url, timeout=60))["features"]
+            if f["properties"]["mag"] is not None]
 
 
 def fetch_waveforms(channels, start, end, center="earthscope", cache=None):

@@ -1,6 +1,5 @@
 """Command line: live, replay and demo."""
 import argparse
-import datetime as dt
 import json
 import logging
 import threading
@@ -10,9 +9,10 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from . import fdsn, physics, replay, seedlink, simulate
+from . import benchmark, fdsn, physics, replay, seedlink, simulate
 from .engine import Engine, Settings
 from .server import serve
+from .timefmt import iso, parse
 
 log = logging.getLogger("quakewatch")
 
@@ -39,10 +39,6 @@ def load_config(path):
                                  + ", ".join(sorted(unknown)))
             config[section].update(values)
     return config
-
-
-def iso(t):
-    return dt.datetime.fromtimestamp(t, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")
 
 
 def webhook_sender(url):
@@ -198,10 +194,7 @@ def cmd_replay(args, config):
 def cmd_scan(args, config):
     """Count hits, misses and false events over a stretch of past data."""
     h, n = config["home"], config["network"]
-    begin = dt.datetime.fromisoformat(args.start)
-    if begin.tzinfo is None:
-        begin = begin.replace(tzinfo=dt.timezone.utc)
-    start = begin.timestamp()
+    start = parse(args.start)
     end = start + args.minutes * 60
     channels = fdsn.fetch_channels(h["lat"], h["lon"], n["radius_km"], iso(start), iso(end),
                                    n["networks"], args.center, n["max_stations"], args.cache)
@@ -230,6 +223,11 @@ def cmd_scan(args, config):
           f"{sum(e.alerted is not None for e in engine.events)}")
     for q in missed:
         print(f"  missed {iso(q[0])} M{q[3]:.1f} {q[4]}")
+
+
+def cmd_benchmark(args, config):
+    results = benchmark.run(args.output, args.cache, args.workers, args.limit)
+    print("\n" + benchmark.summary(results))
 
 
 def cmd_demo(args, config):
@@ -291,6 +289,11 @@ def main(argv=None):
     scan.add_argument("--min-magnitude", type=float, default=2.5)
     scan.add_argument("--center", choices=sorted(fdsn.DATA_CENTERS), default="earthscope")
 
+    bench = sub.add_parser("benchmark", help="score the detector on hundreds of cases")
+    bench.add_argument("--output", default="benchmark/results.jsonl")
+    bench.add_argument("--workers", type=int, default=3)
+    bench.add_argument("--limit", type=int, help="run only this many new cases")
+
     demo = sub.add_parser("demo", help="simulated earthquake, no network needed")
     demo.add_argument("--magnitude", type=float, default=6.8)
     common(demo)
@@ -300,6 +303,7 @@ def main(argv=None):
                         format="%(asctime)s %(levelname)s %(message)s")
     config = load_config(args.config)
     command = {"live": cmd_live, "replay": cmd_replay, "scan": cmd_scan,
+               "benchmark": cmd_benchmark,
                "demo": cmd_demo}[args.command]
     try:
         command(args, config)

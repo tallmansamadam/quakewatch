@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quakewatch"
+version = "0.1.0"
+description = "Open-source earthquake early-warning detector using public seismometer feeds"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = ["numpy", "scipy", "obspy>=1.4.1"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+quakewatch = "quakewatch.cli:main"
+
+[tool.setuptools]
+packages = ["quakewatch"]
+
+[tool.setuptools.package-data]
+quakewatch = ["dashboard.html"]

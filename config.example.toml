@@ -1,0 +1,24 @@
+# Copy to config.toml and run: quakewatch -c config.toml live
+
+[home]                      # the place to warn
+name = "Los Angeles"
+lat = 34.05
+lon = -118.25
+
+[alert]                     # both limits must be reached
+min_magnitude = 4.5
+min_intensity = 3.0         # predicted shaking at home, Modified Mercalli scale
+webhook = ""                # optional URL that receives each live alert as JSON
+
+[network]
+networks = "*"              # or a list of codes, such as "CI,NC,BK"
+radius_km = 250             # how far from home to use stations
+max_stations = 120
+min_stations = 4            # stations that must agree before an event is declared
+host = "rtserve.earthscope.org"
+port = 18000
+
+[dashboard]
+host = "127.0.0.1"          # only this computer can open it
+port = 8765
+map_tiles = true            # false: plain grid, nothing requested from OpenStreetMap

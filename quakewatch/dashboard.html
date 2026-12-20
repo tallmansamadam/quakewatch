@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuakeWatch</title>
+<style>
+:root{--bg:#11161a;--panel:#192127;--line:#2c373f;--text:#e6ebee;--dim:#94a3ad;
+ --ok:#4fb39a;--p:#f0c04a;--s:#ef6a4c;--home:#8cc4ff}
+*{box-sizing:border-box}
+body{margin:0;height:100vh;display:grid;grid-template:auto 1fr/1fr 340px;background:var(--bg);
+ color:var(--text);font:15px/1.45 system-ui,"Segoe UI",sans-serif}
+#banner{grid-column:1/-1;display:flex;align-items:center;gap:24px;padding:14px 20px;
+ border-bottom:1px solid var(--line);min-height:84px}
+#count{font-size:52px;line-height:1;font-weight:650;font-variant-numeric:tabular-nums}
+#count:empty{display:none}
+#head{font-size:21px;font-weight:600}
+#sub{color:var(--dim)}
+#banner.alarm{background:#a52c14;border-color:#a52c14}
+#banner.alarm #sub{color:#ffe3dc}
+#sound{margin-left:auto;flex:none}
+button{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);
+ border-radius:6px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--dim)}
+button:focus-visible,canvas:focus-visible{outline:2px solid var(--home);outline-offset:2px}
+#mapbox{position:relative;min-height:0;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+#credit{position:absolute;right:6px;bottom:4px;font-size:11px;color:var(--dim)}
+#credit a{color:inherit}
+#mode{position:absolute;left:12px;top:12px;background:#7a5a12;padding:4px 10px;border-radius:4px}
+aside{border-left:1px solid var(--line);background:var(--panel);padding:18px;overflow:auto}
+h2{font-size:15px;margin:0 0 8px}
+dl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:0 0 24px}
+dt{color:var(--dim)}dd{margin:0;font-variant-numeric:tabular-nums}
+#events{list-style:none;margin:0 0 24px;padding:0}
+#events li{display:grid;grid-template-columns:52px 1fr;padding:9px 0;border-top:1px solid var(--line)}
+#events b{font-size:19px;font-variant-numeric:tabular-nums}
+#events small{color:var(--dim);display:block}
+#events .off{opacity:.55}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--dim);font-size:13px;margin-bottom:20px}
+.key i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+#note{font-size:13px;color:var(--dim);margin:0}
+@media(max-width:760px){body{grid-template:auto 55vh auto/1fr;height:auto}
+ aside{border-left:0;border-top:1px solid var(--line)}#banner{flex-wrap:wrap;gap:10px 18px}}
+</style>
+</head>
+<body>
+<header id="banner">
+ <div id="count"></div>
+ <div role="status" aria-live="assertive"><div id="head">Connecting…</div><div id="sub"></div></div>
+ <button id="sound">Turn on alarm sound</button>
+</header>
+<div id="mapbox"><canvas id="map" tabindex="0" aria-label="Map of stations and earthquakes"></canvas>
+ <div id="mode" hidden></div><div id="credit"></div></div>
+<aside>
+ <h2>Network</h2>
+ <dl><dt>Stations live</dt><dd id="live">–</dd><dt>Typical data delay</dt><dd id="delay">–</dd>
+ <dt>Time (UTC)</dt><dd id="clock">–</dd></dl>
+ <h2>Detected earthquakes</h2><ul id="events"></ul>
+ <div class="key"><span><i style="background:var(--ok)"></i>Station live</span>
+ <span><i style="background:#5d6b74"></i>No data</span>
+ <span><i style="background:var(--p)"></i>P wave, station triggered</span>
+ <span><i style="background:var(--s)"></i>S wave, strong shaking</span>
+ <span><i style="background:var(--home)"></i>Your location</span></div>
+ <p id="note">Experimental. Do not rely on this for safety. Use your official public
+ warning service, and if you feel shaking, protect yourself at once.</p>
+</aside>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),cv=$("map"),g=cv.getContext("2d");
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const C={ok:css("--ok"),p:css("--p"),s:css("--s"),home:css("--home"),dim:css("--dim"),text:css("--text")};
+let S=null,got=0,rate=1,view=null,audio=null,failed=0;
+const rung=new Set(),tiles=new Map();
+
+// Web Mercator, in units of the whole world = 1
+const mx=lon=>(lon+180)/360;
+const my=lat=>{const s=Math.sin(lat*Math.PI/180);return .5-Math.log((1+s)/(1-s))/(4*Math.PI)};
+const size=()=>256*2**view.z;
+const px=(lat,lon)=>[(mx(lon)-view.x)*size()+cv.clientWidth/2,(my(lat)-view.y)*size()+cv.clientHeight/2];
+
+// Same travel-time model as physics.py, inverted: wave radius after t seconds
+const SL=Math.sqrt(1/36-1/62.41);
+function radius(t,ratio){t/=ratio;if(t*6<=8)return 0;
+ return Math.max(Math.sqrt((t*6)**2-64),(t-52*SL)*7.9)}
+const now=()=>S.now+(performance.now()-got)/1000*rate;
+
+function fit(){const a=S.stations.map(s=>[mx(s.lon),my(s.lat)]);a.push([mx(S.home.lon),my(S.home.lat)]);
+ const xs=a.map(p=>p[0]),ys=a.map(p=>p[1]);
+ const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+ const z=Math.log2(Math.min(cv.clientWidth/(x1-x0||1e-3),cv.clientHeight/(y1-y0||1e-3))*.86/256);
+ view={x:(x0+x1)/2,y:(y0+y1)/2,z:Math.min(Math.max(z,2),12)}}
+
+function drawTiles(){const z=Math.round(view.z),n=2**z,w=size()/n,W=cv.clientWidth,H=cv.clientHeight;
+ const cx=view.x*n,cy=view.y*n;
+ for(let x=Math.floor(cx-W/2/w);x<=cx+W/2/w;x++)for(let y=Math.floor(cy-H/2/w);y<=cy+H/2/w;y++){
+  if(y<0||y>=n)continue;
+  const k=`${z}/${((x%n)+n)%n}/${y}`;let t=tiles.get(k);
+  if(!t){t=new Image();t.src=`https://tile.openstreetmap.org/${k}.png`;tiles.set(k,t);
+   if(tiles.size>400)tiles.delete(tiles.keys().next().value)}
+  if(t.complete&&t.naturalWidth)g.drawImage(t,(x-cx)*w+W/2,(y-cy)*w+H/2,w+.5,w+.5)}}
+
+function grid(){g.strokeStyle="#ffffff14";g.fillStyle=C.dim;g.lineWidth=1;g.font="11px system-ui";
+ const step=view.z>8?.5:view.z>6?1:5,W=cv.clientWidth,H=cv.clientHeight;
+ for(let l=-180;l<=180;l+=step){const x=px(0,l)[0];if(x<0||x>W)continue;
+  g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke();g.fillText(l+"°",x+3,H-6)}
+ for(let l=-80;l<=80;l+=step){const y=px(l,0)[1];if(y<0||y>H)continue;
+  g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke();g.fillText(l+"°",4,y-3)}}
+
+function dot(lat,lon,r,c){const [x,y]=px(lat,lon);g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill();
+ g.strokeStyle="#11161a";g.lineWidth=1;g.stroke();return[x,y]}
+
+function draw(){requestAnimationFrame(draw);if(!S||!cv.clientWidth)return;if(!view)fit();
+ const d=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;
+ if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}
+ g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);
+ if(S.tiles){g.filter="grayscale(1) invert(1) brightness(.62) contrast(.9)";drawTiles();g.filter="none"}else grid();
+ const t=now();
+ for(const e of S.events){if(e.status!=="active")continue;
+  const [x,y]=px(e.lat,e.lon),k=size()/(40030*Math.cos(e.lat*Math.PI/180));
+  for(const[q,c]of[[1,C.p],[1.73,C.s]]){const r=radius(t-e.origin,q)*k;if(r<=0||r>4000)continue;
+   g.beginPath();g.arc(x,y,r,0,7);g.strokeStyle=c;g.lineWidth=2.5;g.stroke();
+   if(q>1){g.globalAlpha=.1;g.fillStyle=c;g.fill();g.globalAlpha=1}}}
+ for(const s of S.stations)dot(s.lat,s.lon,s.picked?6:3.5,s.picked?C.p:s.delay!==null&&s.delay<60?C.ok:"#5d6b74");
+ g.font="600 13px system-ui";
+ for(const e of S.events){if(e.status==="cancelled"||e.status==="distant")continue;
+  const[x,y]=px(e.lat,e.lon);g.strokeStyle=C.s;g.lineWidth=3;g.globalAlpha=e.status==="active"?1:.5;
+  g.beginPath();g.moveTo(x-7,y-7);g.lineTo(x+7,y+7);g.moveTo(x+7,y-7);g.lineTo(x-7,y+7);g.stroke();
+  if(e.magnitude!==null)label("M"+e.magnitude.toFixed(1),x+12,y+4);g.globalAlpha=1}
+ const[x,y]=dot(S.home.lat,S.home.lon,7,C.home);label(S.home.name,x+12,y+4);banner(t)}
+function label(s,x,y){g.lineWidth=4;g.strokeStyle="#11161a";g.strokeText(s,x,y);g.fillStyle=C.text;g.fillText(s,x,y)}
+
+const ROMAN=["","I","II","III","IV","V","VI","VII","VIII","IX","X"];
+const FEEL=["","not felt","barely felt","weak","light","moderate","strong","very strong","severe","violent","extreme"];
+const set=(id,v)=>{const n=$(id);if(n.textContent!==v)n.textContent=v};
+function banner(t){const b=$("banner");
+ const e=S.events.filter(e=>e.alerted&&e.status==="active"&&t-e.home.s_arrival<60).at(-1);
+ b.classList.toggle("alarm",!!e&&failed<4);
+ if(failed>=4){set("count","");set("head","Detector not responding");set("sub","The program has stopped or was closed.");return}
+ if(e){const left=e.home.s_arrival-t,m=Math.round(e.home.intensity);
+  set("count",left>0?Math.ceil(left)+" s":"NOW");
+  set("head",m>=5?"Drop, cover, and hold on":"Earthquake: shaking expected");
+  set("sub",`Magnitude ${e.magnitude.toFixed(1)}, ${Math.round(e.home.distance_km)} km from ${S.home.name}. Expect ${FEEL[m]} shaking (intensity ${ROMAN[m]}).`);
+  if(!rung.has(e.id)){rung.add(e.id);alarm()}return}
+ const live=S.stations.filter(s=>s.delay!==null&&s.delay<60).length;set("count","");
+ if(live<4){set("head","Waiting for station data");set("sub","Earthquakes cannot be detected until at least 4 stations are live.")}
+ else{set("head","No alert");set("sub",`Watching ${live} stations around ${S.home.name}.`)}}
+
+function alarm(){if(!audio)return;for(let i=0;i<12;i++){const o=audio.createOscillator(),v=audio.createGain();
+ const t=audio.currentTime+i*.4;o.frequency.value=i%2?740:988;o.type="square";v.gain.setValueAtTime(.2,t);
+ v.gain.setValueAtTime(0,t+.3);o.connect(v).connect(audio.destination);o.start(t);o.stop(t+.31)}}
+$("sound").onclick=()=>{if(audio){audio.close();audio=null;$("sound").textContent="Turn on alarm sound";return}
+ audio=new AudioContext();$("sound").textContent="Alarm sound is on";
+ const o=audio.createOscillator(),v=audio.createGain();v.gain.value=.08;o.connect(v).connect(audio.destination);
+ o.start();o.stop(audio.currentTime+.12)};
+
+function panel(){const live=S.stations.filter(s=>s.delay!==null&&s.delay<60).map(s=>s.delay).sort((a,b)=>a-b);
+ set("live",`${live.length} of ${S.stations.length}`);
+ set("delay",live.length?live[live.length>>1].toFixed(1)+" s":"–");
+ set("clock",new Date(S.now*1000).toISOString().slice(11,19));
+ $("mode").hidden=S.mode==="live";
+ $("mode").textContent=S.mode==="demo"?"Simulation, not a real earthquake":"Replay of a past earthquake";
+ const list=$("events");list.replaceChildren();
+ if(!S.events.length){const li=document.createElement("li");li.style.display="block";
+  li.textContent="None since the detector started.";list.append(li)}
+ for(const e of[...S.events].reverse()){const li=document.createElement("li"),b=document.createElement("b"),
+  d=document.createElement("div"),s=document.createElement("small");
+  b.textContent=e.magnitude===null?"M?":e.magnitude.toFixed(1);
+  d.textContent=`${Math.round(e.home.distance_km)} km from ${S.home.name}`;
+  const state={cancelled:", withdrawn",distant:", distant earthquake"}[e.status]||(e.alerted?", alert sent":"");
+  s.textContent=`${new Date(e.origin*1000).toISOString().slice(0,19).replace("T"," ")}, ${e.stations} stations${state}`;
+  if(state&&!e.alerted)li.className="off";d.append(s);li.append(b,d);list.append(li)}}
+
+async function poll(){try{const r=await fetch("/api/state",{signal:AbortSignal.timeout(3000)}),n=await r.json(),at=performance.now();
+ // A replay may run faster than real time, so learn the pace of its clock.
+ if(S&&n.mode!=="live"){const v=(n.now-S.now)/((at-got)/1000);rate=v<.05?0:v}
+ if(!S&&n.tiles){const a=document.createElement("a");a.href="https://www.openstreetmap.org/copyright";
+  a.textContent="© OpenStreetMap contributors";$("credit").append(a)}
+ S=n;got=at;failed=0;panel()}catch{failed++;if(!S&&failed>3)set("head","Detector not responding")}
+ setTimeout(poll,400)}
+
+let drag=null;
+cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(!drag||!view)return;view.x-=(e.clientX-drag[0])/size();view.y-=(e.clientY-drag[1])/size();drag=[e.clientX,e.clientY]};
+cv.onpointerup=cv.onpointercancel=()=>drag=null;
+const zoom=d=>{if(view)view.z=Math.min(Math.max(view.z+d,2),14)};
+cv.addEventListener("wheel",e=>{e.preventDefault();zoom(-Math.sign(e.deltaY)*.25)},{passive:false});
+cv.onkeydown=e=>{const k=e.key;if(!view)return;if(k==="+"||k==="=")zoom(.5);else if(k==="-")zoom(-.5);
+ else if(k==="0")fit();else if(k.startsWith("Arrow")){const m=60/size();
+ if(k==="ArrowLeft")view.x-=m;if(k==="ArrowRight")view.x+=m;if(k==="ArrowUp")view.y-=m;if(k==="ArrowDown")view.y+=m}else return;e.preventDefault()};
+poll();draw();
+</script>
+</body>
+</html>

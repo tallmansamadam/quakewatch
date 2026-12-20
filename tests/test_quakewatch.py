@@ -211,6 +211,31 @@ def test_seedlink_stream_and_reconnect():
     server.close()
 
 
+def test_parse_http_streams():
+    text = ("FDSN:CI_PAS__H_N_Z/MSEED 2023-11-14T20:00:00.1Z 2023-11-14T22:13:00.123456Z\n"
+            "FDSN:CI_ADO_10_H_H_Z/MSEED 2023-11-14T20:00:00Z 2020-01-01T00:00:00Z\n"
+            "garbage\n")
+    assert seedlink.parse_http_streams(text, T0, 300) == {("CI", "PAS", "", "HNZ")}
+
+
+def test_startup_survives_dropped_connections(monkeypatch, tmp_path):
+    key = ("CI", "PAS", "", "HNZ")
+    answers = [ConnectionResetError("dropped"), seedlink.SeedLinkError("cut"), {key}]
+
+    def flaky(host, port):
+        a = answers.pop(0)
+        if isinstance(a, Exception):
+            raise a
+        return a
+
+    monkeypatch.setattr(seedlink, "streaming_now", flaky)
+    assert cli.find_streams("x", 1, tmp_path, waits=(0, 0)) == {key}
+    answers[:] = [OSError("down")] * 9
+    assert cli.find_streams("x", 1, tmp_path, waits=(0, 0)) == {key}   # remembered
+    assert cli.find_streams("y", 1, tmp_path, waits=(0, 0)) is None    # other server
+    assert cli.find_streams("x", 1, waits=(0, 0)) is None
+
+
 def test_config_rejects_typos(tmp_path):
     f = tmp_path / "c.toml"
     f.write_text("[home]\nlattitude = 3\n")

@@ -4,10 +4,12 @@ SeedLink is the protocol seismic networks use to stream data. The server sends
 520-byte packets: an 8-byte header ("SL" + sequence) and one miniSEED record.
 """
 import datetime as dt
+import http.client
 import logging
 import socket
 import struct
 import time
+import urllib.request
 import xml.etree.ElementTree as ET
 
 from .fdsn import decode
@@ -30,7 +32,37 @@ def streaming_now(host, port, max_age=300):
     """Channel keys the server has fresh data for.
 
     Asking matters because servers answer OK to stations they do not carry.
+    RingServer gives a short list over HTTP. Other servers only have the
+    SeedLink listing of every stream, which is several megabytes.
     """
+    url = f"http://{host}:{port}/streams?match=_H_%5BHN%5D_Z/"
+    try:
+        with urllib.request.urlopen(url, timeout=20) as r:
+            found = parse_http_streams(r.read().decode("ascii", "replace"),
+                                       time.time(), max_age)
+        if found:
+            return found
+    except (OSError, http.client.HTTPException) as e:
+        log.debug("no HTTP stream list: %s", e)
+    return _seedlink_streams(host, port, max_age)
+
+
+def parse_http_streams(text, now, max_age):
+    """Lines like FDSN:CI_PAS__H_N_Z/MSEED <start> <end>."""
+    fresh = set()
+    for line in text.splitlines():
+        try:
+            name, _, stamp = line.split()
+            net, sta, loc, band, source, sub = name[5:].split("/")[0].split("_")
+            end = dt.datetime.fromisoformat(stamp.replace("Z", "+00:00")).timestamp()
+        except ValueError:
+            continue
+        if name.startswith("FDSN:") and now - end < max_age:
+            fresh.add((net, sta, loc, band + source + sub))
+    return fresh
+
+
+def _seedlink_streams(host, port, max_age):
     text = []
     with socket.create_connection((host, port), timeout=30) as sock:
         sock.settimeout(60)

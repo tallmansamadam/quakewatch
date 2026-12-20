@@ -8,6 +8,19 @@ warns you before the slower, damaging S wave arrives.
 > late, or warn for nothing. Use your official public warning service, and if
 > you feel shaking, protect yourself at once.
 
+![Map of the 2019 M7.1 Ridgecrest earthquake replay, with a 31-second countdown for Los Angeles](docs/replay-m7.1-ridgecrest.jpg)
+
+*Replay of the real 2019 M7.1 Ridgecrest recordings. The yellow ring is the P
+wave, the red ring the stronger S wave, and yellow dots are stations that have
+triggered. Los Angeles has 31 seconds left.*
+
+![Map of 62 live seismometers across Southern California](docs/live-stations.jpg)
+
+*The live station network on 2026-12-20. A lone yellow dot is local noise; at
+least four stations must agree before anything is declared.*
+
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+
 ## Install
 
 Needs Python 3.11 or newer.

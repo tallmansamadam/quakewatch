@@ -81,15 +81,40 @@ def wait_forever():
         pass
 
 
+def find_streams(host, port, cache=None, waits=(2, 5, 10, 20)):
+    """Ask what is streaming, riding out brief server trouble.
+
+    If it never answers, use the last list it gave. Without one, return None,
+    which means "try every known station".
+    """
+    saved = Path(cache) / "streams.json" if cache else None
+    for wait in (*waits, None):
+        try:
+            found = seedlink.streaming_now(host, port)
+            if saved:
+                saved.parent.mkdir(parents=True, exist_ok=True)
+                saved.write_text(json.dumps([host, sorted(found)]))
+            return found
+        except (OSError, seedlink.SeedLinkError, seedlink.ET.ParseError) as e:
+            if wait is None:
+                try:
+                    old_host, keys = json.loads(saved.read_text()) if saved else ("", [])
+                except (OSError, ValueError):
+                    old_host, keys = "", []
+                if old_host == host:
+                    log.warning("%s; using the last known station list", e)
+                    return {tuple(k) for k in keys}
+                log.warning("%s; trying every known station instead", e)
+                return None
+            log.warning("could not list stations (%s); retrying in %d s", e, wait)
+            time.sleep(wait)
+
+
 def cmd_live(args, config):
     h, n = config["home"], config["network"]
     now = time.time()
     print("Asking the server which stations are streaming ...", flush=True)
-    try:
-        fresh = seedlink.streaming_now(n["host"], n["port"])
-    except (seedlink.SeedLinkError, seedlink.ET.ParseError) as e:
-        log.warning("%s; trying every known station instead", e)
-        fresh = None
+    fresh = find_streams(n["host"], n["port"], args.cache)
     channels = fdsn.fetch_channels(
         h["lat"], h["lon"], n["radius_km"], iso(now // 86400 * 86400), iso(now + 86400 * 365),
         n["networks"], max_stations=n["max_stations"], cache=args.cache, only=fresh)

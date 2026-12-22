@@ -20,6 +20,14 @@ MAX_MEAN_RESIDUAL_S = 0.6
 MIN_COVERAGE = 0.5        # share of nearby live stations that must have picked
 DUPLICATE_S = 4.0         # two origins closer than this are one event
 BUSY_COVERAGE = 0.75      # stricter while another event is still ringing
+# Two stations are enough when both shake this hard, this quickly. Noise is
+# weaker and waves from distant great earthquakes are slower.
+STRONG_PV = 3e-4          # peak P-wave ground velocity, m/s
+STRONG_MAX_PERIOD_S = 2.2
+STRONG_MIN_WINDOW_S = 0.5
+STRONG_MAX_APART_KM = 100.0
+STRONG_FRESH_S = 15.0
+ROUGH_PICKS = 8           # a fast event with fewer picks may still be replaced
 EVENT_LIFE_S = 180.0
 
 
@@ -64,6 +72,12 @@ class StationPick:
         """Did this pick show ground motion clearly above the noise?"""
         return any((c.pd(PD_WINDOW_S) or 0) > 3 * c.noise_pd for c in self.channels)
 
+    def strong(self):
+        """Is this unmistakably a strong local P wave?"""
+        return any(c.window >= STRONG_MIN_WINDOW_S and c.pv() >= STRONG_PV
+                   and (c.period(PD_WINDOW_S) or 99) <= STRONG_MAX_PERIOD_S
+                   for c in self.channels)
+
     def displacement(self, max_window):
         """(Pd, seconds used) from the best usable channel, or None."""
         best = None
@@ -93,6 +107,7 @@ class Event:
     period: float | None = None       # dominant P-wave period, s
     detected: float = 0.0             # when we first declared it
     updated: float = 0.0
+    strong_start: bool = False        # declared by the two-station fast path
     alerted: float | None = None
     alert_info: dict | None = None
     status: str = "active"            # active, cancelled, distant, final
@@ -149,6 +164,7 @@ class Engine:
                 picker = self._pickers[key] = ChannelPicker(fs, channel.kind, clip)
             for p in picker.process(t0, counts / channel.scale, np.abs(counts).max()):
                 self._new_pick(st, p, now)
+            self._fast_start(now)
             self._refresh(now)
 
     def tick(self, now):
@@ -169,9 +185,21 @@ class Engine:
         sp = StationPick(st, channel_pick.time, [channel_pick])
         for e in reversed(self.events):
             if e.status == "active" and self._absorb(e, sp, now):
+                if e.strong_start and len(e.picks) < ROUGH_PICKS:
+                    self._collect(e, now)
                 return
         self._loose.append(sp)
         self._nucleate(sp, now)
+
+    def _collect(self, e, now):
+        """Give waiting picks another chance to join e, as its location improves."""
+        joined = True
+        while joined:
+            joined = False
+            for sp in list(self._loose):
+                if self._absorb(e, sp, now):
+                    self._loose.remove(sp)
+                    joined = True
 
     def _absorb(self, e, sp, now):
         """Join the pick to e, or discard it if it is e's S wave.
@@ -186,6 +214,18 @@ class Engine:
             e.picks[sp.station.name] = sp
             self._relocate(e, now)
             return True
+        # A location from very few stations is rough. If this pick and the
+        # ones already there agree on a better one, it belongs.
+        # Earlier picks and big jumps are left out: that is what noise looks like.
+        if (e.strong_start and len(e.picks) < 6 and abs(late) < 10
+                and sp.station.name not in e.picks
+                and sp.time > min(q.time for q in e.picks.values())):
+            trial = self._locate([*e.picks.values(), sp])
+            if (np.abs(trial[3]).max() <= MAX_RESIDUAL_S
+                    and abs(trial[2] - e.origin) < 4.0):
+                e.picks[sp.station.name] = sp
+                self._relocate(e, now)
+                return True
         s_minus_p = float(ph.p_travel_time(dist, e.depth, e.moho) * (ph.VP_VS - 1))
         if abs(late - s_minus_p) > JOIN_RESIDUAL_S + 0.03 * dist:
             return False
@@ -196,17 +236,44 @@ class Engine:
             return own.measurable()
         return e.n_mag >= 3
 
-    def _nucleate(self, newest, now):
+    def _fast_start(self, now):
+        """Declare an event from two neighbouring stations that shake hard."""
+        # Only fresh picks: old leftovers can pair up by chance much later.
+        strong = [sp for sp in self._loose
+                  if sp.station.data_time - sp.time <= STRONG_FRESH_S and sp.strong()]
+        if len(strong) < 2:
+            return
+        # S waves of an event in progress are strong too, so wait for the
+        # usual number of stations while one is running.
+        if any(e.status != "cancelled" and e.n_mag >= 2 and now - e.origin < 90
+               for e in self.events):
+            return
+        strong.sort(key=lambda sp: sp.time)
+        for a, b in itertools.combinations(strong, 2):
+            d = float(ph.distance_km(a.station.lat, a.station.lon,
+                                     b.station.lat, b.station.lon))
+            if a.station is b.station or d > STRONG_MAX_APART_KM:
+                continue
+            if abs(a.time - b.time) <= d / 5.5 + 0.5:
+                if self._nucleate(b, now, need=2, only=[a, b]):
+                    return
+
+    def _nucleate(self, newest, now, need=None, only=None):
         while self._loose and self._loose[0].time < newest.time - ASSOC_WINDOW_S:
             self._loose.popleft()
+        # A two-station location is rough, so later stations may not match it.
+        # The usual solution, which may reuse its picks, then takes over.
+        rough = [e for e in self.events if e.strong_start and e.status == "active"
+                 and len(e.picks) < ROUGH_PICKS] if only is None else []
+        pool = [*(only or self._loose), *(sp for e in rough for sp in e.picks.values())]
         group = {}
-        for sp in self._loose:
+        for sp in pool:
             d = float(ph.distance_km(newest.station.lat, newest.station.lon,
                                      sp.station.lat, sp.station.lon))
             # Two stations cannot see one P wave further apart than it can travel.
             if d < 250 and abs(sp.time - newest.time) <= d / 5.5 + 1.0:
                 group[sp.station.name] = sp
-        need = self.settings.min_stations
+        need = need or self.settings.min_stations
         while len(group) >= need:
             lat, lon, origin, res, crust = self._locate(list(group.values()))
             mean = float(np.mean(np.abs(res)))
@@ -215,26 +282,37 @@ class Engine:
                 break
             del group[list(group)[worst]]
         else:
-            return
+            return False
         if newest.station.name not in group:
-            return
+            return False
+        shared = [e for e in rough if any(sp in group.values() for sp in e.picks.values())]
+        if any(len(group) <= len(e.picks) for e in shared):
+            return False
         # Stray S waves and echoes of a running event can line up by chance.
-        busy = any(e.status == "active" and abs(e.origin - origin) < 60
+        busy = any(e.status == "active" and e not in shared and abs(e.origin - origin) < 60
                    for e in self.events)
         if (self._coverage(lat, lon, origin, group, crust)
                 < (BUSY_COVERAGE if busy else MIN_COVERAGE)):
-            return
+            return False
         used = set(map(id, group.values()))
         self._loose = deque(sp for sp in self._loose if id(sp) not in used)
+        if shared:
+            e = shared[0]
+            e.picks, e.lat, e.lon, e.origin = group, lat, lon, origin
+            (e.depth, e.moho), e.residual = crust, mean
+            for other in shared[1:]:
+                other.status = "cancelled"
+            self._collect(e, now)
+            return True
         for e in self.events:
             if (e.status == "active" and abs(e.origin - origin) < DUPLICATE_S
                     and ph.distance_km(e.lat, e.lon, lat, lon) < 100):
-                return                # a second view of an event we already have
-        e = Event(next(self._ids), group, lat, lon, origin, *crust, mean, detected=now)
+                return False          # a second view of an event we already have
+        e = Event(next(self._ids), group, lat, lon, origin, *crust, mean, detected=now,
+                  strong_start=only is not None)
         self.events.append(e)
-        for sp in list(self._loose):
-            if self._absorb(e, sp, now):
-                self._loose.remove(sp)
+        self._collect(e, now)
+        return True
 
     def _locate(self, picks):
         """Grid search for the hypocentre.
@@ -256,8 +334,10 @@ class Engine:
                           for s in self._all])
         qlat, qlon = self._lat[quiet], self._lon[quiet]
         best = None
-        for depth in ph.DEPTHS_KM:
-            for moho in ph.MOHOS_KM:
+        # With under four picks depth cannot be told, so assume typical values.
+        few = len(picks) < 4
+        for depth in (ph.DEPTH_KM,) if few else ph.DEPTHS_KM:
+            for moho in (ph.MOHO_KM,) if few else ph.MOHOS_KM:
                 found = self._search(lats[first], lons[first], lats, lons, times, t_ref,
                                      qlat, qlon, depth, moho, len(picks))
                 if best is None or found[0] < best[0]:
@@ -279,6 +359,9 @@ class Engine:
                 near = ph.distance_km(glat[:, None], glon[:, None], qlat, qlon)
                 cost += 0.7 * (near < np.median(dist, axis=1, keepdims=True)).sum(
                     axis=1) / count
+            if count < 4:
+                # Many places fit so few picks: prefer those near the first one.
+                cost += 0.003 * dist[:, times.argmin()]
             best = int(cost.argmin())
             clat, clon = glat[best], glon[best]
         return (float(cost[best]), float(clat), float(clon), float(t_ref + t0[best, 0]),
@@ -381,7 +464,8 @@ class Engine:
 
     def _maybe_alert(self, e, now):
         s = self.settings
-        if e.alerted is not None or e.n_mag < 3 or e.magnitude < s.alert_magnitude:
+        need = 2 if e.strong_start else 3
+        if e.alerted is not None or e.n_mag < need or e.magnitude < s.alert_magnitude:
             return
         home = self.home_view(e)
         if home["intensity"] < s.alert_intensity:

@@ -16,8 +16,8 @@ triggered. Los Angeles has 31 seconds left.*
 
 ![Map of 62 live seismometers across Southern California](docs/live-stations.jpg)
 
-*The live station network on 2026-12-20. A lone yellow dot is local noise; at
-least four stations must agree before anything is declared.*
+*The live station network on 2026-12-20. A lone yellow dot is local noise; one
+station is never enough to declare an earthquake.*
 
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
 
@@ -51,7 +51,8 @@ dashboard shows how many are live; fewer than about 15 will work poorly.
 1. **Pick.** Each channel is filtered and its short-term energy compared with
    its long-term energy (STA/LTA). A sudden sustained jump is a P wave.
 2. **Associate and locate.** When at least four stations fit one origin, a grid
-   search finds it. Nearby stations that stayed quiet count against it.
+   search finds it. Two are enough if they are within 100 km of each other and
+   both shake hard and fast. Nearby stations that stayed quiet count against it.
 3. **Size.** Peak displacement in the first 4 seconds of P wave gives magnitude
    (Kuyuk & Allen, 2013).
 4. **Filter.** Waves from far-off great earthquakes are slow. Events whose wave
@@ -61,24 +62,26 @@ dashboard shows how many are live; fewer than about 15 will work poorly.
 
 ## Measured results
 
-Version 0.2 was replayed on 279 real earthquakes in 13 regions of the US, Chile,
-Costa Rica, Italy, Greece and New Zealand. It also ran through 15.5 hours of quiet
-data and 51 great earthquakes far away. The full scorecard, every miss and the
-raw results are in [benchmark/](benchmark/README.md).
+Version 0.3 was replayed on 348 real earthquakes in 13 regions of the US, Puerto
+Rico, Chile, Costa Rica, Italy, Greece and New Zealand. It also ran through 21
+hours of quiet data and 51 great earthquakes far away. The full scorecard, every
+miss and the raw results are in [benchmark/](benchmark/README.md).
 
-- **Found:** 265 of 279 earthquakes, and 42 of 44 at M6 or more.
-- **Alerted:** for 42 of 44 at M6 or more.
+- **Found:** 336 of 348 earthquakes.
+- **Alerted:** for 43 of 44 at M6 or more, typically 17 to 19 seconds after the
+  earthquake began. That is about 2 seconds sooner than version 0.2.
 - **False alerts:** 2, both from known weaknesses listed in the benchmark.
-- **Usually too late:** in 31 of the 42 M6+ alerts, strong shaking had already
+- **Often too late:** in 26 of the 43 M6+ alerts, strong shaking had already
   reached every place that would feel it.
 
 ## Limits
 
-- **No warning close to the epicentre.** Detection typically takes 13 to 21
-  seconds, and S waves cover roughly 45 to 75 km in that time. Places inside
+- **No warning close to the epicentre.** Alerts typically take 12 to 19
+  seconds, and S waves cover roughly 40 to 60 km in that time. Places inside
   that radius shake first, and that is usually where shaking is strongest.
 - **Great earthquakes are undersized.** Four seconds of P wave cannot show how
-  long a rupture will grow, and it is treated as a point. M6.5+ quakes average 0.7 too small.
+  long a rupture will grow, and it is treated as a point. M6.5+ quakes average
+  1.2 too small in the first alert and about 0.6 after later updates.
 - **Public data is slow.** Live delay was 4 to 5 seconds when measured. Official
   systems use faster direct links and denser networks.
 - **Depth is estimated only roughly**, from a few choices between 5 and 45 km.

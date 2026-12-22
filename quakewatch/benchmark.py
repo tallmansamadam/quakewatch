@@ -81,7 +81,7 @@ def _first_p(case, lat, lon):
     return case["time"] + arrivals[0].time
 
 
-def run_case(case, cache):
+def run_case(case, cache, latency=LATENCY_S):
     lat, lon, radius, center = REGIONS[case["region"]]
     result = dict(case)
     if case["kind"] == "quake":
@@ -106,7 +106,7 @@ def run_case(case, cache):
     settings = Settings("benchmark", lat, lon, alert_magnitude=ALERT_MAGNITUDE,
                         alert_intensity=0.0)
     engine = Engine(channels, settings)
-    replay.run(engine, traces, replay.Clock(), latency_s=LATENCY_S)
+    replay.run(engine, traces, replay.Clock(), latency_s=latency)
 
     known = fdsn.fetch_catalogue(lat, lon, radius + 300, iso(start - 60), iso(end), 0)
     result["false_alerts"], result["oversized"] = [], []
@@ -150,10 +150,10 @@ def run_case(case, cache):
             "blind_km": float(shaken[-1]) if len(shaken) else 0.0}
 
 
-def _safe(case, cache):
+def _safe(case, cache, latency=LATENCY_S):
     for attempt in range(3):
         try:
-            return run_case(case, cache)
+            return run_case(case, cache, latency)
         except urllib.error.HTTPError as e:
             if e.code == 404:                   # some centres say "no data" this way
                 return {**case, "outcome": "untestable", "stations": 0}
@@ -163,7 +163,7 @@ def _safe(case, cache):
     return {**case, "outcome": "error", "error": error}
 
 
-def run(path, cache, workers=3, limit=None, **sample):
+def run(path, cache, workers=3, limit=None, latency=LATENCY_S, **sample):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     cases = build_cases(**sample)
@@ -179,7 +179,7 @@ def run(path, cache, workers=3, limit=None, **sample):
     print(f"{len(cases)} cases, {len(done)} already done, running {len(todo)}", flush=True)
     with (ProcessPoolExecutor(workers) as pool,
           open(path, "a", encoding="utf-8", newline="\n") as out):
-        futures = [pool.submit(_safe, c, cache) for c in todo]
+        futures = [pool.submit(_safe, c, cache, latency) for c in todo]
         for n, f in enumerate(as_completed(futures), 1):
             r = f.result()
             done[r["id"]] = r

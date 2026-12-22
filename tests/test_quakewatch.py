@@ -164,6 +164,46 @@ def test_noise_cluster_does_not_hide_the_real_quake():
     assert any(e.alerted and abs(e.origin - quake[0]) < 3 for e in engine.events)
 
 
+def two_stations(magnitude):
+    """Replay a quake recorded by only the two nearest stations."""
+    channels = simulate.network(LAT, LON)
+    channels.sort(key=lambda c: physics.distance_km(c.lat, c.lon, LAT, LON))
+    engine = Engine(channels[:2])
+    traces = simulate.packets(channels[:2], [(T0 + 40, LAT, LON, magnitude)], T0, 80)
+    replay.run(engine, traces, replay.Clock())
+    return engine
+
+
+def test_two_strong_stations_are_enough_to_alert():
+    e, = two_stations(6.5).events
+    assert e.strong_start and e.alerted
+    assert physics.distance_km(e.lat, e.lon, LAT, LON) < 40
+
+
+def test_one_strong_and_one_weak_station_are_not_enough():
+    engine = two_stations(3.0)
+    assert engine.events == []
+    assert [sp.strong() for sp in engine._loose].count(True) == 1
+
+
+def test_early_stations_rejoin_once_the_location_improves():
+    """Seen in New Zealand, 2013: stations that did not fit the first rough
+    location were left over and later formed phantom quakes."""
+    engine = Engine(simulate.network(LAT, LON))
+    stations = sorted(engine.stations.values(),
+                      key=lambda s: physics.distance_km(s.lat, s.lon, LAT, LON))[:9]
+    picks = [StationPick(s, T0 + float(physics.p_travel_time(
+        physics.distance_km(s.lat, s.lon, LAT, LON))), [ChannelPick("acc", T0, 1e-6)])
+        for s in stations]
+    rough = Event(1, {sp.station.name: sp for sp in picks[:2]}, LAT + .35, LON, T0 - 3,
+                  detected=T0 + 9, strong_start=True)
+    engine.events.append(rough)
+    engine._loose.extend(picks[2:-1])
+    engine._new_pick(stations[-1], ChannelPick("acc", picks[-1].time, 1e-6), T0 + 10)
+    assert len(rough.picks) == 9 and not engine._loose
+    assert physics.distance_km(rough.lat, rough.lon, LAT, LON) < 5
+
+
 def test_distant_quake_filter():
     engine, _, _ = run([(T0 + 40, LAT, LON, 5.0)])
     e = engine.events[0]

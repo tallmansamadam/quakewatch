@@ -14,7 +14,7 @@ webhook = ""                # optional URL that receives each live alert as JSON
 networks = "*"              # or a list of codes, such as "CI,NC,BK"
 radius_km = 250             # how far from home to use stations
 max_stations = 120
-min_stations = 4            # stations that must agree before an event is declared
+min_stations = 4            # stations that must agree (two suffice if both shake hard)
 host = "rtserve.earthscope.org"
 port = 18000
 

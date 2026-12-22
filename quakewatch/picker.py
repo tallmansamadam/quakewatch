@@ -37,6 +37,10 @@ class ChannelPick:
         pv = self.vbins[:n].max() if n else 0
         return float(2 * np.pi * self.bins[:n].max() / pv) if pv > 0 else None
 
+    def pv(self):
+        """Peak ground velocity in the P wave so far, m/s."""
+        return float(self.vbins.max())
+
     def pd(self, max_window):
         """Peak displacement in the first max_window seconds, or None."""
         w = min(max_window, self.window)

@@ -40,17 +40,46 @@ downloaded, not included.
 
 ## Option 1: build one
 
-You need an ESP32 development board and an ADXL355 accelerometer board. Choose the
-ADXL355 because it is the chip the results above were measured with.
+### Parts
 
-| ADXL355 board | ESP32 |
-|---|---|
-| VDD, VDDIO (3.3 V) | 3V3 |
-| GND | GND |
-| SCLK | GPIO 18 |
-| MISO | GPIO 19 |
-| MOSI | GPIO 23 |
-| CS | GPIO 5 |
+About $80 to $90 for one sensor, before shipping and tax. The two board prices are
+from US shop listings in December 2026; the rest are estimates.
+
+| Part | What to get | About |
+|---|---|---|
+| Accelerometer board | Analog Devices EVAL-ADXL355-PMDZ | $50 |
+| Wi-Fi board | Espressif ESP32-DevKitC-32E | $10 |
+| Jumper wires | 0.1 inch (2.54 mm), female-to-female, 10 to 15 cm, at least 6 | $5 |
+| USB cable | USB-A to Micro-USB, able to carry data | $5 |
+| USB charger | 5 V, 1 A or more | $8 |
+| Case | Plastic, about 10 x 6 x 3 cm; metal blocks Wi-Fi | $6 |
+
+You also need screws or strong double-sided tape to fix the boards in the case and
+the case to the building.
+
+Before ordering, look at the shop's photos. The ESP32 board is sold with male or
+female pins, and the connector on the accelerometer board is unconfirmed here.
+Female-to-female wires fit only if both boards have male pins.
+
+The results above were measured with the ADXL355 chip. Another accelerometer would
+need different firmware and its own testing.
+
+### Wiring
+
+Pin numbers are for connector P1 on the EVAL-ADXL355-PMDZ, from
+[Analog Devices' pin table](https://analogdevicesinc.github.io/system-level/solutions/reference-designs/adxl355-pmdz/).
+Unplug the USB cable while you connect the wires.
+
+| P1 pin | Signal | ESP32 |
+|---|---|---|
+| 1 | CS | IO5 |
+| 2 | MOSI | IO23 |
+| 3 | MISO | IO19 |
+| 4 | SCLK | IO18 |
+| 5 | GND | GND |
+| 6 | VDD | 3V3, **never 5V** |
+
+### Setup
 
 1. In `firmware/adxl355_esp32`, copy `config.example.h` to `config.h` and fill in
    your Wi-Fi and the address of the computer that runs QuakeWatch.

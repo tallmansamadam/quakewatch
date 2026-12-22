@@ -5,7 +5,7 @@ import threading
 import numpy as np
 import pytest
 
-from quakewatch import cli, fdsn, physics, replay, seedlink, simulate
+from quakewatch import cli, fdsn, local, physics, replay, seedlink, simulate
 from quakewatch.engine import Engine, Event, Settings, StationPick
 from quakewatch.picker import ChannelPick, ChannelPicker
 
@@ -321,3 +321,115 @@ def test_config_rejects_typos(tmp_path):
     f.write_text("[home]\nlattitude = 3\n")
     with pytest.raises(SystemExit, match="lattitude"):
         cli.load_config(f)
+
+
+# ---- your own sensors ------------------------------------------------------
+
+def sensor(name="Hall", address="10.0.0.1", rate=100.0):
+    return local.SensorConfig(name, address, simulate.SCALE, rate)
+
+
+def shake(magnitude, seconds=60, seed=1):
+    """Counts from a sensor 30 km from an earthquake that starts at 30 s."""
+    channel = simulate.network(LAT, LON, n=1)[0]
+    return simulate.record(channel, [(30, LAT + .27, LON, magnitude)], 0, seconds,
+                           np.random.default_rng(seed))
+
+
+def feed_site(site, counts, address="10.0.0.1", true_rate=100.0, size=20, clock=0.0,
+              lose=lambda i: False, now0=T0):
+    for n, i in enumerate(range(0, len(counts) - size, size)):
+        if not lose(n):
+            text = ", ".join(str(int(v)) for v in counts[i:i + size])
+            start = now0 + clock + i / true_rate
+            site.ingest(f"{{'ENZ', {start:.3f}, {text}}}".encode(), address,
+                        now0 + (i + size) / true_rate)
+
+
+def test_parse_sensor_packet():
+    name, start, counts = local.parse(b"{'SHZ', 1507760140.530, 614, -916, 1095}")
+    assert (name, start, list(counts)) == ("SHZ", 1507760140.530, [614, -916, 1095])
+
+
+@pytest.mark.parametrize("junk", [
+    b"", b"{", b"{}", b"hello", b"{'ENZ', 1.0}", b"{'ENZ', nan, 1}", b"{'ENZ', 1.0, x}",
+    b"{'ENZ', 1.0, 1.5}", b"\xff\xfe", b"{'E;Z', 1.0, 1}", b"{'ENZ', inf, 1}",
+    b"{'ENZ', 1.0, 99999999999999999999}", b"{'ENZ', 1.0" + b", 1" * 5000 + b"}"])
+def test_junk_packets_are_ignored(junk):
+    assert local.parse(junk) is None
+    local.LocalSite([sensor()], "Home").ingest(junk, "10.0.0.1", T0)
+
+
+def test_on_site_alarm_beats_the_s_wave():
+    alerts = []
+    site = local.LocalSite([sensor()], "Home", on_alert=alerts.append)
+    feed_site(site, shake(6.5))
+    info, = alerts
+    p, s = physics.p_travel_time(30), physics.s_travel_time(30)
+    assert T0 + 30 + p < info["time"] < T0 + 30 + p + 1.5 < T0 + 30 + s
+    json.dumps(site.snapshot(info["time"]))
+
+
+def test_small_quake_does_not_set_off_the_on_site_alarm():
+    alerts = []
+    feed_site(local.LocalSite([sensor()], "Home", on_alert=alerts.append), shake(3.0))
+    assert alerts == []
+
+
+@pytest.mark.parametrize("true_rate", [96.3, 104.0])
+def test_inaccurate_sensor_clock_does_not_deafen_it(true_rate):
+    """OpenEEW sensors run 4% slow. Treating the drift as data gaps kept
+    restarting the picker, and one missed an M7.2."""
+    alerts = []
+    site = local.LocalSite([sensor()], "Home", on_alert=alerts.append)
+    feed_site(site, shake(6.5), true_rate=true_rate)
+    assert len(alerts) == 1
+
+
+def test_lost_and_repeated_packets_do_not_deafen_it():
+    alerts = []
+    site = local.LocalSite([sensor()], "Home", on_alert=alerts.append)
+    drop = np.random.default_rng(3).random(1000) < 0.1
+    feed_site(site, shake(6.5), lose=lambda n: drop[n])
+    assert len(alerts) == 1
+    line = local.Timeline(100)
+    line.add(T0, np.ones(20))
+    assert len(line.add(T0, np.ones(20))[1]) == 0
+
+
+def test_two_sensors_must_agree_unless_one_is_offline():
+    alerts = []
+    site = local.LocalSite([sensor(), sensor("Attic", "10.0.0.2")], "Home",
+                           on_alert=alerts.append)
+    quiet, quake = shake(1.0, seed=2), shake(6.5)
+    for i in range(0, len(quake) - 20, 20):
+        for address, counts in (("10.0.0.1", quake), ("10.0.0.2", quiet)):
+            feed_site(site, counts[i:i + 21], address, now0=T0 + i / 100)
+    assert alerts == []                             # only one felt it
+    feed_site(site, shake(6.5), now0=T0 + 200)      # the other has gone silent
+    assert len(alerts) == 1
+    assert [s["online"] for s in site.snapshot(T0 + 259)["sensors"]] == [True, False]
+
+
+def test_clock_set_back_recovers():
+    alerts = []
+    site = local.LocalSite([sensor()], "Home", on_alert=alerts.append)
+    feed_site(site, shake(1.0, seconds=30), clock=3600)
+    feed_site(site, shake(6.5), now0=T0 + 30)
+    assert len(alerts) == 1
+
+
+def test_packets_from_strangers_are_ignored():
+    alerts = []
+    site = local.LocalSite([sensor()], "Home", on_alert=alerts.append)
+    feed_site(site, shake(6.5), address="10.0.0.66")
+    assert alerts == [] and not site.snapshot(T0 + 60)["sensors"][0]["online"]
+
+
+def test_sensor_config(tmp_path):
+    path = tmp_path / "c.toml"
+    path.write_text('[[sensors]]\nname="A"\naddress="10.0.0.1"\nscale=26105\nrate=125\n')
+    assert cli.load_config(path)["sensors"][0].channel == "ENZ"
+    path.write_text('[[sensors]]\nname="A"\n')
+    with pytest.raises(SystemExit):
+        cli.load_config(path)

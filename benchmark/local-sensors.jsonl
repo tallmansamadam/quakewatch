@@ -1,0 +1,662 @@
+{"device": "mx001", "time": 1513826615.7, "seconds": 599.0320730209351, "kind": "quake", "magnitude": 5.1, "distance_km": 199, "intensity": 1.4, "alarmed": false, "lead_s": null}
+{"device": "mx004", "time": 1513826615.7, "seconds": 600.6598978042603, "kind": "quake", "magnitude": 5.1, "distance_km": 35, "intensity": 3.9, "alarmed": true, "lead_s": null}
+{"device": "mx006", "time": 1513826615.7, "seconds": 599.5948979854584, "kind": "quake", "magnitude": 5.1, "distance_km": 61, "intensity": 3.5, "alarmed": true, "lead_s": null}
+{"device": "mx008", "time": 1513826615.7, "seconds": 599.5948979854584, "kind": "quake", "magnitude": 5.1, "distance_km": 89, "intensity": 2.5, "alarmed": true, "lead_s": null}
+{"device": "mx009", "time": 1513826615.7, "seconds": 600.6598978042603, "kind": "quake", "magnitude": 5.1, "distance_km": 109, "intensity": 3.0, "alarmed": false, "lead_s": null}
+{"device": "mx011", "time": 1513826615.7, "seconds": 600.6598978042603, "kind": "quake", "magnitude": 5.1, "distance_km": 188, "intensity": 1.4, "alarmed": false, "lead_s": null}
+{"device": "mx014", "time": 1513826615.7, "seconds": 599.5948979854584, "kind": "quake", "magnitude": 5.1, "distance_km": 188, "intensity": 1.3, "alarmed": false, "lead_s": null}
+{"device": "mx006", "time": 1514233389.06, "seconds": 299.26494908332825, "kind": "quake", "magnitude": 4.8, "distance_km": 154, "intensity": 1.7, "alarmed": false, "lead_s": null}
+{"device": "mx008", "time": 1514233389.06, "seconds": 300.3299489021301, "kind": "quake", "magnitude": 4.8, "distance_km": 97, "intensity": 1.7, "alarmed": false, "lead_s": null}
+{"device": "mx009", "time": 1514233389.06, "seconds": 300.3299489021301, "kind": "quake", "magnitude": 4.8, "distance_km": 79, "intensity": 3.1, "alarmed": false, "lead_s": null}
+{"device": "mx011", "time": 1514233389.06, "seconds": 299.26494908332825, "kind": "quake", "magnitude": 4.8, "distance_km": 16, "intensity": 5.1, "alarmed": true, "lead_s": 3.6}
+{"device": "mx014", "time": 1514233389.06, "seconds": 300.3299489021301, "kind": "quake", "magnitude": 4.8, "distance_km": 12, "intensity": 5.5, "alarmed": true, "lead_s": 3.4}
+{"device": "mx015", "time": 1514233389.06, "seconds": 300.0480365753174, "kind": "quake", "magnitude": 4.8, "distance_km": 29, "intensity": 4.4, "alarmed": true, "lead_s": null}
+{"device": "mx016", "time": 1514233389.06, "seconds": 300.3299489021301, "kind": "quake", "magnitude": 4.8, "distance_km": 72, "intensity": 2.5, "alarmed": false, "lead_s": null}
+{"device": "mx020", "time": 1514233389.06, "seconds": 300.3299489021301, "kind": "quake", "magnitude": 4.8, "distance_km": 168, "intensity": 1.4, "alarmed": false, "lead_s": null}
+{"device": "mx021", "time": 1514233389.06, "seconds": 300.3299489021301, "kind": "quake", "magnitude": 4.8, "distance_km": 192, "intensity": 1.0, "alarmed": false, "lead_s": null}
+{"device": "mx022", "time": 1514233389.06, "seconds": 300.3299489021301, "kind": "quake", "magnitude": 4.8, "distance_km": 201, "intensity": 1.4, "alarmed": false, "lead_s": null}
+{"device": "mx023", "time": 1514233389.06, "seconds": 300.3299489021301, "kind": "quake", "magnitude": 4.8, "distance_km": 199, "intensity": 1.0, "alarmed": false, "lead_s": null}
+{"device": "mx024", "time": 1514233389.06, "seconds": 300.3299489021301, "kind": "quake", "magnitude": 4.8, "distance_km": 240, "intensity": 0.8, "alarmed": false, "lead_s": null}
+{"device": "mx001", "time": 1514279622.17, "seconds": 600.6598978042603, "kind": "quake", "magnitude": 4.8, "distance_km": 204, "intensity": 1.6, "alarmed": false, "lead_s": null}
+{"device": "mx012", "time": 1514279622.17, "seconds": 600.0960731506348, "kind": "quake", "magnitude": 4.8, "distance_km": 97, "intensity": 2.5, "alarmed": false, "lead_s": null}
+{"device": "mx013", "time": 1514279622.17, "seconds": 600.6598978042603, "kind": "quake", "magnitude": 4.8, "distance_km": 107, "intensity": 2.5, "alarmed": false, "lead_s": null}
+{"device": "mx001", "time": 1518597332.05, "seconds": 600.6598978042603, "kind": "quake", "magnitude": 5, "distance_km": 87, "intensity": 0.8, "alarmed": false, "lead_s": null}
+{"device": "mx013", "time": 1518597332.05, "seconds": 599.5948979854584, "kind": "quake", "magnitude": 5, "distance_km": 217, "intensity": 1.0, "alarmed": false, "lead_s": null}
+{"device": "mx001", "time": 1518824379.28, "seconds": 600.6598978042603, "kind": "quake", "magnitude": 7.2, "distance_km": 177, "intensity": 3.5, "alarmed": false, "lead_s": null}
+{"device": "mx006", "time": 1518824379.28, "seconds": 600.6598978042603, "kind": "quake", "magnitude": 7.2, "distance_km": 56, "intensity": 6.8, "alarmed": true, "lead_s": 9.1}
+{"device": "mx008", "time": 1518824379.28, "seconds": 599.0320730209351, "kind": "quake", "magnitude": 7.2, "distance_km": 110, "intensity": 4.1, "alarmed": true, "lead_s": null}
+{"device": "mx009", "time": 1518824379.28, "seconds": 600.6598978042603, "kind": "quake", "magnitude": 7.2, "distance_km": 127, "intensity": 4.7, "alarmed": false, "lead_s": null}
+{"device": "mx010", "time": 1518824379.28, "seconds": 599.256085395813, "kind": "quake", "magnitude": 7.2, "distance_km": 157, "intensity": 4.2, "alarmed": false, "lead_s": null}
+{"device": "mx011", "time": 1518824379.28, "seconds": 599.5948979854584, "kind": "quake", "magnitude": 7.2, "distance_km": 211, "intensity": 3.5, "alarmed": false, "lead_s": null}
+{"device": "mx014", "time": 1518824379.28, "seconds": 600.6598978042603, "kind": "quake", "magnitude": 7.2, "distance_km": 211, "intensity": 3.3, "alarmed": false, "lead_s": null}
+{"device": "mx001", "time": 1518827812.13, "seconds": 300.0480365753174, "kind": "quake", "magnitude": 5.8, "distance_km": 156, "intensity": 1.8, "alarmed": false, "lead_s": null}
+{"device": "mx006", "time": 1518827812.13, "seconds": 300.3299489021301, "kind": "quake", "magnitude": 5.8, "distance_km": 81, "intensity": 3.5, "alarmed": true, "lead_s": null}
+{"device": "mx009", "time": 1518827812.13, "seconds": 300.0480365753174, "kind": "quake", "magnitude": 5.8, "distance_km": 148, "intensity": 2.7, "alarmed": false, "lead_s": null}
+{"device": "mx010", "time": 1518827812.13, "seconds": 299.6280426979065, "kind": "quake", "magnitude": 5.8, "distance_km": 178, "intensity": 2.4, "alarmed": false, "lead_s": null}
+{"device": "mx011", "time": 1518827812.13, "seconds": 299.26494908332825, "kind": "quake", "magnitude": 5.8, "distance_km": 230, "intensity": 1.5, "alarmed": false, "lead_s": null}
+{"device": "mx014", "time": 1518827812.13, "seconds": 300.3299489021301, "kind": "quake", "magnitude": 5.8, "distance_km": 230, "intensity": 1.5, "alarmed": false, "lead_s": null}
+{"device": "mx001", "time": 1518839686.4, "seconds": 600.0960731506348, "kind": "quake", "magnitude": 5, "distance_km": 133, "intensity": 2.1, "alarmed": false, "lead_s": null}
+{"device": "mx006", "time": 1518839686.4, "seconds": 599.5948979854584, "kind": "quake", "magnitude": 5, "distance_km": 102, "intensity": 2.8, "alarmed": true, "lead_s": null}
+{"device": "mx008", "time": 1518839686.4, "seconds": 600.6598978042603, "kind": "quake", "magnitude": 5, "distance_km": 161, "intensity": 1.4, "alarmed": false, "lead_s": null}
+{"device": "mx009", "time": 1518839686.4, "seconds": 599.0320730209351, "kind": "quake", "magnitude": 5, "distance_km": 178, "intensity": 2.0, "alarmed": false, "lead_s": null}
+{"device": "mx001", "time": 1518903043.76, "seconds": 599.5950322151184, "kind": "quake", "magnitude": 5.2, "distance_km": 174, "intensity": 1.3, "alarmed": false, "lead_s": null}
+{"device": "mx006", "time": 1518903043.76, "seconds": 600.6598978042603, "kind": "quake", "magnitude": 5.2, "distance_km": 59, "intensity": 4.0, "alarmed": true, "lead_s": null}
+{"device": "mx008", "time": 1518903043.76, "seconds": 600.6598978042603, "kind": "quake", "magnitude": 5.2, "distance_km": 118, "intensity": 2.3, "alarmed": false, "lead_s": null}
+{"device": "mx009", "time": 1518903043.76, "seconds": 599.5950322151184, "kind": "quake", "magnitude": 5.2, "distance_km": 134, "intensity": 3.2, "alarmed": false, "lead_s": null}
+{"device": "mx011", "time": 1518903043.76, "seconds": 600.6598978042603, "kind": "quake", "magnitude": 5.2, "distance_km": 218, "intensity": 1.6, "alarmed": false, "lead_s": null}
+{"device": "mx014", "time": 1518903043.76, "seconds": 600.0960731506348, "kind": "quake", "magnitude": 5.2, "distance_km": 218, "intensity": 1.5, "alarmed": false, "lead_s": null}
+{"device": "mx001", "time": 1519023418.17, "seconds": 300.3299489021301, "kind": "quake", "magnitude": 5.9, "distance_km": 148, "intensity": 2.3, "alarmed": false, "lead_s": null}
+{"device": "mx006", "time": 1519023418.17, "seconds": 299.26494908332825, "kind": "quake", "magnitude": 5.9, "distance_km": 84, "intensity": 3.8, "alarmed": true, "lead_s": null}
+{"device": "mx008", "time": 1519023418.17, "seconds": 300.3299489021301, "kind": "quake", "magnitude": 5.9, "distance_km": 138, "intensity": 2.6, "alarmed": false, "lead_s": null}
+{"device": "mx009", "time": 1519023418.17, "seconds": 300.3299489021301, "kind": "quake", "magnitude": 5.9, "distance_km": 156, "intensity": 3.2, "alarmed": true, "lead_s": null}
+{"device": "mx011", "time": 1519023418.17, "seconds": 300.0480365753174, "kind": "quake", "magnitude": 5.9, "distance_km": 239, "intensity": 2.0, "alarmed": false, "lead_s": null}
+{"device": "mx014", "time": 1519023418.17, "seconds": 300.0480365753174, "kind": "quake", "magnitude": 5.9, "distance_km": 239, "intensity": 1.9, "alarmed": false, "lead_s": null}
+{"device": "mx001", "time": 1519108124.46, "seconds": 599.0320730209351, "kind": "quake", "magnitude": 4.9, "distance_km": 178, "intensity": 1.6, "alarmed": false, "lead_s": null}
+{"device": "mx013", "time": 1519108124.46, "seconds": 600.6598978042603, "kind": "quake", "magnitude": 4.9, "distance_km": 134, "intensity": 2.5, "alarmed": false, "lead_s": null}
+{"device": "mx001", "time": 1519364619.07, "seconds": 600.0960731506348, "kind": "quake", "magnitude": 4.8, "distance_km": 151, "intensity": 1.2, "alarmed": false, "lead_s": null}
+{"device": "mx006", "time": 1519364619.07, "seconds": 600.6598978042603, "kind": "quake", "magnitude": 4.8, "distance_km": 94, "intensity": 1.3, "alarmed": false, "lead_s": null}
+{"device": "mx009", "time": 1519364619.07, "seconds": 600.6598978042603, "kind": "quake", "magnitude": 4.8, "distance_km": 156, "intensity": 1.1, "alarmed": false, "lead_s": null}
+{"device": "mx011", "time": 1519364619.07, "seconds": 599.5948979854584, "kind": "quake", "magnitude": 4.8, "distance_km": 236, "intensity": 0.8, "alarmed": false, "lead_s": null}
+{"device": "mx001", "time": 1520368883.37, "seconds": 299.265016078949, "kind": "quake", "magnitude": 4.8, "distance_km": 232, "intensity": 2.1, "alarmed": false, "lead_s": null}
+{"device": "mx012", "time": 1520368883.37, "seconds": 300.3299489021301, "kind": "quake", "magnitude": 4.8, "distance_km": 105, "intensity": 2.7, "alarmed": false, "lead_s": null}
+{"device": "mx001", "time": 1521564238.33, "seconds": 600.0960731506348, "kind": "quake", "magnitude": 5, "distance_km": 223, "intensity": 0.9, "alarmed": false, "lead_s": null}
+{"device": "mx004", "time": 1521564238.33, "seconds": 599.5948979854584, "kind": "quake", "magnitude": 5, "distance_km": 42, "intensity": 2.7, "alarmed": false, "lead_s": null}
+{"device": "mx006", "time": 1521564238.33, "seconds": 600.6600322723389, "kind": "quake", "magnitude": 5, "distance_km": 30, "intensity": 2.5, "alarmed": true, "lead_s": null}
+{"device": "mx008", "time": 1521564238.33, "seconds": 600.6598978042603, "kind": "quake", "magnitude": 5, "distance_km": 61, "intensity": 2.4, "alarmed": true, "lead_s": null}
+{"device": "mx009", "time": 1521564238.33, "seconds": 600.6598978042603, "kind": "quake", "magnitude": 5, "distance_km": 80, "intensity": 2.7, "alarmed": true, "lead_s": null}
+{"device": "mx010", "time": 1521564238.33, "seconds": 600.3000855445862, "kind": "quake", "magnitude": 5, "distance_km": 109, "intensity": 2.6, "alarmed": false, "lead_s": null}
+{"device": "mx011", "time": 1521564238.33, "seconds": 600.6598978042603, "kind": "quake", "magnitude": 5, "distance_km": 162, "intensity": 1.3, "alarmed": false, "lead_s": null}
+{"device": "mx014", "time": 1521564238.33, "seconds": 600.6598978042603, "kind": "quake", "magnitude": 5, "distance_km": 162, "intensity": 1.4, "alarmed": false, "lead_s": null}
+{"device": "mx015", "time": 1521564238.33, "seconds": 600.0960731506348, "kind": "quake", "magnitude": 5, "distance_km": 188, "intensity": 1.4, "alarmed": false, "lead_s": null}
+{"device": "mx016", "time": 1521564238.33, "seconds": 599.5948979854584, "kind": "quake", "magnitude": 5, "distance_km": 230, "intensity": 0.8, "alarmed": false, "lead_s": null}
+{"device": "mx017", "time": 1521564238.33, "seconds": 599.5950322151184, "kind": "quake", "magnitude": 5, "distance_km": 250, "intensity": 0.9, "alarmed": false, "lead_s": null}
+{"device": "mx001", "time": 1521568015.59, "seconds": 300.0480365753174, "kind": "quake", "magnitude": 5.2, "distance_km": 222, "intensity": 1.4, "alarmed": false, "lead_s": null}
+{"device": "mx004", "time": 1521568015.59, "seconds": 300.0480365753174, "kind": "quake", "magnitude": 5.2, "distance_km": 45, "intensity": 3.3, "alarmed": true, "lead_s": null}
+{"device": "mx006", "time": 1521568015.59, "seconds": 300.33001613616943, "kind": "quake", "magnitude": 5.2, "distance_km": 42, "intensity": 3.0, "alarmed": true, "lead_s": null}
+{"device": "mx008", "time": 1521568015.59, "seconds": 300.3299489021301, "kind": "quake", "magnitude": 5.2, "distance_km": 64, "intensity": 2.8, "alarmed": true, "lead_s": null}
+{"device": "mx009", "time": 1521568015.59, "seconds": 300.33001613616943, "kind": "quake", "magnitude": 5.2, "distance_km": 83, "intensity": 2.9, "alarmed": false, "lead_s": null}
+{"device": "mx010", "time": 1521568015.59, "seconds": 299.6280426979065, "kind": "quake", "magnitude": 5.2, "distance_km": 112, "intensity": 2.9, "alarmed": false, "lead_s": null}
+{"device": "mx011", "time": 1521568015.59, "seconds": 300.3299489021301, "kind": "quake", "magnitude": 5.2, "distance_km": 163, "intensity": 1.3, "alarmed": false, "lead_s": null}
+{"device": "mx014", "time": 1521568015.59, "seconds": 300.33001613616943, "kind": "quake", "magnitude": 5.2, "distance_km": 164, "intensity": 1.3, "alarmed": false, "lead_s": null}
+{"device": "mx015", "time": 1521568015.59, "seconds": 300.0480365753174, "kind": "quake", "magnitude": 5.2, "distance_km": 189, "intensity": 1.5, "alarmed": false, "lead_s": null}
+{"device": "mx016", "time": 1521568015.59, "seconds": 300.3299489021301, "kind": "quake", "magnitude": 5.2, "distance_km": 232, "intensity": 0.8, "alarmed": false, "lead_s": null}
+{"device": "mx001", "time": 1523431838.31, "seconds": 600.9359035491943, "kind": "quake", "magnitude": 5.5, "distance_km": 159, "intensity": 2.3, "alarmed": false, "lead_s": null}
+{"device": "mx002", "time": 1523431838.31, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 5.5, "distance_km": 221, "intensity": 1.9, "alarmed": false, "lead_s": null}
+{"device": "mx005", "time": 1523431838.31, "seconds": 600.9360437393188, "kind": "quake", "magnitude": 5.5, "distance_km": 84, "intensity": 3.4, "alarmed": true, "lead_s": null}
+{"device": "mx007", "time": 1523431838.31, "seconds": 600.3480863571167, "kind": "quake", "magnitude": 5.5, "distance_km": 75, "intensity": 3.5, "alarmed": false, "lead_s": null}
+{"device": "mx012", "time": 1523431838.31, "seconds": 599.9140436649323, "kind": "quake", "magnitude": 5.5, "distance_km": 116, "intensity": 3.5, "alarmed": false, "lead_s": null}
+{"device": "mx002", "time": 1525447016.21, "seconds": 299.44595193862915, "kind": "quake", "magnitude": 5, "distance_km": 205, "intensity": 0.9, "alarmed": false, "lead_s": null}
+{"device": "mx004", "time": 1525447016.21, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 5, "distance_km": 95, "intensity": 0.9, "alarmed": false, "lead_s": null}
+{"device": "mx006", "time": 1525447016.21, "seconds": 299.4460217952728, "kind": "quake", "magnitude": 5, "distance_km": 72, "intensity": 1.0, "alarmed": false, "lead_s": null}
+{"device": "mx008", "time": 1525447016.21, "seconds": 300.4680128097534, "kind": "quake", "magnitude": 5, "distance_km": 37, "intensity": 1.9, "alarmed": false, "lead_s": null}
+{"device": "mx009", "time": 1525447016.21, "seconds": 299.73900055885315, "kind": "quake", "magnitude": 5, "distance_km": 52, "intensity": 1.9, "alarmed": false, "lead_s": null}
+{"device": "mx010", "time": 1525447016.21, "seconds": 299.44595193862915, "kind": "quake", "magnitude": 5, "distance_km": 74, "intensity": 1.9, "alarmed": false, "lead_s": null}
+{"device": "mx014", "time": 1525447016.21, "seconds": 299.5920066833496, "kind": "quake", "magnitude": 5, "distance_km": 121, "intensity": 1.0, "alarmed": false, "lead_s": null}
+{"device": "mx015", "time": 1525447016.21, "seconds": 299.7299916744232, "kind": "quake", "magnitude": 5, "distance_km": 147, "intensity": 1.1, "alarmed": false, "lead_s": null}
+{"device": "mx017", "time": 1525447016.21, "seconds": 300.32502794265747, "kind": "quake", "magnitude": 5, "distance_km": 209, "intensity": 0.9, "alarmed": false, "lead_s": null}
+{"device": "mx018", "time": 1525447016.21, "seconds": 300.4680218696594, "kind": "quake", "magnitude": 5, "distance_km": 234, "intensity": 0.8, "alarmed": false, "lead_s": null}
+{"device": "mx999", "time": 1525447016.21, "seconds": 299.73900055885315, "kind": "quake", "magnitude": 5, "distance_km": 161, "intensity": 0.9, "alarmed": false, "lead_s": null}
+{"device": "mx000", "time": 1526480427.47, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 5, "distance_km": 185, "intensity": 1.5, "alarmed": false, "lead_s": null}
+{"device": "mx008", "time": 1526480427.47, "seconds": 600.9358863830566, "kind": "quake", "magnitude": 5, "distance_km": 240, "intensity": 1.3, "alarmed": false, "lead_s": null}
+{"device": "mx009", "time": 1526480427.47, "seconds": 600.5010011196136, "kind": "quake", "magnitude": 5, "distance_km": 221, "intensity": 2.4, "alarmed": false, "lead_s": null}
+{"device": "mx010", "time": 1526480427.47, "seconds": 600.3480863571167, "kind": "quake", "magnitude": 5, "distance_km": 197, "intensity": 2.4, "alarmed": false, "lead_s": null}
+{"device": "mx011", "time": 1526480427.47, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 5, "distance_km": 166, "intensity": 1.8, "alarmed": false, "lead_s": null}
+{"device": "mx014", "time": 1526480427.47, "seconds": 600.2100133895874, "kind": "quake", "magnitude": 5, "distance_km": 163, "intensity": 2.2, "alarmed": false, "lead_s": null}
+{"device": "mx015", "time": 1526480427.47, "seconds": 599.4599833488464, "kind": "quake", "magnitude": 5, "distance_km": 141, "intensity": 2.4, "alarmed": false, "lead_s": null}
+{"device": "mx016", "time": 1526480427.47, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 5, "distance_km": 120, "intensity": 1.9, "alarmed": false, "lead_s": null}
+{"device": "mx018", "time": 1526480427.47, "seconds": 642.4440011978149, "kind": "quake", "magnitude": 5, "distance_km": 115, "intensity": 2.6, "alarmed": false, "lead_s": null}
+{"device": "mx020", "time": 1526480427.47, "seconds": 600.3480863571167, "kind": "quake", "magnitude": 5, "distance_km": 113, "intensity": 2.6, "alarmed": false, "lead_s": null}
+{"device": "mx021", "time": 1526480427.47, "seconds": 600.9359035491943, "kind": "quake", "magnitude": 5, "distance_km": 123, "intensity": 2.1, "alarmed": false, "lead_s": null}
+{"device": "mx022", "time": 1526480427.47, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 5, "distance_km": 131, "intensity": 2.4, "alarmed": false, "lead_s": null}
+{"device": "mx023", "time": 1526480427.47, "seconds": 599.9140436649323, "kind": "quake", "magnitude": 5, "distance_km": 129, "intensity": 2.4, "alarmed": false, "lead_s": null}
+{"device": "mx024", "time": 1526480427.47, "seconds": 569.2539086341858, "kind": "quake", "magnitude": 5, "distance_km": 142, "intensity": 1.5, "alarmed": false, "lead_s": null}
+{"device": "mx006", "time": 1526868918.3, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 5.2, "distance_km": 52, "intensity": 3.9, "alarmed": true, "lead_s": null}
+{"device": "mx008", "time": 1526868918.3, "seconds": 599.9070255756378, "kind": "quake", "magnitude": 5.2, "distance_km": 61, "intensity": 4.3, "alarmed": true, "lead_s": null}
+{"device": "mx010", "time": 1526868918.3, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 5.2, "distance_km": 82, "intensity": 3.9, "alarmed": true, "lead_s": null}
+{"device": "mx011", "time": 1526868918.3, "seconds": 600.9360437393188, "kind": "quake", "magnitude": 5.2, "distance_km": 133, "intensity": 3.3, "alarmed": true, "lead_s": null}
+{"device": "mx014", "time": 1526868918.3, "seconds": 599.1840133666992, "kind": "quake", "magnitude": 5.2, "distance_km": 131, "intensity": 2.9, "alarmed": false, "lead_s": null}
+{"device": "mx015", "time": 1526868918.3, "seconds": 600.4899833202362, "kind": "quake", "magnitude": 5.2, "distance_km": 151, "intensity": 3.4, "alarmed": false, "lead_s": null}
+{"device": "mx016", "time": 1526868918.3, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 5.2, "distance_km": 191, "intensity": 1.9, "alarmed": false, "lead_s": null}
+{"device": "mx017", "time": 1526868918.3, "seconds": 599.6250557899475, "kind": "quake", "magnitude": 5.2, "distance_km": 209, "intensity": 2.4, "alarmed": false, "lead_s": null}
+{"device": "mx018", "time": 1526868918.3, "seconds": 599.9140436649323, "kind": "quake", "magnitude": 5.2, "distance_km": 235, "intensity": 2.0, "alarmed": false, "lead_s": null}
+{"device": "mx999", "time": 1526868918.3, "seconds": 599.4780011177063, "kind": "quake", "magnitude": 5.2, "distance_km": 176, "intensity": 2.7, "alarmed": false, "lead_s": null}
+{"device": "mx005", "time": 1530036138.11, "seconds": 300.4680218696594, "kind": "quake", "magnitude": 5.2, "distance_km": 136, "intensity": 3.7, "alarmed": true, "lead_s": null}
+{"device": "mx012", "time": 1530036138.11, "seconds": 299.44595193862915, "kind": "quake", "magnitude": 5.2, "distance_km": 81, "intensity": 4.2, "alarmed": true, "lead_s": null}
+{"device": "mx013", "time": 1530036138.11, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 5.2, "distance_km": 60, "intensity": 4.4, "alarmed": true, "lead_s": null}
+{"device": "mx020", "time": 1531817681.12, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 5.1, "distance_km": 241, "intensity": 0.9, "alarmed": false, "lead_s": null}
+{"device": "mx021", "time": 1531817681.12, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 5.1, "distance_km": 217, "intensity": 0.9, "alarmed": false, "lead_s": null}
+{"device": "mx023", "time": 1531817681.12, "seconds": 599.9140436649323, "kind": "quake", "magnitude": 5.1, "distance_km": 210, "intensity": 1.0, "alarmed": false, "lead_s": null}
+{"device": "mx024", "time": 1531817681.12, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 5.1, "distance_km": 171, "intensity": 1.2, "alarmed": false, "lead_s": null}
+{"device": "mx000", "time": 1532007113.78, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 5.8, "distance_km": 219, "intensity": 1.9, "alarmed": false, "lead_s": null}
+{"device": "mx002", "time": 1532007113.78, "seconds": 300.17404317855835, "kind": "quake", "magnitude": 5.8, "distance_km": 240, "intensity": 3.2, "alarmed": false, "lead_s": null}
+{"device": "mx004", "time": 1532007113.78, "seconds": 299.44595193862915, "kind": "quake", "magnitude": 5.8, "distance_km": 179, "intensity": 3.2, "alarmed": false, "lead_s": null}
+{"device": "mx006", "time": 1532007113.78, "seconds": 299.44595193862915, "kind": "quake", "magnitude": 5.8, "distance_km": 157, "intensity": 3.5, "alarmed": true, "lead_s": null}
+{"device": "mx008", "time": 1532007113.78, "seconds": 300.4680128097534, "kind": "quake", "magnitude": 5.8, "distance_km": 199, "intensity": 2.3, "alarmed": false, "lead_s": null}
+{"device": "mx999", "time": 1532007113.78, "seconds": 300.7620005607605, "kind": "quake", "magnitude": 5.8, "distance_km": 216, "intensity": 3.4, "alarmed": true, "lead_s": null}
+{"device": "mx005", "time": 1533139556.82, "seconds": 599.9140436649323, "kind": "quake", "magnitude": 5, "distance_km": 223, "intensity": 2.1, "alarmed": false, "lead_s": null}
+{"device": "mx002", "time": 1534960987.55, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 5.3, "distance_km": 196, "intensity": 2.3, "alarmed": false, "lead_s": null}
+{"device": "mx004", "time": 1534960987.55, "seconds": 299.44595193862915, "kind": "quake", "magnitude": 5.3, "distance_km": 78, "intensity": 3.6, "alarmed": false, "lead_s": null}
+{"device": "mx006", "time": 1534960987.55, "seconds": 299.4460217952728, "kind": "quake", "magnitude": 5.3, "distance_km": 36, "intensity": 3.9, "alarmed": true, "lead_s": null}
+{"device": "mx008", "time": 1534960987.55, "seconds": 300.4679431915283, "kind": "quake", "magnitude": 5.3, "distance_km": 27, "intensity": 3.4, "alarmed": true, "lead_s": null}
+{"device": "mx009", "time": 1534960987.55, "seconds": 299.73900055885315, "kind": "quake", "magnitude": 5.3, "distance_km": 43, "intensity": 3.9, "alarmed": true, "lead_s": null}
+{"device": "mx010", "time": 1534960987.55, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 5.3, "distance_km": 73, "intensity": 3.3, "alarmed": true, "lead_s": null}
+{"device": "mx011", "time": 1534960987.55, "seconds": 298.85705494880676, "kind": "quake", "magnitude": 5.3, "distance_km": 127, "intensity": 2.5, "alarmed": false, "lead_s": null}
+{"device": "mx014", "time": 1534960987.55, "seconds": 299.5920066833496, "kind": "quake", "magnitude": 5.3, "distance_km": 127, "intensity": 2.2, "alarmed": false, "lead_s": null}
+{"device": "mx016", "time": 1534960987.55, "seconds": 300.17404317855835, "kind": "quake", "magnitude": 5.3, "distance_km": 194, "intensity": 1.8, "alarmed": false, "lead_s": null}
+{"device": "mx018", "time": 1534960987.55, "seconds": 300.4680218696594, "kind": "quake", "magnitude": 5.3, "distance_km": 240, "intensity": 1.4, "alarmed": false, "lead_s": null}
+{"device": "mx999", "time": 1534960987.55, "seconds": 300.7620005607605, "kind": "quake", "magnitude": 5.3, "distance_km": 152, "intensity": 2.6, "alarmed": false, "lead_s": null}
+{"device": "mx001", "time": 1536599747.97, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 4.9, "distance_km": 194, "intensity": 0.9, "alarmed": false, "lead_s": null}
+{"device": "mx002", "time": 1536599747.97, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 4.9, "distance_km": 131, "intensity": 1.3, "alarmed": false, "lead_s": null}
+{"device": "mx006", "time": 1536599747.97, "seconds": 599.9140436649323, "kind": "quake", "magnitude": 4.9, "distance_km": 74, "intensity": 2.1, "alarmed": false, "lead_s": null}
+{"device": "mx009", "time": 1536599747.97, "seconds": 599.4780011177063, "kind": "quake", "magnitude": 4.9, "distance_km": 118, "intensity": 1.9, "alarmed": false, "lead_s": null}
+{"device": "mx010", "time": 1536599747.97, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 4.9, "distance_km": 146, "intensity": 1.2, "alarmed": false, "lead_s": null}
+{"device": "mx011", "time": 1536599747.97, "seconds": 597.7141098976135, "kind": "quake", "magnitude": 4.9, "distance_km": 195, "intensity": 0.8, "alarmed": false, "lead_s": null}
+{"device": "mx014", "time": 1536599747.97, "seconds": 600.2100133895874, "kind": "quake", "magnitude": 4.9, "distance_km": 196, "intensity": 0.9, "alarmed": false, "lead_s": null}
+{"device": "mx015", "time": 1536599747.97, "seconds": 599.4599833488464, "kind": "quake", "magnitude": 4.9, "distance_km": 222, "intensity": 1.0, "alarmed": false, "lead_s": null}
+{"device": "mx005", "time": 1536719726.69, "seconds": 600.9360437393188, "kind": "quake", "magnitude": 4.8, "distance_km": 205, "intensity": 1.4, "alarmed": false, "lead_s": null}
+{"device": "mx007", "time": 1536719726.69, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 4.8, "distance_km": 207, "intensity": 1.6, "alarmed": false, "lead_s": null}
+{"device": "mx013", "time": 1536719726.69, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 4.8, "distance_km": 142, "intensity": 1.5, "alarmed": false, "lead_s": null}
+{"device": "mx007", "time": 1537435278.08, "seconds": 300.4680218696594, "kind": "quake", "magnitude": 5.4, "distance_km": 239, "intensity": 0.9, "alarmed": false, "lead_s": null}
+{"device": "mx013", "time": 1537435278.08, "seconds": 299.4460217952728, "kind": "quake", "magnitude": 5.4, "distance_km": 156, "intensity": 1.0, "alarmed": false, "lead_s": null}
+{"device": "mx002", "time": 1540547291.93, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 4.8, "distance_km": 199, "intensity": 2.1, "alarmed": false, "lead_s": null}
+{"device": "mx004", "time": 1540547291.93, "seconds": 299.44595193862915, "kind": "quake", "magnitude": 4.8, "distance_km": 103, "intensity": 2.7, "alarmed": false, "lead_s": null}
+{"device": "mx009", "time": 1540547291.93, "seconds": 299.73900055885315, "kind": "quake", "magnitude": 4.8, "distance_km": 86, "intensity": 2.5, "alarmed": false, "lead_s": null}
+{"device": "mx010", "time": 1540547291.93, "seconds": 300.17404317855835, "kind": "quake", "magnitude": 4.8, "distance_km": 104, "intensity": 3.3, "alarmed": true, "lead_s": null}
+{"device": "mx011", "time": 1540547291.93, "seconds": 299.8839855194092, "kind": "quake", "magnitude": 4.8, "distance_km": 142, "intensity": 2.3, "alarmed": false, "lead_s": null}
+{"device": "mx014", "time": 1540547291.93, "seconds": 299.5920066833496, "kind": "quake", "magnitude": 4.8, "distance_km": 143, "intensity": 2.1, "alarmed": false, "lead_s": null}
+{"device": "mx015", "time": 1540547291.93, "seconds": 299.7299916744232, "kind": "quake", "magnitude": 4.8, "distance_km": 170, "intensity": 2.7, "alarmed": false, "lead_s": null}
+{"device": "mx999", "time": 1540547291.93, "seconds": 299.73900055885315, "kind": "quake", "magnitude": 4.8, "distance_km": 158, "intensity": 2.2, "alarmed": false, "lead_s": null}
+{"device": "mx005", "time": 1545357550.07, "seconds": 599.9140436649323, "kind": "quake", "magnitude": 5, "distance_km": 181, "intensity": 1.7, "alarmed": false, "lead_s": null}
+{"device": "mx007", "time": 1545357550.07, "seconds": 600.9359035491943, "kind": "quake", "magnitude": 5, "distance_km": 183, "intensity": 2.0, "alarmed": false, "lead_s": null}
+{"device": "mx001", "time": 1548071840.11, "seconds": 300.17404317855835, "kind": "quake", "magnitude": 5.6, "distance_km": 189, "intensity": 2.7, "alarmed": false, "lead_s": null}
+{"device": "mx005", "time": 1548071840.11, "seconds": 299.4460217952728, "kind": "quake", "magnitude": 5.6, "distance_km": 100, "intensity": 4.2, "alarmed": true, "lead_s": null}
+{"device": "mx007", "time": 1548071840.11, "seconds": 300.4680218696594, "kind": "quake", "magnitude": 5.6, "distance_km": 98, "intensity": 3.7, "alarmed": false, "lead_s": null}
+{"device": "mx001", "time": 1548723200.08, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 4.9, "distance_km": 186, "intensity": 2.5, "alarmed": false, "lead_s": null}
+{"device": "mx002", "time": 1548723200.08, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 4.9, "distance_km": 230, "intensity": 1.8, "alarmed": false, "lead_s": null}
+{"device": "mx005", "time": 1548723200.08, "seconds": 599.9140436649323, "kind": "quake", "magnitude": 4.9, "distance_km": 20, "intensity": 4.1, "alarmed": true, "lead_s": null}
+{"device": "mx007", "time": 1548723200.08, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 4.9, "distance_km": 38, "intensity": 5.0, "alarmed": false, "lead_s": null}
+{"device": "mx011", "time": 1551626753.559, "seconds": 598.7409710884094, "kind": "quake", "magnitude": 5.1, "distance_km": 240, "intensity": 1.4, "alarmed": false, "lead_s": null}
+{"device": "mx014", "time": 1551626753.559, "seconds": 600.2100133895874, "kind": "quake", "magnitude": 5.1, "distance_km": 238, "intensity": 1.5, "alarmed": false, "lead_s": null}
+{"device": "mx015", "time": 1551626753.559, "seconds": 599.4599833488464, "kind": "quake", "magnitude": 5.1, "distance_km": 212, "intensity": 2.3, "alarmed": false, "lead_s": null}
+{"device": "mx019", "time": 1551626753.559, "seconds": 613.8000965118408, "kind": "quake", "magnitude": 5.1, "distance_km": 136, "intensity": 3.3, "alarmed": false, "lead_s": null}
+{"device": "mx020", "time": 1551626753.559, "seconds": 600.3480863571167, "kind": "quake", "magnitude": 5.1, "distance_km": 102, "intensity": 3.6, "alarmed": true, "lead_s": null}
+{"device": "mx021", "time": 1551626753.559, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 5.1, "distance_km": 90, "intensity": 3.2, "alarmed": true, "lead_s": null}
+{"device": "mx011", "time": 1553228725.461, "seconds": 597.7139711380005, "kind": "quake", "magnitude": 4.9, "distance_km": 204, "intensity": 1.3, "alarmed": false, "lead_s": null}
+{"device": "mx014", "time": 1553228725.461, "seconds": 600.2100133895874, "kind": "quake", "magnitude": 4.9, "distance_km": 202, "intensity": 1.3, "alarmed": false, "lead_s": null}
+{"device": "mx015", "time": 1553228725.461, "seconds": 600.4899833202362, "kind": "quake", "magnitude": 4.9, "distance_km": 178, "intensity": 1.8, "alarmed": false, "lead_s": null}
+{"device": "mx020", "time": 1553228725.461, "seconds": 600.9359035491943, "kind": "quake", "magnitude": 4.9, "distance_km": 102, "intensity": 2.9, "alarmed": false, "lead_s": null}
+{"device": "mx026", "time": 1553228725.461, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 4.9, "distance_km": 230, "intensity": 1.5, "alarmed": false, "lead_s": null}
+{"device": "mx001", "time": 1553430454.999, "seconds": 299.44595193862915, "kind": "quake", "magnitude": 5, "distance_km": 185, "intensity": 2.1, "alarmed": false, "lead_s": null}
+{"device": "mx002", "time": 1553430454.999, "seconds": 299.44595193862915, "kind": "quake", "magnitude": 5, "distance_km": 248, "intensity": 1.8, "alarmed": false, "lead_s": null}
+{"device": "mx001", "time": 1555964124.934, "seconds": 600.9359035491943, "kind": "quake", "magnitude": 5.4, "distance_km": 226, "intensity": 1.2, "alarmed": false, "lead_s": null}
+{"device": "mx002", "time": 1555964124.934, "seconds": 600.9359035491943, "kind": "quake", "magnitude": 5.4, "distance_km": 161, "intensity": 2.0, "alarmed": false, "lead_s": null}
+{"device": "mx004", "time": 1555964124.934, "seconds": 598.306086063385, "kind": "quake", "magnitude": 5.4, "distance_km": 46, "intensity": 3.3, "alarmed": true, "lead_s": null}
+{"device": "mx006", "time": 1555964124.934, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 5.4, "distance_km": 37, "intensity": 3.1, "alarmed": true, "lead_s": null}
+{"device": "mx009", "time": 1555964124.934, "seconds": 599.4780011177063, "kind": "quake", "magnitude": 5.4, "distance_km": 79, "intensity": 3.4, "alarmed": true, "lead_s": null}
+{"device": "mx011", "time": 1555964124.934, "seconds": 597.7139711380005, "kind": "quake", "magnitude": 5.4, "distance_km": 160, "intensity": 1.9, "alarmed": false, "lead_s": null}
+{"device": "mx015", "time": 1555964124.934, "seconds": 600.4899833202362, "kind": "quake", "magnitude": 5.4, "distance_km": 186, "intensity": 2.1, "alarmed": false, "lead_s": null}
+{"device": "mx999", "time": 1555964124.934, "seconds": 598.455001115799, "kind": "quake", "magnitude": 5.4, "distance_km": 117, "intensity": 2.3, "alarmed": false, "lead_s": null}
+{"device": "mx015", "time": 1560705923.138, "seconds": 599.4599833488464, "kind": "quake", "magnitude": 5.1, "distance_km": 249, "intensity": 1.5, "alarmed": false, "lead_s": null}
+{"device": "mx018", "time": 1560705923.138, "seconds": 600.9360437393188, "kind": "quake", "magnitude": 5.1, "distance_km": 174, "intensity": 2.0, "alarmed": false, "lead_s": null}
+{"device": "mx020", "time": 1560705923.138, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 5.1, "distance_km": 126, "intensity": 2.9, "alarmed": false, "lead_s": null}
+{"device": "mx024", "time": 1560705923.138, "seconds": 592.7599048614502, "kind": "quake", "magnitude": 5.1, "distance_km": 66, "intensity": 3.2, "alarmed": true, "lead_s": null}
+{"device": "mx005", "time": 1562895281.9, "seconds": 594.8040432929993, "kind": "quake", "magnitude": 5.3, "distance_km": 201, "intensity": 2.0, "alarmed": false, "lead_s": null}
+{"device": "mx007", "time": 1562895281.9, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 5.3, "distance_km": 201, "intensity": 2.3, "alarmed": false, "lead_s": null}
+{"device": "mx001", "time": 1563344748.218, "seconds": 600.9359035491943, "kind": "quake", "magnitude": 4.8, "distance_km": 163, "intensity": 2.1, "alarmed": false, "lead_s": null}
+{"device": "mx005", "time": 1563344748.218, "seconds": 599.9140436649323, "kind": "quake", "magnitude": 4.8, "distance_km": 89, "intensity": 3.0, "alarmed": true, "lead_s": null}
+{"device": "mx005", "time": 1565642374.864, "seconds": 600.9360437393188, "kind": "quake", "magnitude": 5.5, "distance_km": 147, "intensity": 3.7, "alarmed": true, "lead_s": null}
+{"device": "mx005", "time": 1568548231.184, "seconds": 599.9140436649323, "kind": "quake", "magnitude": 4.8, "distance_km": 189, "intensity": 1.7, "alarmed": false, "lead_s": null}
+{"device": "mx001", "time": 1569117023.035, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 4.8, "distance_km": 248, "intensity": 1.7, "alarmed": false, "lead_s": null}
+{"device": "mx005", "time": 1569117023.035, "seconds": 599.9140436649323, "kind": "quake", "magnitude": 4.8, "distance_km": 108, "intensity": 3.0, "alarmed": false, "lead_s": null}
+{"device": "mx001", "time": 1570011189.119, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 5.3, "distance_km": 150, "intensity": 2.4, "alarmed": false, "lead_s": null}
+{"device": "mx005", "time": 1570011189.119, "seconds": 299.4460217952728, "kind": "quake", "magnitude": 5.3, "distance_km": 80, "intensity": 3.5, "alarmed": false, "lead_s": null}
+{"device": "mx006", "time": 1570292409.018, "seconds": 597.8699040412903, "kind": "quake", "magnitude": 4.9, "distance_km": 127, "intensity": 1.7, "alarmed": false, "lead_s": null}
+{"device": "mx009", "time": 1570292409.018, "seconds": 599.4780011177063, "kind": "quake", "magnitude": 4.9, "distance_km": 51, "intensity": 3.4, "alarmed": true, "lead_s": null}
+{"device": "mx015", "time": 1570292409.018, "seconds": 600.4899833202362, "kind": "quake", "magnitude": 4.9, "distance_km": 58, "intensity": 4.0, "alarmed": false, "lead_s": null}
+{"device": "mx017", "time": 1570292409.018, "seconds": 599.6250557899475, "kind": "quake", "magnitude": 4.9, "distance_km": 120, "intensity": 2.8, "alarmed": false, "lead_s": null}
+{"device": "mx021", "time": 1570292409.018, "seconds": 600.9359035491943, "kind": "quake", "magnitude": 4.9, "distance_km": 221, "intensity": 1.0, "alarmed": false, "lead_s": null}
+{"device": "mx001", "time": 1570745471.984, "seconds": 299.44595193862915, "kind": "quake", "magnitude": 4.8, "distance_km": 31, "intensity": 2.9, "alarmed": false, "lead_s": null}
+{"device": "mx006", "time": 1570745471.984, "seconds": 299.44595193862915, "kind": "quake", "magnitude": 4.8, "distance_km": 203, "intensity": 1.0, "alarmed": false, "lead_s": null}
+{"device": "mx001", "time": 1573019989.897, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 5, "distance_km": 169, "intensity": 0.8, "alarmed": false, "lead_s": null}
+{"device": "mx004", "time": 1573019989.897, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 5, "distance_km": 18, "intensity": 3.1, "alarmed": true, "lead_s": null}
+{"device": "mx006", "time": 1573019989.897, "seconds": 600.9359035491943, "kind": "quake", "magnitude": 5, "distance_km": 70, "intensity": 2.4, "alarmed": true, "lead_s": null}
+{"device": "mx009", "time": 1573019989.897, "seconds": 600.5010011196136, "kind": "quake", "magnitude": 5, "distance_km": 135, "intensity": 1.5, "alarmed": false, "lead_s": null}
+{"device": "mx011", "time": 1573019989.897, "seconds": 598.741110086441, "kind": "quake", "magnitude": 5, "distance_km": 217, "intensity": 0.8, "alarmed": false, "lead_s": null}
+{"device": "mx014", "time": 1573019989.897, "seconds": 600.2100133895874, "kind": "quake", "magnitude": 5, "distance_km": 217, "intensity": 0.8, "alarmed": false, "lead_s": null}
+{"device": "mx015", "time": 1573019989.897, "seconds": 599.4599833488464, "kind": "quake", "magnitude": 5, "distance_km": 242, "intensity": 0.9, "alarmed": false, "lead_s": null}
+{"device": "mx001", "time": 1574562548.362, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 4.9, "distance_km": 29, "intensity": 3.0, "alarmed": false, "lead_s": null}
+{"device": "mx005", "time": 1574562548.362, "seconds": 598.8920435905457, "kind": "quake", "magnitude": 4.9, "distance_km": 207, "intensity": 1.8, "alarmed": false, "lead_s": null}
+{"device": "mx001", "time": 1574562783.075, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 4.8, "distance_km": 64, "intensity": 2.7, "alarmed": false, "lead_s": null}
+{"device": "mx005", "time": 1574562783.075, "seconds": 299.4460217952728, "kind": "quake", "magnitude": 4.8, "distance_km": 241, "intensity": 1.5, "alarmed": false, "lead_s": null}
+{"device": "mx001", "time": 1574562880.312, "seconds": 600.9359035491943, "kind": "quake", "magnitude": 4.9, "distance_km": 24, "intensity": 2.7, "alarmed": false, "lead_s": null}
+{"device": "mx005", "time": 1574562880.312, "seconds": 599.9140436649323, "kind": "quake", "magnitude": 4.9, "distance_km": 201, "intensity": 1.1, "alarmed": false, "lead_s": null}
+{"device": "mx001", "time": 1578199249.332, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 5.9, "distance_km": 230, "intensity": 3.1, "alarmed": false, "lead_s": null}
+{"device": "mx005", "time": 1578199249.332, "seconds": 598.8920435905457, "kind": "quake", "magnitude": 5.9, "distance_km": 57, "intensity": 5.6, "alarmed": true, "lead_s": 11.0}
+{"device": "mx007", "time": 1578199249.332, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 5.9, "distance_km": 81, "intensity": 6.5, "alarmed": true, "lead_s": 11.9}
+{"device": "mx013", "time": 1578199249.332, "seconds": 597.8699040412903, "kind": "quake", "magnitude": 5.9, "distance_km": 86, "intensity": 4.0, "alarmed": true, "lead_s": null}
+{"device": "mx001", "time": 1578752522.982, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 4.8, "distance_km": 200, "intensity": 1.0, "alarmed": false, "lead_s": null}
+{"device": "mx002", "time": 1578752522.982, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 4.8, "distance_km": 136, "intensity": 2.6, "alarmed": false, "lead_s": null}
+{"device": "mx004", "time": 1578752522.982, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 4.8, "distance_km": 21, "intensity": 5.2, "alarmed": true, "lead_s": 3.6}
+{"device": "mx006", "time": 1578752522.982, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 4.8, "distance_km": 42, "intensity": 4.6, "alarmed": true, "lead_s": null}
+{"device": "mx008", "time": 1578752522.982, "seconds": 300.4679431915283, "kind": "quake", "magnitude": 4.8, "distance_km": 84, "intensity": 2.7, "alarmed": false, "lead_s": null}
+{"device": "mx009", "time": 1578752522.982, "seconds": 299.73900055885315, "kind": "quake", "magnitude": 4.8, "distance_km": 103, "intensity": 3.2, "alarmed": false, "lead_s": null}
+{"device": "mx010", "time": 1578752522.982, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 4.8, "distance_km": 132, "intensity": 2.7, "alarmed": false, "lead_s": null}
+{"device": "mx011", "time": 1578752522.982, "seconds": 299.8840551376343, "kind": "quake", "magnitude": 4.8, "distance_km": 185, "intensity": 1.8, "alarmed": false, "lead_s": null}
+{"device": "mx015", "time": 1578752522.982, "seconds": 299.7299916744232, "kind": "quake", "magnitude": 4.8, "distance_km": 211, "intensity": 1.8, "alarmed": false, "lead_s": null}
+{"device": "mx016", "time": 1578752522.982, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 4.8, "distance_km": 92, "intensity": 2.9, "alarmed": true, "lead_s": null}
+{"device": "mx001", "time": 1579074273.69, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 4.8, "distance_km": 179, "intensity": 0.9, "alarmed": false, "lead_s": null}
+{"device": "mx002", "time": 1579074273.69, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 4.8, "distance_km": 115, "intensity": 2.3, "alarmed": false, "lead_s": null}
+{"device": "mx004", "time": 1579074273.69, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 4.8, "distance_km": 4, "intensity": 6.2, "alarmed": true, "lead_s": 2.3}
+{"device": "mx006", "time": 1579074273.69, "seconds": 600.9359035491943, "kind": "quake", "magnitude": 4.8, "distance_km": 56, "intensity": 3.1, "alarmed": true, "lead_s": null}
+{"device": "mx008", "time": 1579074273.69, "seconds": 600.9358863830566, "kind": "quake", "magnitude": 4.8, "distance_km": 106, "intensity": 1.6, "alarmed": false, "lead_s": null}
+{"device": "mx009", "time": 1579074273.69, "seconds": 600.5010011196136, "kind": "quake", "magnitude": 4.8, "distance_km": 124, "intensity": 2.2, "alarmed": false, "lead_s": null}
+{"device": "mx010", "time": 1579074273.69, "seconds": 599.3270862102509, "kind": "quake", "magnitude": 4.8, "distance_km": 154, "intensity": 1.7, "alarmed": false, "lead_s": null}
+{"device": "mx011", "time": 1579074273.69, "seconds": 598.741110086441, "kind": "quake", "magnitude": 4.8, "distance_km": 207, "intensity": 0.9, "alarmed": false, "lead_s": null}
+{"device": "mx014", "time": 1579074273.69, "seconds": 599.1840133666992, "kind": "quake", "magnitude": 4.8, "distance_km": 207, "intensity": 0.9, "alarmed": false, "lead_s": null}
+{"device": "mx015", "time": 1579074273.69, "seconds": 600.4899833202362, "kind": "quake", "magnitude": 4.8, "distance_km": 232, "intensity": 0.9, "alarmed": false, "lead_s": null}
+{"device": "mx001", "time": 1579076127.44, "seconds": 600.9359035491943, "kind": "quake", "magnitude": 5, "distance_km": 175, "intensity": 1.2, "alarmed": false, "lead_s": null}
+{"device": "mx002", "time": 1579076127.44, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 5, "distance_km": 113, "intensity": 3.1, "alarmed": true, "lead_s": null}
+{"device": "mx004", "time": 1579076127.44, "seconds": 600.9359035491943, "kind": "quake", "magnitude": 5, "distance_km": 22, "intensity": 6.8, "alarmed": true, "lead_s": 2.0}
+{"device": "mx006", "time": 1579076127.44, "seconds": 600.9359035491943, "kind": "quake", "magnitude": 5, "distance_km": 57, "intensity": 4.0, "alarmed": true, "lead_s": null}
+{"device": "mx008", "time": 1579076127.44, "seconds": 600.9358863830566, "kind": "quake", "magnitude": 5, "distance_km": 116, "intensity": 2.4, "alarmed": false, "lead_s": null}
+{"device": "mx009", "time": 1579076127.44, "seconds": 600.5010011196136, "kind": "quake", "magnitude": 5, "distance_km": 132, "intensity": 3.1, "alarmed": false, "lead_s": null}
+{"device": "mx010", "time": 1579076127.44, "seconds": 600.3480863571167, "kind": "quake", "magnitude": 5, "distance_km": 162, "intensity": 2.8, "alarmed": false, "lead_s": null}
+{"device": "mx011", "time": 1579076127.44, "seconds": 598.7409710884094, "kind": "quake", "magnitude": 5, "distance_km": 216, "intensity": 1.7, "alarmed": false, "lead_s": null}
+{"device": "mx014", "time": 1579076127.44, "seconds": 599.1840133666992, "kind": "quake", "magnitude": 5, "distance_km": 216, "intensity": 1.5, "alarmed": false, "lead_s": null}
+{"device": "mx015", "time": 1579076127.44, "seconds": 600.4899833202362, "kind": "quake", "magnitude": 5, "distance_km": 240, "intensity": 1.7, "alarmed": false, "lead_s": null}
+{"device": "mx001", "time": 1579226841.193, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 5.2, "distance_km": 185, "intensity": 2.6, "alarmed": false, "lead_s": null}
+{"device": "mx002", "time": 1579226841.193, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 5.2, "distance_km": 230, "intensity": 2.7, "alarmed": false, "lead_s": null}
+{"device": "mx005", "time": 1579226841.193, "seconds": 300.4680218696594, "kind": "quake", "magnitude": 5.2, "distance_km": 18, "intensity": 6.9, "alarmed": true, "lead_s": 1.6}
+{"device": "mx007", "time": 1579226841.193, "seconds": 299.44595193862915, "kind": "quake", "magnitude": 5.2, "distance_km": 36, "intensity": 5.2, "alarmed": true, "lead_s": 2.9}
+{"device": "mx013", "time": 1579226841.193, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 5.2, "distance_km": 150, "intensity": 2.1, "alarmed": false, "lead_s": null}
+{"device": "mx001", "time": 1579227065.496, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 5, "distance_km": 172, "intensity": 1.8, "alarmed": false, "lead_s": null}
+{"device": "mx002", "time": 1579227065.496, "seconds": 299.44595193862915, "kind": "quake", "magnitude": 5, "distance_km": 215, "intensity": 1.7, "alarmed": false, "lead_s": null}
+{"device": "mx005", "time": 1579227065.496, "seconds": 299.4460217952728, "kind": "quake", "magnitude": 5, "distance_km": 24, "intensity": 4.5, "alarmed": true, "lead_s": null}
+{"device": "mx007", "time": 1579227065.496, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 5, "distance_km": 29, "intensity": 3.4, "alarmed": true, "lead_s": null}
+{"device": "mx013", "time": 1579227065.496, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 5, "distance_km": 164, "intensity": 1.3, "alarmed": false, "lead_s": null}
+{"device": "mx001", "time": 1579862870.807, "seconds": 299.44595193862915, "kind": "quake", "magnitude": 4.8, "distance_km": 85, "intensity": 2.6, "alarmed": false, "lead_s": null}
+{"device": "mx002", "time": 1579862870.807, "seconds": 299.44595193862915, "kind": "quake", "magnitude": 4.8, "distance_km": 37, "intensity": 4.9, "alarmed": true, "lead_s": null}
+{"device": "mx004", "time": 1579862870.807, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 4.8, "distance_km": 106, "intensity": 3.0, "alarmed": true, "lead_s": null}
+{"device": "mx005", "time": 1579862870.807, "seconds": 299.4460217952728, "kind": "quake", "magnitude": 4.8, "distance_km": 221, "intensity": 1.6, "alarmed": false, "lead_s": null}
+{"device": "mx006", "time": 1579862870.807, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 4.8, "distance_km": 151, "intensity": 2.5, "alarmed": false, "lead_s": null}
+{"device": "mx007", "time": 1579862870.807, "seconds": 299.44595193862915, "kind": "quake", "magnitude": 4.8, "distance_km": 196, "intensity": 2.2, "alarmed": false, "lead_s": null}
+{"device": "mx008", "time": 1579862870.807, "seconds": 299.4390127658844, "kind": "quake", "magnitude": 4.8, "distance_km": 208, "intensity": 1.4, "alarmed": false, "lead_s": null}
+{"device": "mx009", "time": 1579862870.807, "seconds": 299.73900055885315, "kind": "quake", "magnitude": 4.8, "distance_km": 226, "intensity": 1.5, "alarmed": false, "lead_s": null}
+{"device": "mx016", "time": 1579862870.807, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 4.8, "distance_km": 45, "intensity": 4.3, "alarmed": true, "lead_s": null}
+{"device": "mx004", "time": 1580339867.302, "seconds": 299.44595193862915, "kind": "quake", "magnitude": 4.8, "distance_km": 220, "intensity": 1.2, "alarmed": false, "lead_s": null}
+{"device": "mx006", "time": 1580339867.302, "seconds": 299.44595193862915, "kind": "quake", "magnitude": 4.8, "distance_km": 176, "intensity": 1.6, "alarmed": false, "lead_s": null}
+{"device": "mx008", "time": 1580339867.302, "seconds": 300.4679431915283, "kind": "quake", "magnitude": 4.8, "distance_km": 117, "intensity": 2.1, "alarmed": false, "lead_s": null}
+{"device": "mx009", "time": 1580339867.302, "seconds": 299.73900055885315, "kind": "quake", "magnitude": 4.8, "distance_km": 100, "intensity": 3.1, "alarmed": false, "lead_s": null}
+{"device": "mx010", "time": 1580339867.302, "seconds": 298.42395210266113, "kind": "quake", "magnitude": 4.8, "distance_km": 70, "intensity": 3.6, "alarmed": true, "lead_s": null}
+{"device": "mx011", "time": 1580339867.302, "seconds": 298.85698556900024, "kind": "quake", "magnitude": 4.8, "distance_km": 16, "intensity": 6.4, "alarmed": true, "lead_s": 2.8}
+{"device": "mx014", "time": 1580339867.302, "seconds": 299.5920066833496, "kind": "quake", "magnitude": 4.8, "distance_km": 16, "intensity": 5.5, "alarmed": true, "lead_s": 2.9}
+{"device": "mx015", "time": 1580339867.302, "seconds": 299.7299916744232, "kind": "quake", "magnitude": 4.8, "distance_km": 12, "intensity": 4.5, "alarmed": true, "lead_s": null}
+{"device": "mx017", "time": 1580339867.302, "seconds": 300.32502794265747, "kind": "quake", "magnitude": 4.8, "distance_km": 72, "intensity": 2.7, "alarmed": false, "lead_s": null}
+{"device": "mx018", "time": 1580339867.302, "seconds": 300.4680218696594, "kind": "quake", "magnitude": 4.8, "distance_km": 98, "intensity": 2.3, "alarmed": false, "lead_s": null}
+{"device": "mx020", "time": 1580339867.302, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 4.8, "distance_km": 150, "intensity": 1.8, "alarmed": false, "lead_s": null}
+{"device": "mx021", "time": 1580339867.302, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 4.8, "distance_km": 173, "intensity": 1.0, "alarmed": false, "lead_s": null}
+{"device": "mx024", "time": 1580339867.302, "seconds": 286.1599540710449, "kind": "quake", "magnitude": 4.8, "distance_km": 223, "intensity": 1.1, "alarmed": false, "lead_s": null}
+{"device": "mx029", "time": 1580339867.302, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 4.8, "distance_km": 243, "intensity": 1.2, "alarmed": false, "lead_s": null}
+{"device": "mx004", "time": 1580366842.416, "seconds": 299.44595193862915, "kind": "quake", "magnitude": 5.2, "distance_km": 216, "intensity": 1.2, "alarmed": false, "lead_s": null}
+{"device": "mx006", "time": 1580366842.416, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 5.2, "distance_km": 171, "intensity": 1.4, "alarmed": false, "lead_s": null}
+{"device": "mx008", "time": 1580366842.416, "seconds": 300.4680128097534, "kind": "quake", "magnitude": 5.2, "distance_km": 113, "intensity": 1.8, "alarmed": false, "lead_s": null}
+{"device": "mx009", "time": 1580366842.416, "seconds": 299.73900055885315, "kind": "quake", "magnitude": 5.2, "distance_km": 95, "intensity": 3.0, "alarmed": false, "lead_s": null}
+{"device": "mx010", "time": 1580366842.416, "seconds": 300.17404317855835, "kind": "quake", "magnitude": 5.2, "distance_km": 65, "intensity": 3.3, "alarmed": false, "lead_s": null}
+{"device": "mx011", "time": 1580366842.416, "seconds": 299.8839855194092, "kind": "quake", "magnitude": 5.2, "distance_km": 14, "intensity": 4.7, "alarmed": true, "lead_s": null}
+{"device": "mx014", "time": 1580366842.416, "seconds": 299.5920066833496, "kind": "quake", "magnitude": 5.2, "distance_km": 12, "intensity": 4.9, "alarmed": true, "lead_s": null}
+{"device": "mx015", "time": 1580366842.416, "seconds": 300.759991645813, "kind": "quake", "magnitude": 5.2, "distance_km": 14, "intensity": 5.1, "alarmed": true, "lead_s": 2.9}
+{"device": "mx017", "time": 1580366842.416, "seconds": 300.32502794265747, "kind": "quake", "magnitude": 5.2, "distance_km": 76, "intensity": 3.8, "alarmed": true, "lead_s": null}
+{"device": "mx018", "time": 1580366842.416, "seconds": 299.4460217952728, "kind": "quake", "magnitude": 5.2, "distance_km": 102, "intensity": 3.0, "alarmed": true, "lead_s": null}
+{"device": "mx020", "time": 1580366842.416, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 5.2, "distance_km": 153, "intensity": 2.6, "alarmed": false, "lead_s": null}
+{"device": "mx021", "time": 1580366842.416, "seconds": 299.44595193862915, "kind": "quake", "magnitude": 5.2, "distance_km": 177, "intensity": 1.6, "alarmed": false, "lead_s": null}
+{"device": "mx024", "time": 1580366842.416, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 5.2, "distance_km": 226, "intensity": 1.3, "alarmed": false, "lead_s": null}
+{"device": "mx029", "time": 1580366842.416, "seconds": 294.33595275878906, "kind": "quake", "magnitude": 5.2, "distance_km": 238, "intensity": 1.3, "alarmed": false, "lead_s": null}
+{"device": "mx001", "time": 1584695011.235, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 4.8, "distance_km": 168, "intensity": 2.8, "alarmed": false, "lead_s": null}
+{"device": "mx002", "time": 1584695011.235, "seconds": 600.9359035491943, "kind": "quake", "magnitude": 4.8, "distance_km": 205, "intensity": 2.5, "alarmed": false, "lead_s": null}
+{"device": "mx005", "time": 1584695011.235, "seconds": 599.9140436649323, "kind": "quake", "magnitude": 4.8, "distance_km": 50, "intensity": 4.0, "alarmed": true, "lead_s": null}
+{"device": "mx007", "time": 1584695011.235, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 4.8, "distance_km": 48, "intensity": 4.0, "alarmed": true, "lead_s": null}
+{"device": "mx013", "time": 1584695011.235, "seconds": 600.9359035491943, "kind": "quake", "magnitude": 4.8, "distance_km": 188, "intensity": 1.9, "alarmed": false, "lead_s": null}
+{"device": "mx016", "time": 1584695011.235, "seconds": 600.9359035491943, "kind": "quake", "magnitude": 4.8, "distance_km": 235, "intensity": 2.1, "alarmed": false, "lead_s": null}
+{"device": "mx008", "time": 1586224335.511, "seconds": 300.4679431915283, "kind": "quake", "magnitude": 4.8, "distance_km": 245, "intensity": 0.9, "alarmed": false, "lead_s": null}
+{"device": "mx010", "time": 1586224335.511, "seconds": 299.1530430316925, "kind": "quake", "magnitude": 4.8, "distance_km": 197, "intensity": 1.6, "alarmed": false, "lead_s": null}
+{"device": "mx011", "time": 1586224335.511, "seconds": 297.83005475997925, "kind": "quake", "magnitude": 4.8, "distance_km": 145, "intensity": 1.5, "alarmed": false, "lead_s": null}
+{"device": "mx014", "time": 1586224335.511, "seconds": 300.6180067062378, "kind": "quake", "magnitude": 4.8, "distance_km": 145, "intensity": 1.6, "alarmed": false, "lead_s": null}
+{"device": "mx015", "time": 1586224335.511, "seconds": 299.7299916744232, "kind": "quake", "magnitude": 4.8, "distance_km": 119, "intensity": 2.6, "alarmed": false, "lead_s": null}
+{"device": "mx018", "time": 1586224335.511, "seconds": 258.56601881980896, "kind": "quake", "magnitude": 4.8, "distance_km": 33, "intensity": 3.4, "alarmed": true, "lead_s": null}
+{"device": "mx021", "time": 1586224335.511, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 4.8, "distance_km": 45, "intensity": 2.3, "alarmed": false, "lead_s": null}
+{"device": "mx024", "time": 1586224335.511, "seconds": 284.1159543991089, "kind": "quake", "magnitude": 4.8, "distance_km": 94, "intensity": 1.6, "alarmed": false, "lead_s": null}
+{"device": "mx005", "time": 1586943883.016, "seconds": 599.9140436649323, "kind": "quake", "magnitude": 5, "distance_km": 167, "intensity": 2.5, "alarmed": false, "lead_s": null}
+{"device": "mx007", "time": 1586943883.016, "seconds": 600.9359035491943, "kind": "quake", "magnitude": 5, "distance_km": 170, "intensity": 2.6, "alarmed": false, "lead_s": null}
+{"device": "mx013", "time": 1586943883.016, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 5, "distance_km": 113, "intensity": 3.1, "alarmed": false, "lead_s": null}
+{"device": "mx001", "time": 1590035332.851, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 4.9, "distance_km": 187, "intensity": 1.7, "alarmed": false, "lead_s": null}
+{"device": "mx002", "time": 1590035332.851, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 4.9, "distance_km": 249, "intensity": 1.7, "alarmed": false, "lead_s": null}
+{"device": "mx005", "time": 1590035332.851, "seconds": 599.9140436649323, "kind": "quake", "magnitude": 4.9, "distance_km": 91, "intensity": 3.0, "alarmed": false, "lead_s": null}
+{"device": "mx007", "time": 1590035332.851, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 4.9, "distance_km": 90, "intensity": 3.0, "alarmed": false, "lead_s": null}
+{"device": "mx007", "time": 1590292341.175, "seconds": 299.44595193862915, "kind": "quake", "magnitude": 5.3, "distance_km": 245, "intensity": 1.1, "alarmed": false, "lead_s": null}
+{"device": "mx013", "time": 1590292341.175, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 5.3, "distance_km": 166, "intensity": 1.2, "alarmed": false, "lead_s": null}
+{"device": "mx001", "time": 1592875038.161, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 4.9, "distance_km": 106, "intensity": 3.6, "alarmed": false, "lead_s": null}
+{"device": "mx002", "time": 1592875038.161, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 4.9, "distance_km": 153, "intensity": 3.1, "alarmed": false, "lead_s": null}
+{"device": "mx005", "time": 1592875038.161, "seconds": 300.4680218696594, "kind": "quake", "magnitude": 4.9, "distance_km": 76, "intensity": 3.4, "alarmed": true, "lead_s": null}
+{"device": "mx007", "time": 1592875038.161, "seconds": 299.44595193862915, "kind": "quake", "magnitude": 4.9, "distance_km": 49, "intensity": 3.7, "alarmed": true, "lead_s": null}
+{"device": "mx001", "time": 1592926144.35, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 7.4, "distance_km": 58, "intensity": 6.7, "alarmed": true, "lead_s": 4.5}
+{"device": "mx002", "time": 1592926144.35, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 7.4, "distance_km": 114, "intensity": 6.0, "alarmed": true, "lead_s": 13.0}
+{"device": "mx004", "time": 1592926144.35, "seconds": 600.9359035491943, "kind": "quake", "magnitude": 7.4, "distance_km": 224, "intensity": 3.8, "alarmed": true, "lead_s": null}
+{"device": "mx005", "time": 1592926144.35, "seconds": 289.22602105140686, "kind": "quake", "magnitude": 7.4, "distance_km": 122, "intensity": 6.6, "alarmed": true, "lead_s": 16.4}
+{"device": "mx007", "time": 1592926144.35, "seconds": 289.225953578949, "kind": "quake", "magnitude": 7.4, "distance_km": 95, "intensity": 6.8, "alarmed": true, "lead_s": 4.7}
+{"device": "mx001", "time": 1592936827.84, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 5, "distance_km": 77, "intensity": 2.9, "alarmed": false, "lead_s": null}
+{"device": "mx002", "time": 1592936827.84, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 5, "distance_km": 137, "intensity": 2.7, "alarmed": false, "lead_s": null}
+{"device": "mx007", "time": 1592936827.84, "seconds": 299.44595193862915, "kind": "quake", "magnitude": 5, "distance_km": 85, "intensity": 3.0, "alarmed": false, "lead_s": null}
+{"device": "mx013", "time": 1592936827.84, "seconds": 300.4680218696594, "kind": "quake", "magnitude": 5, "distance_km": 221, "intensity": 1.3, "alarmed": false, "lead_s": null}
+{"device": "mx001", "time": 1592965999.93, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 5.4, "distance_km": 18, "intensity": 5.9, "alarmed": true, "lead_s": 2.0}
+{"device": "mx002", "time": 1592965999.93, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 5.4, "distance_km": 76, "intensity": 3.5, "alarmed": false, "lead_s": null}
+{"device": "mx004", "time": 1592965999.93, "seconds": 299.44595193862915, "kind": "quake", "magnitude": 5.4, "distance_km": 191, "intensity": 1.5, "alarmed": false, "lead_s": null}
+{"device": "mx005", "time": 1592965999.93, "seconds": 300.4680218696594, "kind": "quake", "magnitude": 5.4, "distance_km": 162, "intensity": 2.5, "alarmed": false, "lead_s": null}
+{"device": "mx006", "time": 1592965999.93, "seconds": 299.44595193862915, "kind": "quake", "magnitude": 5.4, "distance_km": 239, "intensity": 1.1, "alarmed": false, "lead_s": null}
+{"device": "mx007", "time": 1592965999.93, "seconds": 300.4680218696594, "kind": "quake", "magnitude": 5.4, "distance_km": 135, "intensity": 2.6, "alarmed": false, "lead_s": null}
+{"device": "mx001", "time": 1593633248.627, "seconds": 598.8919038772583, "kind": "quake", "magnitude": 4.9, "distance_km": 39, "intensity": 3.5, "alarmed": false, "lead_s": null}
+{"device": "mx004", "time": 1593633248.627, "seconds": 600.9359035491943, "kind": "quake", "magnitude": 4.9, "distance_km": 156, "intensity": 2.6, "alarmed": false, "lead_s": null}
+{"device": "mx005", "time": 1593633248.627, "seconds": 599.9140436649323, "kind": "quake", "magnitude": 4.9, "distance_km": 180, "intensity": 2.1, "alarmed": false, "lead_s": null}
+{"device": "mx006", "time": 1593633248.627, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 4.9, "distance_km": 203, "intensity": 1.8, "alarmed": false, "lead_s": null}
+{"device": "mx007", "time": 1593633248.627, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 4.9, "distance_km": 154, "intensity": 2.9, "alarmed": false, "lead_s": null}
+{"device": "mx016", "time": 1593633248.627, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 4.9, "distance_km": 87, "intensity": 3.5, "alarmed": true, "lead_s": null}
+{"device": "mx001", "time": 1593706675.106, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 4.9, "distance_km": 170, "intensity": 0.8, "alarmed": false, "lead_s": null}
+{"device": "mx002", "time": 1593706675.106, "seconds": 299.44595193862915, "kind": "quake", "magnitude": 4.9, "distance_km": 109, "intensity": 2.6, "alarmed": false, "lead_s": null}
+{"device": "mx004", "time": 1593706675.106, "seconds": 299.44595193862915, "kind": "quake", "magnitude": 4.9, "distance_km": 34, "intensity": 7.0, "alarmed": true, "lead_s": 2.1}
+{"device": "mx006", "time": 1593706675.106, "seconds": 299.44595193862915, "kind": "quake", "magnitude": 4.9, "distance_km": 65, "intensity": 3.5, "alarmed": true, "lead_s": null}
+{"device": "mx008", "time": 1593706675.106, "seconds": 299.4390127658844, "kind": "quake", "magnitude": 4.9, "distance_km": 126, "intensity": 2.2, "alarmed": false, "lead_s": null}
+{"device": "mx009", "time": 1593706675.106, "seconds": 299.73900055885315, "kind": "quake", "magnitude": 4.9, "distance_km": 142, "intensity": 2.6, "alarmed": false, "lead_s": null}
+{"device": "mx010", "time": 1593706675.106, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 4.9, "distance_km": 171, "intensity": 2.5, "alarmed": false, "lead_s": null}
+{"device": "mx011", "time": 1593706675.106, "seconds": 298.85705494880676, "kind": "quake", "magnitude": 4.9, "distance_km": 226, "intensity": 1.5, "alarmed": false, "lead_s": null}
+{"device": "mx014", "time": 1593706675.106, "seconds": 299.5920066833496, "kind": "quake", "magnitude": 4.9, "distance_km": 225, "intensity": 1.3, "alarmed": false, "lead_s": null}
+{"device": "mx015", "time": 1593706675.106, "seconds": 299.7299916744232, "kind": "quake", "magnitude": 4.9, "distance_km": 249, "intensity": 1.8, "alarmed": false, "lead_s": null}
+{"device": "mx016", "time": 1593706675.106, "seconds": 299.44595193862915, "kind": "quake", "magnitude": 4.9, "distance_km": 70, "intensity": 3.3, "alarmed": true, "lead_s": null}
+{"device": "cl1000", "time": 1523355574.37, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 6.2, "distance_km": 225, "intensity": 3.8, "alarmed": true, "lead_s": null}
+{"device": "cl1001", "time": 1523355574.37, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 6.2, "distance_km": 196, "intensity": 4.0, "alarmed": true, "lead_s": null}
+{"device": "cl1000", "time": 1525574660.03, "seconds": 600.9359035491943, "kind": "quake", "magnitude": 5.2, "distance_km": 148, "intensity": 2.5, "alarmed": false, "lead_s": null}
+{"device": "cl1001", "time": 1525574660.03, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 5.2, "distance_km": 178, "intensity": 2.0, "alarmed": false, "lead_s": null}
+{"device": "cl1003", "time": 1525574660.03, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 5.2, "distance_km": 98, "intensity": 3.4, "alarmed": true, "lead_s": null}
+{"device": "cl1004", "time": 1525574660.03, "seconds": 599.5920376777649, "kind": "quake", "magnitude": 5.2, "distance_km": 50, "intensity": 3.5, "alarmed": true, "lead_s": null}
+{"device": "cl1000", "time": 1529148924.82, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 4.9, "distance_km": 148, "intensity": 1.6, "alarmed": false, "lead_s": null}
+{"device": "cl1001", "time": 1529148924.82, "seconds": 600.9359035491943, "kind": "quake", "magnitude": 4.9, "distance_km": 165, "intensity": 1.5, "alarmed": false, "lead_s": null}
+{"device": "cl1003", "time": 1529148924.82, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 4.9, "distance_km": 113, "intensity": 1.7, "alarmed": false, "lead_s": null}
+{"device": "cl1004", "time": 1529148924.82, "seconds": 601.2059955596924, "kind": "quake", "magnitude": 4.9, "distance_km": 127, "intensity": 1.3, "alarmed": false, "lead_s": null}
+{"device": "cl1004", "time": 1531736993.95, "seconds": 600.1729955673218, "kind": "quake", "magnitude": 4.8, "distance_km": 219, "intensity": 0.8, "alarmed": false, "lead_s": null}
+{"device": "cl1000", "time": 1533104345.33, "seconds": 600.9359035491943, "kind": "quake", "magnitude": 4.9, "distance_km": 192, "intensity": 1.7, "alarmed": false, "lead_s": null}
+{"device": "cl1001", "time": 1533104345.33, "seconds": 600.9359035491943, "kind": "quake", "magnitude": 4.9, "distance_km": 166, "intensity": 1.6, "alarmed": false, "lead_s": null}
+{"device": "cl1003", "time": 1533104345.33, "seconds": 600.9359035491943, "kind": "quake", "magnitude": 4.9, "distance_km": 249, "intensity": 1.2, "alarmed": false, "lead_s": null}
+{"device": "cl1005", "time": 1533104345.33, "seconds": 599.4780011177063, "kind": "quake", "magnitude": 4.9, "distance_km": 224, "intensity": 0.8, "alarmed": false, "lead_s": null}
+{"device": "cl1007", "time": 1533104345.33, "seconds": 600.3519287109375, "kind": "quake", "magnitude": 4.9, "distance_km": 164, "intensity": 1.9, "alarmed": false, "lead_s": null}
+{"device": "cl1000", "time": 1535721901.35, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 5, "distance_km": 142, "intensity": 3.0, "alarmed": false, "lead_s": null}
+{"device": "cl1001", "time": 1535721901.35, "seconds": 370.9859404563904, "kind": "quake", "magnitude": 5, "distance_km": 118, "intensity": 3.2, "alarmed": false, "lead_s": null}
+{"device": "cl1003", "time": 1535721901.35, "seconds": 599.3270862102509, "kind": "quake", "magnitude": 5, "distance_km": 186, "intensity": 2.9, "alarmed": false, "lead_s": null}
+{"device": "cl1004", "time": 1535721901.35, "seconds": 599.5920376777649, "kind": "quake", "magnitude": 5, "distance_km": 234, "intensity": 1.9, "alarmed": false, "lead_s": null}
+{"device": "cl1005", "time": 1535721901.35, "seconds": 600.5010011196136, "kind": "quake", "magnitude": 5, "distance_km": 170, "intensity": 1.8, "alarmed": false, "lead_s": null}
+{"device": "cl1006", "time": 1535721901.35, "seconds": 600.3520679473877, "kind": "quake", "magnitude": 5, "distance_km": 232, "intensity": 2.2, "alarmed": false, "lead_s": null}
+{"device": "cl1007", "time": 1535721901.35, "seconds": 599.3239288330078, "kind": "quake", "magnitude": 5, "distance_km": 105, "intensity": 3.7, "alarmed": false, "lead_s": null}
+{"device": "cl1008", "time": 1535721901.35, "seconds": 599.1840133666992, "kind": "quake", "magnitude": 5, "distance_km": 131, "intensity": 2.4, "alarmed": false, "lead_s": null}
+{"device": "cl1001", "time": 1541789650.17, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 5.2, "distance_km": 241, "intensity": 1.9, "alarmed": false, "lead_s": null}
+{"device": "cl1000", "time": 1543708524.63, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 5.5, "distance_km": 88, "intensity": 2.7, "alarmed": true, "lead_s": null}
+{"device": "cl1003", "time": 1543708524.63, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 5.5, "distance_km": 82, "intensity": 3.6, "alarmed": true, "lead_s": null}
+{"device": "cl1005", "time": 1543708524.63, "seconds": 337.59000062942505, "kind": "quake", "magnitude": 5.5, "distance_km": 92, "intensity": 2.5, "alarmed": true, "lead_s": null}
+{"device": "cl1006", "time": 1543708524.63, "seconds": 599.3240678310394, "kind": "quake", "magnitude": 5.5, "distance_km": 54, "intensity": 3.8, "alarmed": true, "lead_s": null}
+{"device": "cl1008", "time": 1543708524.63, "seconds": 600.2100133895874, "kind": "quake", "magnitude": 5.5, "distance_km": 133, "intensity": 1.6, "alarmed": false, "lead_s": null}
+{"device": "cl1000", "time": 1544029933.7, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 5, "distance_km": 29, "intensity": 4.1, "alarmed": true, "lead_s": null}
+{"device": "cl1003", "time": 1544029933.7, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 5, "distance_km": 9, "intensity": 5.9, "alarmed": true, "lead_s": 4.8}
+{"device": "cl1005", "time": 1544029933.7, "seconds": 300.7620005607605, "kind": "quake", "magnitude": 5, "distance_km": 33, "intensity": 3.4, "alarmed": false, "lead_s": null}
+{"device": "cl1006", "time": 1544029933.7, "seconds": 300.17603397369385, "kind": "quake", "magnitude": 5, "distance_km": 38, "intensity": 4.5, "alarmed": true, "lead_s": null}
+{"device": "cl1008", "time": 1544029933.7, "seconds": 300.6180067062378, "kind": "quake", "magnitude": 5, "distance_km": 78, "intensity": 3.8, "alarmed": true, "lead_s": null}
+{"device": "cl1008", "time": 1544073854.28, "seconds": 600.2100133895874, "kind": "quake", "magnitude": 4.8, "distance_km": 249, "intensity": 0.8, "alarmed": false, "lead_s": null}
+{"device": "cl1000", "time": 1549162603.08, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 4.8, "distance_km": 226, "intensity": 1.0, "alarmed": false, "lead_s": null}
+{"device": "cl1005", "time": 1549162603.08, "seconds": 217.89900040626526, "kind": "quake", "magnitude": 4.8, "distance_km": 222, "intensity": 0.9, "alarmed": false, "lead_s": null}
+{"device": "cl1008", "time": 1549162603.08, "seconds": 299.5920066833496, "kind": "quake", "magnitude": 4.8, "distance_km": 179, "intensity": 1.3, "alarmed": false, "lead_s": null}
+{"device": "cl1000", "time": 1551558112.63, "seconds": 299.2994974851608, "kind": "quake", "magnitude": 5.5, "distance_km": 89, "intensity": 2.1, "alarmed": true, "lead_s": null}
+{"device": "cl1003", "time": 1551558112.63, "seconds": 296.3799524307251, "kind": "quake", "magnitude": 5.5, "distance_km": 92, "intensity": 3.8, "alarmed": true, "lead_s": null}
+{"device": "cl1008", "time": 1551558112.63, "seconds": 299.5920066833496, "kind": "quake", "magnitude": 5.5, "distance_km": 126, "intensity": 1.6, "alarmed": false, "lead_s": null}
+{"device": "cl1000", "time": 1554634361.093, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 5.6, "distance_km": 86, "intensity": 1.7, "alarmed": false, "lead_s": null}
+{"device": "cl1003", "time": 1554634361.093, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 5.6, "distance_km": 86, "intensity": 3.5, "alarmed": true, "lead_s": null}
+{"device": "cl1008", "time": 1554634361.093, "seconds": 299.5920066833496, "kind": "quake", "magnitude": 5.6, "distance_km": 126, "intensity": 1.1, "alarmed": false, "lead_s": null}
+{"device": "cl1003", "time": 1555840810.588, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 4.9, "distance_km": 242, "intensity": 2.2, "alarmed": false, "lead_s": null}
+{"device": "cl1003", "time": 1564684087.27, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 6.8, "distance_km": 97, "intensity": 5.5, "alarmed": true, "lead_s": 15.3}
+{"device": "cl1008", "time": 1564684087.27, "seconds": 299.5920066833496, "kind": "quake", "magnitude": 6.8, "distance_km": 158, "intensity": 2.7, "alarmed": false, "lead_s": null}
+{"device": "cl1003", "time": 1564688185.649, "seconds": 299.44595193862915, "kind": "quake", "magnitude": 4.9, "distance_km": 86, "intensity": 3.3, "alarmed": true, "lead_s": null}
+{"device": "cl1008", "time": 1564688185.649, "seconds": 298.5660066604614, "kind": "quake", "magnitude": 4.9, "distance_km": 149, "intensity": 1.1, "alarmed": false, "lead_s": null}
+{"device": "cl1003", "time": 1564689688.233, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 5.6, "distance_km": 105, "intensity": 3.8, "alarmed": true, "lead_s": null}
+{"device": "cl1008", "time": 1564689688.233, "seconds": 300.6180067062378, "kind": "quake", "magnitude": 5.6, "distance_km": 166, "intensity": 1.8, "alarmed": false, "lead_s": null}
+{"device": "cl1003", "time": 1564707316.735, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 5.4, "distance_km": 86, "intensity": 4.0, "alarmed": true, "lead_s": null}
+{"device": "cl1008", "time": 1564707316.735, "seconds": 600.2100133895874, "kind": "quake", "magnitude": 5.4, "distance_km": 149, "intensity": 1.7, "alarmed": false, "lead_s": null}
+{"device": "cl1008", "time": 1566613980.295, "seconds": 299.5920066833496, "kind": "quake", "magnitude": 4.8, "distance_km": 208, "intensity": 1.5, "alarmed": false, "lead_s": null}
+{"device": "cl1000", "time": 1568463764.103, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 4.9, "distance_km": 166, "intensity": 0.8, "alarmed": false, "lead_s": null}
+{"device": "cl1003", "time": 1568463764.103, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 4.9, "distance_km": 167, "intensity": 1.4, "alarmed": false, "lead_s": null}
+{"device": "cl1008", "time": 1568463764.103, "seconds": 299.5920066833496, "kind": "quake", "magnitude": 4.9, "distance_km": 201, "intensity": 0.9, "alarmed": false, "lead_s": null}
+{"device": "cl1003", "time": 1569787918.751, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 5, "distance_km": 250, "intensity": 2.3, "alarmed": false, "lead_s": null}
+{"device": "cl1003", "time": 1572904405.32, "seconds": 599.9139037132263, "kind": "quake", "magnitude": 6.1, "distance_km": 195, "intensity": 4.5, "alarmed": true, "lead_s": null}
+{"device": "cl1003", "time": 1573838202.522, "seconds": 300.46795177459717, "kind": "quake", "magnitude": 5.2, "distance_km": 75, "intensity": 3.9, "alarmed": true, "lead_s": null}
+{"device": "cl1008", "time": 1582748492.681, "seconds": 299.5920066833496, "kind": "quake", "magnitude": 4.8, "distance_km": 219, "intensity": 1.2, "alarmed": false, "lead_s": null}
+{"device": "cl1003", "time": 1593086104.667, "seconds": 600.9359035491943, "kind": "quake", "magnitude": 5.2, "distance_km": 151, "intensity": 3.2, "alarmed": true, "lead_s": null}
+{"device": "cl1000", "time": 1563454800.267, "seconds": 299.44595193862915, "kind": "quiet", "alarms": 0}
+{"device": "cl1000", "time": 1587708299.717, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "cl1000", "time": 1550715299.682, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "cl1000", "time": 1565566800.243, "seconds": 299.44595193862915, "kind": "quiet", "alarms": 0}
+{"device": "cl1000", "time": 1522169400.624, "seconds": 299.44595193862915, "kind": "quiet", "alarms": 0}
+{"device": "cl1001", "time": 1532972099.884, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "cl1001", "time": 1530555000.441, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "cl1001", "time": 1535637899.96, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "cl1001", "time": 1525927800.016, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "cl1001", "time": 1524240000.482, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "cl1003", "time": 1529586900.226, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "cl1003", "time": 1589218799.656, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "cl1003", "time": 1568941799.783, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "cl1003", "time": 1591291500.413, "seconds": 299.44595193862915, "kind": "quiet", "alarms": 0}
+{"device": "cl1003", "time": 1585392900.196, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "cl1003", "time": 1537201800.633, "seconds": 299.44595193862915, "kind": "quiet", "alarms": 0}
+{"device": "cl1003", "time": 1542256200.45, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "cl1003", "time": 1526442300.856, "seconds": 299.44595193862915, "kind": "quiet", "alarms": 0}
+{"device": "cl1003", "time": 1524801600.054, "seconds": 300.4680218696594, "kind": "quiet", "alarms": 0}
+{"device": "cl1003", "time": 1537410000.632, "seconds": 299.44595193862915, "kind": "quiet", "alarms": 0}
+{"device": "cl1003", "time": 1561851900.465, "seconds": 299.44595193862915, "kind": "quiet", "alarms": 0}
+{"device": "cl1004", "time": 1540369500.394, "seconds": 299.5699977874756, "kind": "quiet", "alarms": 0}
+{"device": "cl1004", "time": 1538106299.969, "seconds": 300.6029977798462, "kind": "quiet", "alarms": 0}
+{"device": "cl1004", "time": 1538579100.076, "seconds": 300.6029977798462, "kind": "quiet", "alarms": 0}
+{"device": "cl1005", "time": 1542660900.599, "seconds": 299.73900055885315, "kind": "quiet", "alarms": 0}
+{"device": "cl1006", "time": 1540894800.848, "seconds": 299.1480338573456, "kind": "quiet", "alarms": 0}
+{"device": "cl1007", "time": 1540599900.444, "seconds": 300.17596435546875, "kind": "quiet", "alarms": 0}
+{"device": "cl1007", "time": 1540536600.377, "seconds": 300.17596435546875, "kind": "quiet", "alarms": 0}
+{"device": "cl1007", "time": 1538308199.928, "seconds": 300.17596435546875, "kind": "quiet", "alarms": 0}
+{"device": "cl1007", "time": 1538660700.021, "seconds": 300.17596435546875, "kind": "quiet", "alarms": 0}
+{"device": "cl1008", "time": 1568822999.795, "seconds": 300.6180067062378, "kind": "quiet", "alarms": 0}
+{"device": "cl1008", "time": 1556215800.564, "seconds": 299.5920066833496, "kind": "quiet", "alarms": 0}
+{"device": "cl1008", "time": 1545876900.817, "seconds": 299.5920066833496, "kind": "quiet", "alarms": 0}
+{"device": "cl1008", "time": 1532224200.566, "seconds": 299.8839855194092, "kind": "quiet", "alarms": 0}
+{"device": "cl1008", "time": 1549908600.611, "seconds": 299.5920066833496, "kind": "quiet", "alarms": 0}
+{"device": "cl1008", "time": 1547162100.004, "seconds": 300.6180067062378, "kind": "quiet", "alarms": 0}
+{"device": "mx000", "time": 1524867000.715, "seconds": 299.1530430316925, "kind": "quiet", "alarms": 0}
+{"device": "mx000", "time": 1540416600.23, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "mx000", "time": 1520220000.09, "seconds": 302.4599485397339, "kind": "quiet", "alarms": 0}
+{"device": "mx000", "time": 1535057100.266, "seconds": 300.17404317855835, "kind": "quiet", "alarms": 0}
+{"device": "mx001", "time": 1542267299.911, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "mx001", "time": 1576667700.354, "seconds": 298.42395210266113, "kind": "quiet", "alarms": 0}
+{"device": "mx001", "time": 1575766500.287, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "mx001", "time": 1569262200.146, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "mx001", "time": 1566785400.302, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "mx001", "time": 1574530499.973, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "mx001", "time": 1542437700.566, "seconds": 300.17404317855835, "kind": "quiet", "alarms": 0}
+{"device": "mx001", "time": 1570061999.82, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "mx001", "time": 1535748900.197, "seconds": 300.4680218696594, "kind": "quiet", "alarms": 0}
+{"device": "mx001", "time": 1552340400.165, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "mx001", "time": 1575349499.967, "seconds": 299.44595193862915, "kind": "quiet", "alarms": 0}
+{"device": "mx001", "time": 1568961300.188, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "mx002", "time": 1536801900.315, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "mx002", "time": 1589589300.089, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "mx002", "time": 1560033299.829, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "mx002", "time": 1557305999.715, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "mx002", "time": 1533306000.187, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "mx002", "time": 1550497800.364, "seconds": 299.44595193862915, "kind": "quiet", "alarms": 0}
+{"device": "mx002", "time": 1579150800.327, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "mx002", "time": 1577607599.868, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "mx004", "time": 1541178600.733, "seconds": 299.44595193862915, "kind": "quiet", "alarms": 0}
+{"device": "mx004", "time": 1565169000, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "mx004", "time": 1572763800.217, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "mx004", "time": 1580083200.125, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "mx004", "time": 1541353500.121, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "mx004", "time": 1581273000.72, "seconds": 299.44595193862915, "kind": "quiet", "alarms": 0}
+{"device": "mx004", "time": 1583462700.527, "seconds": 299.44595193862915, "kind": "quiet", "alarms": 0}
+{"device": "mx004", "time": 1592065800.343, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "mx004", "time": 1590477600.671, "seconds": 299.44595193862915, "kind": "quiet", "alarms": 0}
+{"device": "mx004", "time": 1554969000.107, "seconds": 299.44595193862915, "kind": "quiet", "alarms": 0}
+{"device": "mx004", "time": 1555876500.412, "seconds": 299.44595193862915, "kind": "quiet", "alarms": 0}
+{"device": "mx005", "time": 1526459700.382, "seconds": 299.4460217952728, "kind": "quiet", "alarms": 0}
+{"device": "mx005", "time": 1580766000.326, "seconds": 299.4460217952728, "kind": "quiet", "alarms": 0}
+{"device": "mx005", "time": 1588927800.379, "seconds": 299.4460217952728, "kind": "quiet", "alarms": 0}
+{"device": "mx005", "time": 1569005400.195, "seconds": 299.4460217952728, "kind": "quiet", "alarms": 0}
+{"device": "mx005", "time": 1571287287.743, "seconds": 299.4460217952728, "kind": "quiet", "alarms": 0}
+{"device": "mx005", "time": 1572158400.339, "seconds": 299.4460217952728, "kind": "quiet", "alarms": 0}
+{"device": "mx005", "time": 1526916157.058, "seconds": 299.4460217952728, "kind": "quiet", "alarms": 0}
+{"device": "mx005", "time": 1576209899.92, "seconds": 300.4680218696594, "kind": "quiet", "alarms": 0}
+{"device": "mx005", "time": 1560048299.889, "seconds": 300.4680218696594, "kind": "quiet", "alarms": 0}
+{"device": "mx005", "time": 1566909900.237, "seconds": 299.4460217952728, "kind": "quiet", "alarms": 0}
+{"device": "mx005", "time": 1547084100.826, "seconds": 299.4460217952728, "kind": "quiet", "alarms": 0}
+{"device": "mx006", "time": 1563522599.802, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "mx006", "time": 1564586099.811, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "mx006", "time": 1571353500.365, "seconds": 299.44595193862915, "kind": "quiet", "alarms": 0}
+{"device": "mx006", "time": 1515237300.146, "seconds": 300.3299489021301, "kind": "quiet", "alarms": 0}
+{"device": "mx006", "time": 1525961700.562, "seconds": 300.17404317855835, "kind": "quiet", "alarms": 0}
+{"device": "mx006", "time": 1548726300.344, "seconds": 299.44595193862915, "kind": "quiet", "alarms": 0}
+{"device": "mx006", "time": 1565659199.806, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "mx006", "time": 1530741899.948, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "mx006", "time": 1568562300.244, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "mx006", "time": 1564099800.429, "seconds": 299.44595193862915, "kind": "quiet", "alarms": 0}
+{"device": "mx006", "time": 1516390500.31, "seconds": 300.33001613616943, "kind": "quiet", "alarms": 0}
+{"device": "mx007", "time": 1551198300.538, "seconds": 299.44595193862915, "kind": "quiet", "alarms": 0}
+{"device": "mx007", "time": 1523815500.356, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "mx007", "time": 1550691599.709, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "mx007", "time": 1543804200.393, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "mx007", "time": 1562555100.105, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "mx007", "time": 1560803099.986, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "mx008", "time": 1532265300.068, "seconds": 300.4680128097534, "kind": "quiet", "alarms": 0}
+{"device": "mx008", "time": 1586157600.725, "seconds": 299.4389433860779, "kind": "quiet", "alarms": 0}
+{"device": "mx008", "time": 1513053300.699, "seconds": 300.0480365753174, "kind": "quiet", "alarms": 0}
+{"device": "mx008", "time": 1535560500.531, "seconds": 300.4679431915283, "kind": "quiet", "alarms": 0}
+{"device": "mx008", "time": 1522320900.303, "seconds": 300.4679431915283, "kind": "quiet", "alarms": 0}
+{"device": "mx008", "time": 1580340900.357, "seconds": 300.4679431915283, "kind": "quiet", "alarms": 0}
+{"device": "mx008", "time": 1515921000.464, "seconds": 300.33001613616943, "kind": "quiet", "alarms": 0}
+{"device": "mx008", "time": 1520680500.557, "seconds": 300.33001613616943, "kind": "quiet", "alarms": 0}
+{"device": "mx009", "time": 1540489200.625, "seconds": 299.73900055885315, "kind": "quiet", "alarms": 0}
+{"device": "mx009", "time": 1560052499.895, "seconds": 300.7620005607605, "kind": "quiet", "alarms": 0}
+{"device": "mx009", "time": 1579300200.433, "seconds": 299.73900055885315, "kind": "quiet", "alarms": 0}
+{"device": "mx009", "time": 1546947000.748, "seconds": 299.73900055885315, "kind": "quiet", "alarms": 0}
+{"device": "mx009", "time": 1578852000.299, "seconds": 299.73900055885315, "kind": "quiet", "alarms": 0}
+{"device": "mx009", "time": 1565025901.134, "seconds": 375.3280019760132, "kind": "quiet", "alarms": 0}
+{"device": "mx009", "time": 1524510900.245, "seconds": 300.7620005607605, "kind": "quiet", "alarms": 0}
+{"device": "mx009", "time": 1561270799.75, "seconds": 300.7620005607605, "kind": "quiet", "alarms": 0}
+{"device": "mx009", "time": 1558672499.787, "seconds": 300.7620005607605, "kind": "quiet", "alarms": 0}
+{"device": "mx010", "time": 1590534000.457, "seconds": 299.44595193862915, "kind": "quiet", "alarms": 0}
+{"device": "mx010", "time": 1591407600.609, "seconds": 297.1110427379608, "kind": "quiet", "alarms": 0}
+{"device": "mx010", "time": 1541440200.45, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "mx010", "time": 1585370700.616, "seconds": 298.13204288482666, "kind": "quiet", "alarms": 0}
+{"device": "mx010", "time": 1513076426.038, "seconds": 299.6279742717743, "kind": "quiet", "alarms": 0}
+{"device": "mx010", "time": 1521741300.927, "seconds": 299.44595193862915, "kind": "quiet", "alarms": 0}
+{"device": "mx010", "time": 1524396600.892, "seconds": 299.44595193862915, "kind": "quiet", "alarms": 0}
+{"device": "mx010", "time": 1585193700.336, "seconds": 300.17404317855835, "kind": "quiet", "alarms": 0}
+{"device": "mx011", "time": 1543443600.247, "seconds": 298.85705494880676, "kind": "quiet", "alarms": 0}
+{"device": "mx011", "time": 1547966099.646, "seconds": 299.8840551376343, "kind": "quiet", "alarms": 0}
+{"device": "mx011", "time": 1536610800.102, "seconds": 298.85705494880676, "kind": "quiet", "alarms": 0}
+{"device": "mx011", "time": 1591768799.761, "seconds": 298.85698556900024, "kind": "quiet", "alarms": 0}
+{"device": "mx011", "time": 1543762199.533, "seconds": 299.8840551376343, "kind": "quiet", "alarms": 0}
+{"device": "mx011", "time": 1590851999.333, "seconds": 299.8839855194092, "kind": "quiet", "alarms": 0}
+{"device": "mx011", "time": 1587013499.843, "seconds": 288.5870530605316, "kind": "quiet", "alarms": 0}
+{"device": "mx011", "time": 1561260599.758, "seconds": 295.77598571777344, "kind": "quiet", "alarms": 0}
+{"device": "mx011", "time": 1534045500.295, "seconds": 298.85705494880676, "kind": "quiet", "alarms": 0}
+{"device": "mx011", "time": 1592459399.292, "seconds": 296.8029856681824, "kind": "quiet", "alarms": 0}
+{"device": "mx011", "time": 1553200499.2, "seconds": 298.85698556900024, "kind": "quiet", "alarms": 0}
+{"device": "mx012", "time": 1522872600.031, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "mx013", "time": 1514069400.561, "seconds": 300.3299489021301, "kind": "quiet", "alarms": 0}
+{"device": "mx013", "time": 1535176500.03, "seconds": 300.4680218696594, "kind": "quiet", "alarms": 0}
+{"device": "mx013", "time": 1588755300.341, "seconds": 299.44595193862915, "kind": "quiet", "alarms": 0}
+{"device": "mx013", "time": 1532898300.682, "seconds": 299.445986866951, "kind": "quiet", "alarms": 0}
+{"device": "mx013", "time": 1534682700.754, "seconds": 299.44595193862915, "kind": "quiet", "alarms": 0}
+{"device": "mx013", "time": 1593094800.369, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "mx013", "time": 1536748200.343, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "mx014", "time": 1561911899.728, "seconds": 300.6180067062378, "kind": "quiet", "alarms": 0}
+{"device": "mx014", "time": 1573221300.13, "seconds": 299.5920066833496, "kind": "quiet", "alarms": 0}
+{"device": "mx014", "time": 1522572300.787, "seconds": 299.5920066833496, "kind": "quiet", "alarms": 0}
+{"device": "mx014", "time": 1574591999.987, "seconds": 300.6180067062378, "kind": "quiet", "alarms": 0}
+{"device": "mx014", "time": 1537355699.976, "seconds": 300.6180067062378, "kind": "quiet", "alarms": 0}
+{"device": "mx014", "time": 1556213099.706, "seconds": 300.6180067062378, "kind": "quiet", "alarms": 0}
+{"device": "mx014", "time": 1537042500.518, "seconds": 299.5920066833496, "kind": "quiet", "alarms": 0}
+{"device": "mx014", "time": 1550611200.433, "seconds": 299.5920066833496, "kind": "quiet", "alarms": 0}
+{"device": "mx014", "time": 1542243900.213, "seconds": 300.6180067062378, "kind": "quiet", "alarms": 0}
+{"device": "mx015", "time": 1573346100.7, "seconds": 299.7299916744232, "kind": "quiet", "alarms": 0}
+{"device": "mx015", "time": 1560855000.582, "seconds": 299.7299916744232, "kind": "quiet", "alarms": 0}
+{"device": "mx015", "time": 1515950700.889, "seconds": 299.26494908332825, "kind": "quiet", "alarms": 0}
+{"device": "mx015", "time": 1533446100.096, "seconds": 300.759991645813, "kind": "quiet", "alarms": 0}
+{"device": "mx015", "time": 1549904700.204, "seconds": 298.69999170303345, "kind": "quiet", "alarms": 0}
+{"device": "mx015", "time": 1587242400.276, "seconds": 299.7299916744232, "kind": "quiet", "alarms": 0}
+{"device": "mx015", "time": 1584923100.388, "seconds": 299.7299916744232, "kind": "quiet", "alarms": 0}
+{"device": "mx015", "time": 1557192900.5, "seconds": 299.7299916744232, "kind": "quiet", "alarms": 0}
+{"device": "mx015", "time": 1514179200.324, "seconds": 300.0480365753174, "kind": "quiet", "alarms": 0}
+{"device": "mx015", "time": 1576048800.073, "seconds": 299.7299916744232, "kind": "quiet", "alarms": 0}
+{"device": "mx015", "time": 1547646000.174, "seconds": 299.7299916744232, "kind": "quiet", "alarms": 0}
+{"device": "mx015", "time": 1559626800.079, "seconds": 299.7299916744232, "kind": "quiet", "alarms": 0}
+{"device": "mx016", "time": 1586848800.243, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "mx016", "time": 1582003799.643, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "mx016", "time": 1528913700.28, "seconds": 300.4680218696594, "kind": "quiet", "alarms": 0}
+{"device": "mx016", "time": 1580231861.77, "seconds": 98.30049431324005, "kind": "quiet", "alarms": 0}
+{"device": "mx016", "time": 1518347530.371, "seconds": 300.3299489021301, "kind": "quiet", "alarms": 0}
+{"device": "mx016", "time": 1580738400.548, "seconds": 299.44595193862915, "kind": "quiet", "alarms": 0}
+{"device": "mx017", "time": 1569264300.604, "seconds": 299.30002784729004, "kind": "quiet", "alarms": 0}
+{"device": "mx017", "time": 1576238999.847, "seconds": 300.32502794265747, "kind": "quiet", "alarms": 0}
+{"device": "mx017", "time": 1539789600.618, "seconds": 299.30002784729004, "kind": "quiet", "alarms": 0}
+{"device": "mx017", "time": 1525435500.741, "seconds": 299.30002784729004, "kind": "quiet", "alarms": 0}
+{"device": "mx017", "time": 1560453899.823, "seconds": 300.32502794265747, "kind": "quiet", "alarms": 0}
+{"device": "mx018", "time": 1578757500.204, "seconds": 299.4460217952728, "kind": "quiet", "alarms": 0}
+{"device": "mx018", "time": 1579386900.376, "seconds": 299.4460217952728, "kind": "quiet", "alarms": 0}
+{"device": "mx018", "time": 1577131500.607, "seconds": 299.4460217952728, "kind": "quiet", "alarms": 0}
+{"device": "mx018", "time": 1515066343.066, "seconds": 300.3299489021301, "kind": "quiet", "alarms": 0}
+{"device": "mx018", "time": 1516960200.12, "seconds": 300.3299489021301, "kind": "quiet", "alarms": 0}
+{"device": "mx019", "time": 1523904600.277, "seconds": 297.1349494457245, "kind": "quiet", "alarms": 0}
+{"device": "mx019", "time": 1525127999.958, "seconds": 300.3299489021301, "kind": "quiet", "alarms": 0}
+{"device": "mx019", "time": 1526055299.747, "seconds": 300.3299489021301, "kind": "quiet", "alarms": 0}
+{"device": "mx020", "time": 1563414600.245, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "mx020", "time": 1516528500.079, "seconds": 300.0480365753174, "kind": "quiet", "alarms": 0}
+{"device": "mx020", "time": 1521765300.665, "seconds": 299.44595193862915, "kind": "quiet", "alarms": 0}
+{"device": "mx020", "time": 1543715100.561, "seconds": 299.44595193862915, "kind": "quiet", "alarms": 0}
+{"device": "mx020", "time": 1518832201.087, "seconds": 299.26494908332825, "kind": "quiet", "alarms": 0}
+{"device": "mx020", "time": 1517662200.91, "seconds": 299.26494908332825, "kind": "quiet", "alarms": 0}
+{"device": "mx020", "time": 1559595599.903, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "mx020", "time": 1573129200.692, "seconds": 299.44595193862915, "kind": "quiet", "alarms": 0}
+{"device": "mx020", "time": 1523880900.168, "seconds": 300.4680218696594, "kind": "quiet", "alarms": 0}
+{"device": "mx020", "time": 1547965200.065, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "mx020", "time": 1538480100.186, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "mx021", "time": 1589021400.444, "seconds": 299.44595193862915, "kind": "quiet", "alarms": 0}
+{"device": "mx021", "time": 1543309800.359, "seconds": 300.4680218696594, "kind": "quiet", "alarms": 0}
+{"device": "mx021", "time": 1517515800.194, "seconds": 300.3299489021301, "kind": "quiet", "alarms": 0}
+{"device": "mx021", "time": 1569480899.767, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "mx021", "time": 1586744100.068, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "mx022", "time": 1527524700.083, "seconds": 300.4680218696594, "kind": "quiet", "alarms": 0}
+{"device": "mx023", "time": 1519904700.289, "seconds": 300.3299489021301, "kind": "quiet", "alarms": 0}
+{"device": "mx023", "time": 1520385300.642, "seconds": 300.3299489021301, "kind": "quiet", "alarms": 0}
+{"device": "mx023", "time": 1523108100.753, "seconds": 299.4460217952728, "kind": "quiet", "alarms": 0}
+{"device": "mx023", "time": 1532325300.859, "seconds": 299.4460217952728, "kind": "quiet", "alarms": 0}
+{"device": "mx023", "time": 1539186000.127, "seconds": 300.4680218696594, "kind": "quiet", "alarms": 0}
+{"device": "mx023", "time": 1515386100.311, "seconds": 300.3299489021301, "kind": "quiet", "alarms": 0}
+{"device": "mx024", "time": 1525214700.897, "seconds": 106.28798294067383, "kind": "quiet", "alarms": 0}
+{"device": "mx024", "time": 1590115200.76, "seconds": 277.9839553833008, "kind": "quiet", "alarms": 0}
+{"device": "mx024", "time": 1568169191.119, "seconds": 289.225953578949, "kind": "quiet", "alarms": 0}
+{"device": "mx024", "time": 1531070100.046, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "mx024", "time": 1522402199.938, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "mx024", "time": 1591788300.316, "seconds": 299.44595193862915, "kind": "quiet", "alarms": 0}
+{"device": "mx024", "time": 1566869999.829, "seconds": 293.31395292282104, "kind": "quiet", "alarms": 0}
+{"device": "mx024", "time": 1579468200.299, "seconds": 282.07195472717285, "kind": "quiet", "alarms": 0}
+{"device": "mx024", "time": 1524320700.667, "seconds": 255.4999589920044, "kind": "quiet", "alarms": 0}
+{"device": "mx024", "time": 1563608399.836, "seconds": 300.46795177459717, "kind": "quiet", "alarms": 0}
+{"device": "mx024", "time": 1541697878.556, "seconds": 276.96195554733276, "kind": "quiet", "alarms": 0}
+{"device": "mx026", "time": 1551960300.657, "seconds": 299.44595193862915, "kind": "quiet", "alarms": 0}
+{"device": "mx027", "time": 1585071900.648, "seconds": 299.44595193862915, "kind": "quiet", "alarms": 0}
+{"device": "mx027", "time": 1584307499.571, "seconds": 296.3799524307251, "kind": "quiet", "alarms": 0}
+{"device": "mx029", "time": 1587885900.539, "seconds": 299.44595193862915, "kind": "quiet", "alarms": 0}
+{"device": "mx999", "time": 1545486600.319, "seconds": 299.73900055885315, "kind": "quiet", "alarms": 0}
+{"device": "mx999", "time": 1542504300.841, "seconds": 299.73900055885315, "kind": "quiet", "alarms": 0}
+{"device": "mx999", "time": 1538258700.024, "seconds": 300.7620005607605, "kind": "quiet", "alarms": 0}
+{"device": "mx999", "time": 1550910900.01, "seconds": 299.73900055885315, "kind": "quiet", "alarms": 0}
+{"device": "mx999", "time": 1535934300.021, "seconds": 300.7620005607605, "kind": "quiet", "alarms": 0}
+{"device": "mx999", "time": 1532483100.014, "seconds": 300.7620005607605, "kind": "quiet", "alarms": 0}

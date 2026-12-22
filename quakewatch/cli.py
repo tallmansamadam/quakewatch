@@ -2,6 +2,7 @@
 import argparse
 import json
 import logging
+import socket
 import threading
 import time
 import tomllib
@@ -9,7 +10,9 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from . import benchmark, fdsn, physics, replay, seedlink, simulate
+import numpy as np
+
+from . import benchmark, fdsn, local, physics, replay, seedlink, simulate
 from .engine import Engine, Settings
 from .server import serve
 from .timefmt import iso, parse
@@ -22,14 +25,19 @@ DEFAULTS = {
     "network": {"networks": "*", "radius_km": 250, "max_stations": 120,
                 "min_stations": 4, "host": "rtserve.earthscope.org", "port": 18000},
     "dashboard": {"host": "127.0.0.1", "port": 8765, "map_tiles": True},
+    "local": {"host": "0.0.0.0", "port": 8888, "agree": 2},
 }
 
 
 def load_config(path):
-    config = {k: dict(v) for k, v in DEFAULTS.items()}
+    config = {k: dict(v) for k, v in DEFAULTS.items()} | {"sensors": []}
     if path:
         with open(path, "rb") as f:
             loaded = tomllib.load(f)
+        try:
+            config["sensors"] = [local.SensorConfig(**s) for s in loaded.pop("sensors", [])]
+        except TypeError as e:
+            raise SystemExit(f"{path}: [[sensors]]: {e}") from e
         for section, values in loaded.items():
             if section not in config:
                 raise SystemExit(f"{path}: unknown section [{section}]")
@@ -61,10 +69,24 @@ def make_engine(channels, config, notify=True):
     return Engine(channels, settings, webhook_sender(a["webhook"]) if notify else None)
 
 
-def start_dashboard(engine, clock, config, mode):
+def start_local(config, stop):
+    """Listen to your own sensors, if any are set up."""
+    if not config["sensors"]:
+        return None
+    n = config["local"]
+    site = local.LocalSite(config["sensors"], config["home"]["name"], n["agree"],
+                           webhook_sender(config["alert"]["webhook"]))
+    port = local.listen(site, n["host"], n["port"], stop)
+    print(f"Listening for {len(site.sensors)} of your own sensors on UDP port {port}", flush=True)
+    return site
+
+
+def start_dashboard(current, clock, config, mode, site=None):
+    """current() returns the engine to show, which live mode swaps once it has stations."""
     d = config["dashboard"]
     server = serve(lambda: {"mode": mode, "tiles": d["map_tiles"],
-                            **engine.snapshot(clock())}, d["host"], d["port"])
+                            "local": site.snapshot(clock()) if site else None,
+                            **current().snapshot(clock())}, d["host"], d["port"])
     print(f"Dashboard: http://{d['host']}:{d['port']}", flush=True)
     return server
 
@@ -106,18 +128,32 @@ def find_streams(host, port, cache=None, waits=(2, 5, 10, 20)):
             time.sleep(wait)
 
 
-def cmd_live(args, config):
+def live_channels(args, config):
     h, n = config["home"], config["network"]
     now = time.time()
     print("Asking the server which stations are streaming ...", flush=True)
     fresh = find_streams(n["host"], n["port"], args.cache)
-    channels = fdsn.fetch_channels(
+    return fdsn.fetch_channels(
         h["lat"], h["lon"], n["radius_km"], iso(now // 86400 * 86400), iso(now + 86400 * 365),
         n["networks"], max_stations=n["max_stations"], cache=args.cache, only=fresh)
-    if not channels:
+
+
+def cmd_live(args, config):
+    n, stop = config["network"], threading.Event()
+    # Your own sensors and the dashboard come first: they need no internet.
+    site = start_local(config, stop)
+    engine, clock = make_engine([], config), replay.Clock()
+    start_dashboard(lambda: engine, clock, config, "live", site)
+    try:
+        channels = live_channels(args, config)
+    except OSError as e:
+        if not site:
+            raise
+        log.error("no public stations (%s); only your own sensors are watching", e)
+        channels = []
+    if not channels and not site:
         raise SystemExit("No stations found. Try a larger radius_km.")
-    engine, clock, stop = make_engine(channels, config), replay.Clock(), threading.Event()
-    start_dashboard(engine, clock, config, "live")
+    engine = make_engine(channels, config)
 
     def feed():
         for key, t0, fs, counts in seedlink.stream_packets(
@@ -131,7 +167,7 @@ def cmd_live(args, config):
         while not stop.wait(0.5):
             engine.tick(time.time())
 
-    for target in (feed, ticker):
+    for target in (feed, ticker) if channels else ():
         threading.Thread(target=target, daemon=True).start()
     try:
         while not stop.wait(args.status_every):
@@ -140,7 +176,9 @@ def cmd_live(args, config):
             live = [x for x in delays if x < 60]
             middle = f"{live[len(live) // 2]:.1f} s" if live else "n/a"
             print(f"{iso(time.time())}  {len(live)}/{len(s['stations'])} stations live, "
-                  f"median delay {middle}, {len(s['events'])} events", flush=True)
+                  f"median delay {middle}, {len(s['events'])} events"
+                  + (f", own sensors online: {sum(x.online for x in site.sensors)}"
+                     f"/{len(site.sensors)}" if site else ""), flush=True)
     except KeyboardInterrupt:
         stop.set()
 
@@ -244,13 +282,31 @@ def cmd_demo(args, config):
         wait_forever()
 
 
+def cmd_drill(args, config):
+    """Pretend to be a sensor on this computer and send it an earthquake."""
+    rate, size = 100, 20
+    channel = simulate.network(0, 0, n=1)[0]
+    counts = simulate.record(channel, [(args.quiet, .3, 0, args.magnitude)], 0,
+                             args.quiet + 25, np.random.default_rng())
+    print(f"Sending {args.quiet:.0f} s of quiet, then a simulated M{args.magnitude}, "
+          f"to {args.host}:{args.port}", flush=True)
+    start = time.time()
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
+        for i in range(0, len(counts) - size, size):
+            time.sleep(max(start + (i + size) / rate - time.time(), 0))
+            values = ", ".join(str(int(v)) for v in counts[i:i + size])
+            sock.sendto(f"{{'ENZ', {start + i / rate:.3f}, {values}}}".encode(),
+                        (args.host, args.port))
+    print("Done.")
+
+
 def play(args, config, channels, traces, mode):
     # Webhooks stay silent: a replay must never set off a real alarm.
     engine, clock = make_engine(channels, config, notify=False), replay.Clock()
     speed = args.speed
     if args.dashboard:
         clock.live, clock.now = False, min(t[1] for t in traces)
-        start_dashboard(engine, clock, config, mode)
+        start_dashboard(lambda: engine, clock, config, mode)
         speed = speed or 1.0
     try:
         replay.run(engine, traces, clock, speed, latency_s=args.latency)
@@ -304,13 +360,20 @@ def main(argv=None):
     demo.add_argument("--magnitude", type=float, default=6.8)
     common(demo)
 
+    drill = sub.add_parser("drill", help="send a simulated earthquake to a running "
+                           "`quakewatch live`, as if from your own sensor")
+    drill.add_argument("--host", default="127.0.0.1")
+    drill.add_argument("--port", type=int, default=8888)
+    drill.add_argument("--magnitude", type=float, default=6.5)
+    drill.add_argument("--quiet", type=float, default=25, help="seconds before the earthquake")
+
     args = p.parse_args(argv)
     logging.basicConfig(level=logging.DEBUG if args.verbose else logging.INFO,
                         format="%(asctime)s %(levelname)s %(message)s")
     config = load_config(args.config)
     command = {"live": cmd_live, "replay": cmd_replay, "scan": cmd_scan,
                "benchmark": cmd_benchmark,
-               "demo": cmd_demo}[args.command]
+               "demo": cmd_demo, "drill": cmd_drill}[args.command]
     try:
         command(args, config)
     except urllib.error.HTTPError as e:

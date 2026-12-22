@@ -37,6 +37,7 @@ Needs Python 3.11 or newer.
 | `quakewatch replay ci38457511 --dashboard` | The 2019 M7.1 Ridgecrest earthquake from its real recordings |
 | `quakewatch live` | Watches real stations now |
 | `quakewatch scan 2019-07-05T00:00:00 --minutes 30` | Checks past data for misses and false alarms |
+| `quakewatch drill` | Sends a simulated earthquake to a running `live`, to test your alarm |
 
 The dashboard is at http://127.0.0.1:8765. Press **Turn on alarm sound** there,
 because browsers block sound until you click. To set your own location, copy
@@ -45,6 +46,14 @@ command, for example `quakewatch -c config.toml live`.
 
 Live mode needs an area whose stations are on the EarthScope public feed. The
 dashboard shows how many are live; fewer than about 15 will work poorly.
+
+## Your own sensors
+
+Add low-cost sensors in your own building for an alarm that needs no internet and
+does not wait for distant stations. On real recordings from such sensors, 21 of 22
+that were strongly shaken would have raised an alarm, all before the strong
+shaking, typically by 3 seconds. See [docs/local-sensors.md](docs/local-sensors.md)
+for building one, the full results and the limits.
 
 ## How it works
 
@@ -76,7 +85,7 @@ miss and the raw results are in [benchmark/](benchmark/README.md).
 
 ## Limits
 
-- **No warning close to the epicentre.** Alerts typically take 12 to 19
+- **Public stations cannot warn places close to the epicentre.** Alerts typically take 12 to 19
   seconds, and S waves cover roughly 40 to 60 km in that time. Places inside
   that radius shake first, and that is usually where shaking is strongest.
 - **Great earthquakes are undersized.** Four seconds of P wave cannot show how

@@ -23,6 +23,13 @@ still waiting for its S wave when the alert went out.
 
 Cases with fewer than 8 stations with recordings are left out as untestable.
 
+## Your own sensors
+
+`local_sensors.py` scores the on-site alarm on recordings from low-cost sensors.
+Results are in `local-sensors.jsonl` and explained in
+[docs/local-sensors.md](../docs/local-sensors.md). Version 0.4 added these sensors
+and left detection from public stations as it was in 0.3.
+
 ## Scorecard, version 0.3
 
 Version 0.3 is about speed. Two nearby stations that both shake hard and fast can

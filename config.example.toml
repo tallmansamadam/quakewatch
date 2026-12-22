@@ -18,6 +18,19 @@ min_stations = 4            # stations that must agree (two suffice if both shak
 host = "rtserve.earthscope.org"
 port = 18000
 
+# Your own seismometers, for an on-site alarm that needs no internet.
+# See docs/local-sensors.md. Repeat the [[sensors]] block for each one.
+#
+# [local]
+# port = 8888
+# agree = 2                 # sensors that must feel it, if that many are online
+#
+# [[sensors]]
+# name = "Hallway"
+# address = "192.168.1.50"  # packets from anywhere else are ignored
+# rate = 125                # samples per second
+# scale = 26105             # counts per m/s^2 (this is an ADXL355)
+
 [dashboard]
 host = "127.0.0.1"          # only this computer can open it
 port = 8765

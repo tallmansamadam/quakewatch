@@ -6,3 +6,4 @@ __pycache__/
 build/
 dist/
 config.toml
+firmware/*/config.h

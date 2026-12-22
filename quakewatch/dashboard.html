@@ -55,6 +55,7 @@ dt{color:var(--dim)}dd{margin:0;font-variant-numeric:tabular-nums}
 <aside>
  <h2>Network</h2>
  <dl><dt>Stations live</dt><dd id="live">–</dd><dt>Typical data delay</dt><dd id="delay">–</dd>
+ <dt id="ownt" hidden>Your sensors online</dt><dd id="own" hidden></dd>
  <dt>Time (UTC)</dt><dd id="clock">–</dd></dl>
  <h2>Detected earthquakes</h2><ul id="events"></ul>
  <div class="key"><span><i style="background:var(--ok)"></i>Station live</span>
@@ -137,14 +138,23 @@ function banner(t){const b=$("banner");
  const e=S.events.filter(e=>e.alerted&&e.status==="active"&&t-e.home.s_arrival<60).at(-1);
  b.classList.toggle("alarm",!!e&&failed<4);
  if(failed>=4){set("count","");set("head","Detector not responding");set("sub","The program has stopped or was closed.");return}
+ const own=S.local&&S.local.alert;
+ if(own&&failed<4){b.classList.add("alarm");const left=e?Math.ceil(e.home.s_arrival-t):0;
+  set("count",left>0?left+" s":"NOW");set("head","Drop, cover, and hold on");
+  set("sub",`Felt by your own sensors (${own.sensors.join(", ")}). Strong shaking may arrive within seconds.`);
+  if(!rung.has(own.time)){rung.add(own.time);alarm()}return}
  if(e){const left=e.home.s_arrival-t,m=Math.round(e.home.intensity);
   set("count",left>0?Math.ceil(left)+" s":"NOW");
   set("head",m>=5?"Drop, cover, and hold on":"Earthquake: shaking expected");
   set("sub",`Magnitude ${e.magnitude.toFixed(1)}, ${Math.round(e.home.distance_km)} km from ${S.home.name}. Expect ${FEEL[m]} shaking (intensity ${ROMAN[m]}).`);
   if(!rung.has(e.id)){rung.add(e.id);alarm()}return}
  const live=S.stations.filter(s=>s.delay!==null&&s.delay<60).length;set("count","");
- if(live<4){set("head","Waiting for station data");set("sub","Earthquakes cannot be detected until at least 4 stations are live.")}
- else{set("head","No alert");set("sub",`Watching ${live} stations around ${S.home.name}.`)}}
+ const mine=S.local?S.local.sensors:[],on=mine.filter(s=>s.online).length,down=mine.filter(s=>!s.online).map(s=>s.name);
+ if(down.length){set("head",on?"A sensor is offline":"Your sensors are offline");
+  set("sub",`No data from ${down.join(", ")}. ${on?"The others are still watching.":live<4?"Earthquakes cannot be detected.":`Still watching ${live} public stations.`}`)}
+ else if(on&&live<4){set("head","No alert");set("sub",`Only your own ${on===1?"sensor is":"sensors are"} watching. Public stations are not available.`)}
+ else if(live<4){set("head","Waiting for station data");set("sub","Earthquakes cannot be detected until at least 4 stations are live.")}
+ else{set("head","No alert");set("sub",`Watching ${live} stations around ${S.home.name}${on?` and ${on} of your own`:""}.`)}}
 
 function alarm(){if(!audio)return;for(let i=0;i<12;i++){const o=audio.createOscillator(),v=audio.createGain();
  const t=audio.currentTime+i*.4;o.frequency.value=i%2?740:988;o.type="square";v.gain.setValueAtTime(.2,t);
@@ -157,6 +167,8 @@ $("sound").onclick=()=>{if(audio){audio.close();audio=null;$("sound").textConten
 function panel(){const live=S.stations.filter(s=>s.delay!==null&&s.delay<60).map(s=>s.delay).sort((a,b)=>a-b);
  set("live",`${live.length} of ${S.stations.length}`);
  set("delay",live.length?live[live.length>>1].toFixed(1)+" s":"–");
+ $("own").hidden=$("ownt").hidden=!S.local;
+ if(S.local)set("own",`${S.local.sensors.filter(s=>s.online).length} of ${S.local.sensors.length}`);
  set("clock",new Date(S.now*1000).toISOString().slice(11,19));
  $("mode").hidden=S.mode==="live";
  $("mode").textContent=S.mode==="demo"?"Simulation, not a real earthquake":"Replay of a past earthquake";
@@ -176,6 +188,7 @@ async function poll(){try{const r=await fetch("/api/state",{signal:AbortSignal.t
  if(S&&n.mode!=="live"){const v=(n.now-S.now)/((at-got)/1000);rate=v<.05?0:v}
  if(!S&&n.tiles){const a=document.createElement("a");a.href="https://www.openstreetmap.org/copyright";
   a.textContent="© OpenStreetMap contributors";$("credit").append(a)}
+ if(S&&!S.stations.length&&n.stations.length)view=null;      // stations just arrived: refit the map
  S=n;got=at;failed=0;panel()}catch{failed++;if(!S&&failed>3)set("head","Detector not responding")}
  setTimeout(poll,400)}
 

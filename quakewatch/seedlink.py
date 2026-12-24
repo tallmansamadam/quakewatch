@@ -36,14 +36,15 @@ def streaming_now(host, port, max_age=300):
     SeedLink listing of every stream, which is several megabytes.
     """
     url = f"http://{host}:{port}/streams?match=_H_%5BHN%5D_Z/"
-    try:
-        with urllib.request.urlopen(url, timeout=20) as r:
-            found = parse_http_streams(r.read().decode("ascii", "replace"),
-                                       time.time(), max_age)
-        if found:
-            return found
-    except (OSError, http.client.HTTPException) as e:
-        log.debug("no HTTP stream list: %s", e)
+    for _ in range(2):          # the server sometimes stalls once, then answers at once
+        try:
+            with urllib.request.urlopen(url, timeout=10) as r:
+                found = parse_http_streams(r.read().decode("ascii", "replace"),
+                                           time.time(), max_age)
+            if found:
+                return found
+        except (OSError, http.client.HTTPException) as e:
+            log.debug("no HTTP stream list: %s", e)
     return _seedlink_streams(host, port, max_age)
 
 

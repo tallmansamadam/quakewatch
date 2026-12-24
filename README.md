@@ -40,12 +40,45 @@ Needs Python 3.11 or newer.
 | `quakewatch drill` | Sends a simulated earthquake to a running `live`, to test your alarm |
 
 The dashboard is at http://127.0.0.1:8765. Press **Turn on alarm sound** there,
-because browsers block sound until you click. To set your own location, copy
-`config.example.toml` to `config.toml` and add `-c config.toml` before the
-command, for example `quakewatch -c config.toml live`.
+because browsers block sound until you click, and keep the tab open.
 
-Live mode needs an area whose stations are on the EarthScope public feed. The
-dashboard shows how many are live; fewer than about 15 will work poorly.
+### Choose what to watch
+
+- **City or fault:** search for either in the side panel, or click a fault line on the
+  map. For a fault, warning times are for the blue dot on it. The old place stays
+  watched until the new one is ready.
+- **Map:** switch fault lines, stations, earthquake waves, the past week's
+  earthquakes, and roads and names on or off.
+- **Alarm:** set the smallest magnitude and shaking, or switch either limit off. If
+  both are on, both must be reached.
+
+Choices are kept in `.quakewatch/settings.json` in your home folder. `live` and
+`desktop` start with **Taipei**. For more settings, such as a webhook or your own
+sensors, copy `config.example.toml` to `config.toml` and add `-c config.toml` before
+the command, for example `quakewatch -c config.toml live`. That file then decides the
+starting choices, and `demo`, `scan` and `replay` use Los Angeles without it.
+
+Live mode needs an area whose stations are on the EarthScope public feed, which is
+mostly the United States. The dashboard shows how many are live; fewer than about 15
+will work poorly. **Taipei has no early warning from public stations:** in December
+2026 only two nearby sent data within 12 seconds, and the rest were 45 to 75 seconds
+late. The dashboard says so. Taiwan's official alerts, or your own sensor, are the
+way to be warned there.
+
+### Desktop app
+
+    pip install -e .[desktop]
+    quakewatch desktop
+
+This opens QuakeWatch in its own window with the alarm sound already on. On an alert
+the window comes to the front, even if it was minimised. **Test alarm** shows what
+that looks like. Closing the window stops the detector, so minimise it to keep it
+watching. A sleeping computer cannot watch.
+
+`quakewatch-desktop` does the same without a console window, which suits a shortcut.
+Add `-c` and the path of your `config.toml` to use your own location. Its log is
+`.cache/quakewatch/desktop.log` in your home folder. Tested on Windows 11 only;
+Linux may need extra [system packages](https://pywebview.flowrl.com/guide/installation.html).
 
 ## Your own sensors
 

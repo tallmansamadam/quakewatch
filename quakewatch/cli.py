@@ -12,7 +12,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import benchmark, fdsn, local, physics, replay, seedlink, simulate
+from . import benchmark, desktop, fdsn, local, physics, replay, seedlink, simulate, watcher
 from .engine import Engine, Settings
 from .server import serve
 from .timefmt import iso, parse
@@ -81,14 +81,18 @@ def start_local(config, stop):
     return site
 
 
-def start_dashboard(current, clock, config, mode, site=None):
+def start_dashboard(current, clock, config, mode, site=None, watch=None):
     """current() returns the engine to show, which live mode swaps once it has stations."""
     d = config["dashboard"]
-    server = serve(lambda: {"mode": mode, "tiles": d["map_tiles"],
-                            "local": site.snapshot(clock()) if site else None,
-                            **current().snapshot(clock())}, d["host"], d["port"])
-    print(f"Dashboard: http://{d['host']}:{d['port']}", flush=True)
-    return server
+
+    def state():
+        return {"mode": mode, "tiles": d["map_tiles"], "watch": watch.state() if watch else None,
+                "local": site.snapshot(clock()) if site else None, **current().snapshot(clock())}
+
+    server = serve(state, d["host"], d["port"], *((watch.change, watch.recent) if watch else ()))
+    url = f"http://{d['host']}:{server.server_port}"
+    print(f"Dashboard: {url}", flush=True)
+    return url, state
 
 
 def wait_forever():
@@ -99,13 +103,26 @@ def wait_forever():
         pass
 
 
-def find_streams(host, port, cache=None, waits=(2, 5, 10, 20)):
+def find_streams(host, port, cache=None, waits=(2, 5, 10, 20), fresh_s=600, usable_s=86400):
     """Ask what is streaming, riding out brief server trouble.
 
-    If it never answers, use the last list it gave. Without one, return None,
-    which means "try every known station".
+    A list from the last few minutes is used as it is, so changing place is quick.
+    If the server does not answer, a list up to a day old will do at once, and an
+    older one after the last try. Without any, return None: "try every known station".
     """
     saved = Path(cache) / "streams.json" if cache else None
+
+    def last(max_age):
+        try:
+            if time.time() - saved.stat().st_mtime > max_age:
+                return None
+            old_host, keys = json.loads(saved.read_text())
+            return {tuple(k) for k in keys} if old_host == host and keys else None
+        except (AttributeError, OSError, ValueError):
+            return None
+
+    if found := last(fresh_s):
+        return found
     for wait in (*waits, None):
         try:
             found = seedlink.streaming_now(host, port)
@@ -114,14 +131,10 @@ def find_streams(host, port, cache=None, waits=(2, 5, 10, 20)):
                 saved.write_text(json.dumps([host, sorted(found)]))
             return found
         except (OSError, seedlink.SeedLinkError, seedlink.ET.ParseError) as e:
+            if old := last(usable_s if wait else float("inf")):
+                log.warning("%s; using the last known station list", e)
+                return old
             if wait is None:
-                try:
-                    old_host, keys = json.loads(saved.read_text()) if saved else ("", [])
-                except (OSError, ValueError):
-                    old_host, keys = "", []
-                if old_host == host:
-                    log.warning("%s; using the last known station list", e)
-                    return {tuple(k) for k in keys}
                 log.warning("%s; trying every known station instead", e)
                 return None
             log.warning("could not list stations (%s); retrying in %d s", e, wait)
@@ -138,49 +151,55 @@ def live_channels(args, config):
         n["networks"], max_stations=n["max_stations"], cache=args.cache, only=fresh)
 
 
-def cmd_live(args, config):
-    n, stop = config["network"], threading.Event()
+def cmd_live(args, config, stop=None, ready=None):
+    """ready(url, state) is called once the dashboard is up."""
+    stop = stop or threading.Event()
+    # A config file decides everything at the start; changes then last until QuakeWatch closes.
+    path = None if args.config else watcher.SETTINGS_FILE
+    saved = None if args.config else watcher.load_settings()
     # Your own sensors and the dashboard come first: they need no internet.
     site = start_local(config, stop)
-    engine, clock = make_engine([], config), replay.Clock()
-    start_dashboard(lambda: engine, clock, config, "live", site)
-    try:
-        channels = live_channels(args, config)
-    except OSError as e:
-        if not site:
-            raise
-        log.error("no public stations (%s); only your own sensors are watching", e)
-        channels = []
-    if not channels and not site:
-        raise SystemExit("No stations found. Try a larger radius_km.")
-    engine = make_engine(channels, config)
-
-    def feed():
-        for key, t0, fs, counts in seedlink.stream_packets(
-                n["host"], n["port"], channels, stop):
-            try:
-                engine.ingest(key, t0, fs, counts, time.time())
-            except Exception:
-                log.exception("could not process a packet from %s", ".".join(key))
-
-    def ticker():
-        while not stop.wait(0.5):
-            engine.tick(time.time())
-
-    for target in (feed, ticker) if channels else ():
-        threading.Thread(target=target, daemon=True).start()
+    watch = watcher.Watcher(config, lambda c: live_channels(args, c), make_engine, stop, saved, path)
+    dashboard = start_dashboard(lambda: watch.engine, replay.Clock(), config, "live", site, watch)
+    if ready:
+        ready(*dashboard)
+    threading.Thread(target=watch.run, daemon=True).start()
     try:
         while not stop.wait(args.status_every):
-            s = engine.snapshot(time.time())
+            s = watch.engine.snapshot(time.time())
             delays = sorted(x["delay"] for x in s["stations"] if x["delay"] is not None)
             live = [x for x in delays if x < 60]
             middle = f"{live[len(live) // 2]:.1f} s" if live else "n/a"
-            print(f"{iso(time.time())}  {len(live)}/{len(s['stations'])} stations live, "
-                  f"median delay {middle}, {len(s['events'])} events"
+            print(f"{iso(time.time())}  {s['home']['name']}: {len(live)}/{len(s['stations'])} "
+                  f"stations live, median delay {middle}, {len(s['events'])} events"
                   + (f", own sensors online: {sum(x.online for x in site.sensors)}"
                      f"/{len(site.sensors)}" if site else ""), flush=True)
     except KeyboardInterrupt:
         stop.set()
+
+
+def cmd_desktop(args, config):
+    """The live detector in the background, with the dashboard in its own window."""
+    stop, up, found = threading.Event(), threading.Event(), []
+    config["dashboard"] |= {"host": "127.0.0.1", "port": 0}     # any free port
+
+    def ready(*dashboard):
+        found[:] = dashboard
+        up.set()
+
+    def watch():
+        try:
+            cmd_live(args, config, stop, ready)
+        except (Exception, SystemExit) as e:
+            log.exception("the detector stopped")
+            found.append(e)
+            up.set()
+
+    threading.Thread(target=watch, daemon=True).start()
+    up.wait()
+    if len(found) == 1:
+        raise SystemExit(f"The detector could not start: {found[0]}")
+    desktop.run(*found[:2], stop)
 
 
 def report(engine, truth):
@@ -326,6 +345,9 @@ def main(argv=None):
     live = sub.add_parser("live", help="watch real seismometers now")
     live.add_argument("--status-every", type=float, default=30, metavar="SECONDS")
 
+    desk = sub.add_parser("desktop", help="watch real seismometers in a desktop window")
+    desk.set_defaults(status_every=30)
+
     def common(q):
         q.add_argument("--speed", type=float, default=0,
                        help="1 is real time; default is as fast as possible")
@@ -371,7 +393,7 @@ def main(argv=None):
     logging.basicConfig(level=logging.DEBUG if args.verbose else logging.INFO,
                         format="%(asctime)s %(levelname)s %(message)s")
     config = load_config(args.config)
-    command = {"live": cmd_live, "replay": cmd_replay, "scan": cmd_scan,
+    command = {"live": cmd_live, "desktop": cmd_desktop, "replay": cmd_replay, "scan": cmd_scan,
                "benchmark": cmd_benchmark,
                "demo": cmd_demo, "drill": cmd_drill}[args.command]
     try:

@@ -5,7 +5,7 @@ import threading
 import numpy as np
 import pytest
 
-from quakewatch import cli, fdsn, local, physics, replay, seedlink, simulate
+from quakewatch import cli, desktop, fdsn, local, physics, replay, seedlink, simulate
 from quakewatch.engine import Engine, Event, Settings, StationPick
 from quakewatch.picker import ChannelPick, ChannelPicker
 
@@ -433,3 +433,47 @@ def test_sensor_config(tmp_path):
     path.write_text('[[sensors]]\nname="A"\n')
     with pytest.raises(SystemExit):
         cli.load_config(path)
+
+
+class FakeWindow:
+    def __init__(self):
+        self.calls, self.on_top = [], False
+
+    def restore(self):
+        self.calls.append("restore")
+
+    def show(self):
+        self.calls.append("show")
+
+
+def test_desktop_window_comes_forward_once_per_alert():
+    event = {"id": 1, "alerted": 100.0, "status": "active", "home": {"s_arrival": 120.0}}
+    state = {"now": 110.0, "local": None, "events": [event]}
+    assert desktop.current_alerts(state) == {("event", 1)}
+    assert not desktop.current_alerts(state | {"now": 200.0})                       # over
+    assert not desktop.current_alerts(state | {"events": [event | {"alerted": None}]})
+    assert not desktop.current_alerts(state | {"events": [event | {"status": "cancelled"}]})
+    own = {"sensors": [], "alert": {"time": 5.0}}
+    assert desktop.current_alerts(state | {"events": [], "local": own}) == {("own", 5.0)}
+
+    window, stop, reads = FakeWindow(), threading.Event(), []
+
+    def read():
+        reads.append(1)
+        if len(reads) == 2:
+            raise RuntimeError("one bad read must not end the watch")
+        if len(reads) == 6:
+            stop.set()
+        return state if len(reads) > 3 else state | {"events": []}
+
+    desktop.raise_on_alert(read, window, stop, every=.001)
+    assert window.calls == ["restore", "show"] and window.on_top
+
+
+def test_desktop_reports_a_detector_that_cannot_start(monkeypatch):
+    def fail(*args):
+        raise OSError("port taken")
+    monkeypatch.setattr(cli, "cmd_live", fail)
+    monkeypatch.setattr(desktop, "run", lambda *a: pytest.fail("window opened"))
+    with pytest.raises(SystemExit, match="port taken"):
+        cli.cmd_desktop(None, cli.load_config(None))

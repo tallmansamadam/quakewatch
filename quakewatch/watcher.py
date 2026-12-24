@@ -59,10 +59,15 @@ def merge(old, change):
 class Watcher:
     """Keeps the old place's detector running until the new one has its stations."""
 
-    def __init__(self, config, find_channels, make_engine, stop, saved=None, path=None):
-        """saved: choices from load_settings, or None when a config file decides."""
+    def __init__(self, config, find_channels, make_engine, stop, saved=None, path=None,
+                 open_region=lambda config: None):
+        """saved: choices from load_settings, or None when a config file decides.
+
+        open_region returns (engine, run) where a country has a better source than
+        the worldwide one, or None. run(stop) feeds the engine until told to stop.
+        """
         self.config, self.find_channels, self.make_engine = config, find_channels, make_engine
-        self.stop, self.path = stop, path
+        self.stop, self.path, self.open_region = stop, path, open_region
         self.chosen = saved or {"layers": dict(LAYERS)}
         self.place = None
         self.status = "loading"           # loading, ready or offline
@@ -140,7 +145,8 @@ class Watcher:
         while not self.stop.is_set():
             self._changed.clear()
             try:
-                channels = self.find_channels(self.config)
+                region = self.open_region(self.config)
+                channels = [] if region else self.find_channels(self.config)
             except Exception as e:
                 log.error("could not find stations (%s); trying again in %d s", e, retry_s)
                 self.status = "offline"
@@ -151,14 +157,19 @@ class Watcher:
                     continue                        # changed again while we were looking
                 self._feed_stop.set()
                 self._feed_stop = threading.Event()
-                self.engine = self._engine(channels)
+                if region:
+                    self.engine, run = region
+                    self.engine._ids = self._ids
+                else:
+                    self.engine = self._engine(channels)
+                    run = self._seedlink(self.engine, channels)
                 self.status = "ready"
                 log.info("watching %d stations around %s", len(self.engine.stations),
                          self.config["home"]["name"])
-            if channels:
-                threading.Thread(target=self._feed, args=(self.engine, channels, self._feed_stop),
+            if region or channels:
+                threading.Thread(target=self._feed, args=(self.engine, run, self._feed_stop),
                                  daemon=True).start()
-            self._wait(None if channels else 3600)
+            self._wait(None if region or channels else 3600)
         self._feed_stop.set()
 
     def _wait(self, seconds):
@@ -167,16 +178,21 @@ class Watcher:
             if self._changed.wait(.5):
                 return
 
-    def _feed(self, engine, channels, stop):
-        n = self.config["network"]
-
+    def _feed(self, engine, run, stop):
         def ticker():
             while not (stop.wait(0.5) or self.stop.is_set()):
                 engine.tick(time.time())
 
         threading.Thread(target=ticker, daemon=True).start()
-        for key, t0, fs, counts in seedlink.stream_packets(n["host"], n["port"], channels, stop):
-            try:
-                engine.ingest(key, t0, fs, counts, time.time())
-            except Exception:
-                log.exception("could not process a packet from %s", ".".join(key))
+        run(stop)
+
+    def _seedlink(self, engine, channels):
+        n = self.config["network"]
+
+        def run(stop):
+            for key, t0, fs, counts in seedlink.stream_packets(n["host"], n["port"], channels, stop):
+                try:
+                    engine.ingest(key, t0, fs, counts, time.time())
+                except Exception:
+                    log.exception("could not process a packet from %s", ".".join(key))
+        return run

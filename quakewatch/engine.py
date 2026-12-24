@@ -110,6 +110,8 @@ class Event:
     strong_start: bool = False        # declared by the two-station fast path
     alerted: float | None = None
     alert_info: dict | None = None
+    here: dict | None = None          # an agency's own forecast for this place
+    rough: bool = False               # place and size are only stand-ins
     status: str = "active"            # active, cancelled, distant, final
     history: list = field(default_factory=list)
 
@@ -130,6 +132,9 @@ class Engine:
     `now` is always passed in, so a replay runs on the earthquake's own clock
     and measures the warning time that would really have been achieved.
     """
+
+    depths, mohos = ph.DEPTHS_KM, ph.MOHOS_KM      # what the locator tries
+    fresh_s = 60.0                                 # older data counts as no data
 
     def __init__(self, channels, settings=None, on_alert=None):
         self.settings = settings or Settings()
@@ -182,7 +187,10 @@ class Engine:
                 sp.channels.append(channel_pick)
                 return
         st.last_pick = channel_pick.time
-        sp = StationPick(st, channel_pick.time, [channel_pick])
+        self._place(StationPick(st, channel_pick.time, [channel_pick]), now)
+
+    def _place(self, sp, now):
+        """Give a new pick to an event it fits, or see whether it starts one."""
         for e in reversed(self.events):
             if e.status == "active" and self._absorb(e, sp, now):
                 if e.strong_start and len(e.picks) < ROUGH_PICKS:
@@ -336,8 +344,8 @@ class Engine:
         best = None
         # With under four picks depth cannot be told, so assume typical values.
         few = len(picks) < 4
-        for depth in (ph.DEPTH_KM,) if few else ph.DEPTHS_KM:
-            for moho in (ph.MOHO_KM,) if few else ph.MOHOS_KM:
+        for depth in (ph.DEPTH_KM,) if few else self.depths:
+            for moho in (ph.MOHO_KM,) if few else self.mohos:
                 found = self._search(lats[first], lons[first], lats, lons, times, t_ref,
                                      qlat, qlon, depth, moho, len(picks))
                 if best is None or found[0] < best[0]:
@@ -485,11 +493,15 @@ class Engine:
 
     # ---- output ----------------------------------------------------------
 
+    def feed(self):
+        """Where the data comes from, if it is not the usual network."""
+        return None
+
     def snapshot(self, now):
         with self.lock:
             s = self.settings
             return {
-                "now": now,
+                "now": now, "fresh_s": self.fresh_s, "feed": self.feed(),
                 "home": {"name": s.home_name, "lat": s.home_lat, "lon": s.home_lon},
                 "stations": [
                     {"name": st.name, "lat": st.lat, "lon": st.lon,

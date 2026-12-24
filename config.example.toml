@@ -11,6 +11,8 @@ min_intensity = 3.0         # predicted shaking at home, Modified Mercalli scale
 webhook = ""                # optional URL that receives each live alert as JSON
 
 [network]
+# Use Taiwan's fast sensors and Japan's official warnings for places there.
+regional = true
 networks = "*"              # or a list of codes, such as "CI,NC,BK"
 radius_km = 250             # how far from home to use stations
 max_stations = 120

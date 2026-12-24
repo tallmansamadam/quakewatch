@@ -12,7 +12,8 @@ from pathlib import Path
 
 import numpy as np
 
-from . import benchmark, desktop, fdsn, local, physics, replay, seedlink, simulate, watcher
+from . import (benchmark, desktop, fdsn, japan, local, physics, replay, seedlink, simulate, taiwan,
+               watcher)
 from .engine import Engine, Settings
 from .server import serve
 from .timefmt import iso, parse
@@ -23,7 +24,7 @@ DEFAULTS = {
     "home": {"name": "Los Angeles", "lat": 34.05, "lon": -118.25},
     "alert": {"min_magnitude": 4.5, "min_intensity": 3.0, "webhook": ""},
     "network": {"networks": "*", "radius_km": 250, "max_stations": 120,
-                "min_stations": 4, "host": "rtserve.earthscope.org", "port": 18000},
+                "min_stations": 4, "regional": True, "host": "rtserve.earthscope.org", "port": 18000},
     "dashboard": {"host": "127.0.0.1", "port": 8765, "map_tiles": True},
     "local": {"host": "0.0.0.0", "port": 8888, "agree": 2},
 }
@@ -62,11 +63,25 @@ def webhook_sender(url):
     return send if url else None
 
 
-def make_engine(channels, config, notify=True):
+def settings_from(config):
     h, a = config["home"], config["alert"]
-    settings = Settings(h["name"], h["lat"], h["lon"], config["network"]["min_stations"],
-                        a["min_magnitude"], a["min_intensity"])
-    return Engine(channels, settings, webhook_sender(a["webhook"]) if notify else None)
+    return Settings(h["name"], h["lat"], h["lon"], config["network"]["min_stations"],
+                    a["min_magnitude"], a["min_intensity"])
+
+
+def make_engine(channels, config, notify=True):
+    return Engine(channels, settings_from(config),
+                  webhook_sender(config["alert"]["webhook"]) if notify else None)
+
+
+def open_region(config):
+    """Taiwan's fast sensors or Japan's official warnings, if the place is there."""
+    h = config["home"]
+    for region in (taiwan, japan) if config["network"]["regional"] else ():
+        if region.covers(h["lat"], h["lon"]):
+            return region.open_feed(config, settings_from(config),
+                                    webhook_sender(config["alert"]["webhook"]))
+    return None
 
 
 def start_local(config, stop):
@@ -159,7 +174,8 @@ def cmd_live(args, config, stop=None, ready=None):
     saved = None if args.config else watcher.load_settings()
     # Your own sensors and the dashboard come first: they need no internet.
     site = start_local(config, stop)
-    watch = watcher.Watcher(config, lambda c: live_channels(args, c), make_engine, stop, saved, path)
+    watch = watcher.Watcher(config, lambda c: live_channels(args, c), make_engine, stop, saved, path,
+                            open_region)
     dashboard = start_dashboard(lambda: watch.engine, replay.Clock(), config, "live", site, watch)
     if ready:
         ready(*dashboard)
@@ -168,7 +184,12 @@ def cmd_live(args, config, stop=None, ready=None):
         while not stop.wait(args.status_every):
             s = watch.engine.snapshot(time.time())
             delays = sorted(x["delay"] for x in s["stations"] if x["delay"] is not None)
-            live = [x for x in delays if x < 60]
+            live = [x for x in delays if x < s["fresh_s"]]
+            if s["feed"] and s["feed"]["kind"] == "official":
+                print(f"{iso(time.time())}  {s['home']['name']}: official warnings "
+                      f"{'connected' if s['feed']['connected'] else 'NOT connected'}, "
+                      f"{len(s['events'])} events", flush=True)
+                continue
             middle = f"{live[len(live) // 2]:.1f} s" if live else "n/a"
             print(f"{iso(time.time())}  {s['home']['name']}: {len(live)}/{len(s['stations'])} "
                   f"stations live, median delay {middle}, {len(s['events'])} events"

@@ -60,10 +60,32 @@ starting choices, and `demo`, `scan` and `replay` use Los Angeles without it.
 
 Live mode needs an area whose stations are on the EarthScope public feed, which is
 mostly the United States. The dashboard shows how many are live; fewer than about 15
-will work poorly. **Taipei has no early warning from public stations:** in December
-2026 only two nearby sent data within 12 seconds, and the rest were 45 to 75 seconds
-late. The dashboard says so. Taiwan's official alerts, or your own sensor, are the
-way to be warned there.
+will work poorly.
+
+### Taiwan and Japan
+
+These two have better sources, used automatically when the place is there. Set
+`regional = false` under `[network]` to turn that off.
+
+**Taiwan** uses the live sensors of [ExpTech's TREM-net](https://exptech.dev/docs/product/start/trem-net/):
+about 130 sites, less than a second behind. In December 2026 the detector was played
+recordings of 15 earthquakes of magnitude 4.1 to 6.0. It found 14, missed the smallest,
+and raised no needless alarm in Taipei. Its magnitudes were usually too low, by about 0.6. No damaging earthquake is in those recordings, so
+strong ones were only simulated. In those, Taipei had about 30 seconds for a magnitude 7.2 near Hualien,
+12 for a 6.0 near Yilan, and 1 or less for a fault under the city.
+
+- The data is **for non-commercial use only**, and unofficial.
+- Taiwan's Meteorological Act lets only the Central Weather Administration send
+  earthquake warnings to the public. Alarms stay on your computer, and webhooks are off.
+  Do not pass them on.
+
+**Japan** shows the Japan Meteorological Agency's own warnings: the shaking and arrival time
+it forecasts for your area. QuakeWatch predicts nothing there. They arrive through the
+[Wolfx Project](https://wolfx.jp/), a free and unofficial relay. The agency names areas only
+from intensity 4 on its scale, so weaker shaking stays silent.
+
+Both depend on small volunteer services that can stop at any time. Keep the official
+alerts on your phone switched on.
 
 ### Desktop app
 

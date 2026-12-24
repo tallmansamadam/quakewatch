@@ -61,6 +61,7 @@ dt{color:var(--dim)}dd{margin:0;font-variant-numeric:tabular-nums}
 #note{font-size:13px;color:var(--dim);margin:0}
 @media(max-width:760px){body{grid-template:auto 55vh auto/1fr;height:auto}
  aside{border-left:0;border-top:1px solid var(--line)}#banner{flex-wrap:wrap;gap:10px 18px}}
+#count{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -85,10 +86,11 @@ dt{color:var(--dim)}dd{margin:0;font-variant-numeric:tabular-nums}
  <section id="limits" hidden><h2>Sound the alarm when</h2>
   <div class="row" style="display:flex;align-items:center;gap:10px;min-height:38px"><input type="checkbox" id="magon" aria-label="Use a minimum magnitude"><label for="mag">Magnitude at least</label><select id="mag"></select></div>
   <div class="row" style="display:flex;align-items:center;gap:10px;min-height:38px"><input type="checkbox" id="inton" aria-label="Use a minimum shaking"><label for="int">Shaking at least</label><select id="int"></select></div>
-  <div class="row" style="display:flex;align-items:center;gap:10px;min-height:38px"><label for="radius">Use stations within</label><select id="radius"></select></div>
+  <div class="row" id="radiusrow" style="display:flex;align-items:center;gap:10px;min-height:38px"><label for="radius">Use stations within</label><select id="radius"></select></div>
+  <p class="hint" id="japannote" hidden>Japan's agency names places only from intensity 4 on its scale, so weaker shaking stays silent.</p>
   <p class="hint" id="limitnote"></p></section>
  <h2>Network</h2>
- <dl><dt>Stations live</dt><dd id="live">–</dd><dt>Typical data delay</dt><dd id="delay">–</dd>
+ <dl><dt id="livet">Stations live</dt><dd id="live">–</dd><dt id="delayt">Typical data delay</dt><dd id="delay">–</dd>
  <dt id="ownt" hidden>Your sensors online</dt><dd id="own" hidden></dd>
  <dt>Time (UTC)</dt><dd id="clock">–</dd></dl>
  <h2>Detected earthquakes</h2><ul id="events"></ul>
@@ -99,6 +101,7 @@ dt{color:var(--dim)}dd{margin:0;font-variant-numeric:tabular-nums}
  <span><i style="background:var(--home)"></i>Place being watched</span></div>
  <p id="note">Experimental. Do not rely on this for safety. Use your official public
  warning service, and if you feel shaking, protect yourself at once.</p>
+ <p class="hint" id="source" hidden></p>
 </aside>
 <script>
 "use strict";
@@ -116,8 +119,9 @@ const px=(lat,lon)=>[(mx(lon)-view.x)*size()+cv.clientWidth/2,(my(lat)-view.y)*s
 
 // Same travel-time model as physics.py, inverted: wave radius after t seconds
 const SL=Math.sqrt(1/36-1/62.41);
-function radius(t,ratio){t/=ratio;if(t*6<=8)return 0;
- return Math.max(Math.sqrt((t*6)**2-64),(t-52*SL)*7.9)}
+function radius(t,ratio,d=8){t/=ratio;const v=d>30?d/(5+(d-30)/8):6;if(t*v<=d)return 0;
+ return Math.max(Math.sqrt((t*v)**2-d*d),d>30?0:(t-(60-d)*SL)*7.9)}
+const fresh=()=>S.fresh_s||60,official=()=>S.feed&&S.feed.kind==="official";
 const now=()=>S.now+(performance.now()-got)/1000*rate;
 
 const target=()=>S.watch?S.watch.place:S.home;
@@ -192,12 +196,12 @@ function draw(){requestAnimationFrame(draw);if(!S||!cv.clientWidth)return;if(!vi
  if(layers.faults)drawFaults(d,W,H);
  if(layers.recent){g.strokeStyle="#dfe5e8";g.lineWidth=1.6;for(const q of recent){const[x,y]=px(q.lat,q.lon);g.beginPath();g.arc(x,y,ring(q),0,7);g.stroke()}}
  const t=now();
- if(layers.waves)for(const e of S.events){if(e.status!=="active")continue;
+ if(layers.waves)for(const e of S.events){if(e.status!=="active"||e.home.rough)continue;
   const [x,y]=px(e.lat,e.lon),k=size()/(40030*Math.cos(e.lat*Math.PI/180));
-  for(const[q,c]of[[1,C.p],[1.73,C.s]]){const r=radius(t-e.origin,q)*k;if(r<=0||r>4000)continue;
+  for(const[q,c]of[[1,C.p],[1.73,C.s]]){const r=radius(t-e.origin,q,e.home.depth_km)*k;if(r<=0||r>4000)continue;
    g.beginPath();g.arc(x,y,r,0,7);g.strokeStyle=c;g.lineWidth=2.5;g.stroke();
    if(q>1){g.globalAlpha=.1;g.fillStyle=c;g.fill();g.globalAlpha=1}}}
- if(layers.stations)for(const s of S.stations)dot(s.lat,s.lon,s.picked?6:3.5,s.picked?C.p:s.delay!==null&&s.delay<60?C.ok:"#5d6b74");
+ if(layers.stations)for(const s of S.stations)dot(s.lat,s.lon,s.picked?6:3.5,s.picked?C.p:s.delay!==null&&s.delay<fresh()?C.ok:"#5d6b74");
  g.font="600 13px system-ui";
  for(const e of S.events){if(e.status==="cancelled"||e.status==="distant")continue;
   const[x,y]=px(e.lat,e.lon);g.strokeStyle=C.s;g.lineWidth=3;g.globalAlpha=e.status==="active"?1:.5;
@@ -223,16 +227,20 @@ function banner(t){const b=$("banner");
  if(e){const left=e.home.s_arrival-t,m=Math.round(e.home.intensity);
   set("count",left>0?Math.ceil(left)+" s":"NOW");
   set("head",m>=5?"Drop, cover, and hold on":"Earthquake: shaking expected");
-  set("sub",`Magnitude ${e.magnitude.toFixed(1)}, ${Math.round(e.home.distance_km)} km from ${S.home.name}. Expect ${FEEL[m]} shaking (intensity ${ROMAN[m]}).`);
+  const what=e.home.rough||e.magnitude===null?`An earthquake near ${S.home.name}`:`Magnitude ${e.magnitude.toFixed(1)}, ${Math.round(e.home.distance_km)} km from ${S.home.name}`;
+  set("sub",e.home.shindo?`Official warning, Japan Meteorological Agency. ${what}. Expect intensity ${e.home.shindo} on Japan's scale.`:`${what}. Expect ${FEEL[m]} shaking (intensity ${ROMAN[m]}).`);
   if(!rung.has(e.id)){rung.add(e.id);alarm()}return}
  if(performance.now()<testing){b.classList.add("alarm");set("count","TEST");
   set("head","This is only a test");set("sub","In a real alert: drop, cover, and hold on.");return}
- const live=S.stations.filter(s=>s.delay!==null&&s.delay<60).length;set("count","");
+ const live=S.stations.filter(s=>s.delay!==null&&s.delay<fresh()).length;set("count","");
  const mine=S.local?S.local.sensors:[],on=mine.filter(s=>s.online).length,down=mine.filter(s=>!s.online).map(s=>s.name);
- const w=S.watch,delays=S.stations.map(s=>s.delay).filter(d=>d!==null&&d<60).sort((a,b)=>a-b);
+ const w=S.watch,delays=S.stations.map(s=>s.delay).filter(d=>d!==null&&d<fresh()).sort((a,b)=>a-b);
  if(w&&w.status!=="ready"&&!down.length){const still=live>=4?` Still watching ${live} stations around ${S.home.name} until then.`:on?" Your own sensors are watching.":" Earthquakes cannot be detected until then.";
   set("head",w.status==="offline"?"Cannot reach the station network":`Finding stations around ${w.place.name}…`);
   set("sub",(w.status==="offline"?"Trying again every 30 seconds.":"")+still)}
+ else if(official()&&!down.length){const up=S.feed.connected;b.classList.toggle("warn",!up);
+  set("head",up?"No alert":"Not connected to Japan's warnings");
+  set("sub",up?`Receiving Japan's official warnings for ${S.home.name} (${S.feed.area}).`:"Trying again. Until then, rely on your phone's official alerts.")}
  else if(w&&!S.stations.length&&!on&&!down.length){b.classList.add("warn");set("head",`No early warning for ${S.home.name}`);
   set("sub","No public station near here sends data fast enough. Choose another place, or add your own sensor.")}
  else if(down.length){set("head",on?"A sensor is offline":"Your sensors are offline");
@@ -309,8 +317,9 @@ async function clicked(x,y){if(layers.recent)for(const q of recent){const[a,b]=p
  let p=[];try{p=await(await fetch("/api/places?line="+i)).json()}catch{}
  show(p.length?p[0].name:"Fault",about||"No further details in the fault database",S.watch?p.slice(0,2):[])}
 
-function panel(){controls();loadRecent();const live=S.stations.filter(s=>s.delay!==null&&s.delay<60).map(s=>s.delay).sort((a,b)=>a-b);
- set("live",`${live.length} of ${S.stations.length}`);
+function panel(){controls();loadRecent();const live=S.stations.filter(s=>s.delay!==null&&s.delay<fresh()).map(s=>s.delay).sort((a,b)=>a-b);
+ const off=official();set("livet",off?"Official warnings":"Stations live");$("delayt").hidden=$("delay").hidden=$("radiusrow").hidden=off;$("japannote").hidden=!off;
+ set("live",off?S.feed.connected?"connected":"not connected":`${live.length} of ${S.stations.length}`);credit();
  set("delay",live.length?live[live.length>>1].toFixed(1)+" s":"–");
  $("own").hidden=$("ownt").hidden=!S.local;
  if(S.local)set("own",`${S.local.sensors.filter(s=>s.online).length} of ${S.local.sensors.length}`);
@@ -325,9 +334,13 @@ function panel(){controls();loadRecent();const live=S.stations.filter(s=>s.delay
   b.textContent=e.magnitude===null?"M?":e.magnitude.toFixed(1);
   d.textContent=`${Math.round(e.home.distance_km)} km from ${S.home.name}`;
   const state={cancelled:", withdrawn",distant:", distant earthquake"}[e.status]||(e.alerted?", alert sent":"");
-  s.textContent=`${new Date(e.origin*1000).toISOString().slice(0,19).replace("T"," ")}, ${e.stations} stations${state}`;
+  s.textContent=`${new Date(e.origin*1000).toISOString().slice(0,19).replace("T"," ")}, ${e.stations?e.stations+" stations":"official report"}${state}`;
   if(state&&!e.alerted)li.className="off";d.append(s);li.append(b,d);list.append(li)}}
 
+let credited="";
+function credit(){const c=S.feed&&S.feed.credit,k=c?c.text:"";if(k===credited)return;credited=k;const old=$("feedcredit");if(old)old.remove();
+ $("source").hidden=!c;if(!c)return;$("source").textContent=c.title;
+ const a=document.createElement("a");a.id="feedcredit";a.href=c.url;a.textContent=c.text;a.title=c.title;a.style.display="block";$("credit").prepend(a)}
 let busy=false;
 async function poll(){if(busy)return;busy=true;try{const r=await fetch("/api/state",{signal:AbortSignal.timeout(3000)}),n=await r.json(),at=performance.now();
  // A replay may run faster than real time, so learn the pace of its clock.
